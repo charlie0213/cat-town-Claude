@@ -1,0 +1,6 @@
+# Made by Claude
+* text=auto eol=lf
+*.glb binary
+*.webp binary
+*.png binary
+*.woff2 binary

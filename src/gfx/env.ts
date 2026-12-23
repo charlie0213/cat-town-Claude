@@ -1,0 +1,51 @@
+// Made by Claude — 天空、雲海、日夜、四季色彩與天氣
+import * as THREE from 'three';
+import type { Season } from '../data/quests';
+import { U, setLeafColors } from './toon';
+import { Thing, Town } from './batch';
+
+const C = (h: string) => new THREE.Color(h);
+interface Key { top: string; mid: string; hor: string; low: string; sky: string; gnd: string; hi: number; sun: string; si: number; night: number; cloud: string; stars: number }
+type Tod = 'dawn' | 'day' | 'dusk' | 'night';
+const DAY: Record<Season, Key> = {
+  spring: { top: '#a9c4e6', mid: '#cfd7ee', hor: '#fbe0e6', low: '#e9d3e4', sky: '#fffaf5', gnd: '#dcc9e2', hi: 2.2, sun: '#fff3df', si: 1.35, night: 0, cloud: '#fff3f5', stars: 0 },
+  summer: { top: '#7fb6e6', mid: '#aed4ee', hor: '#e6f3f1', low: '#cfdff0', sky: '#fbfdf8', gnd: '#c6cbe2', hi: 2.25, sun: '#fff6dc', si: 1.45, night: 0, cloud: '#ffffff', stars: 0 },
+  autumn: { top: '#c3b7d8', mid: '#e6cbd2', hor: '#ffdcb0', low: '#ecc9bd', sky: '#fff5e6', gnd: '#d7bfd4', hi: 2.15, sun: '#ffe5bd', si: 1.4, night: 0, cloud: '#ffeeda', stars: 0 },
+  winter: { top: '#b9c5de', mid: '#d5dcec', hor: '#f4eef2', low: '#dcdcec', sky: '#fafbff', gnd: '#cfcfe8', hi: 2.2, sun: '#fff2e2', si: 1.2, night: 0, cloud: '#fbfbff', stars: 0 },
+};
+const DUSK: Key = { top: '#8b7cb6', mid: '#d79fb4', hor: '#ffc08f', low: '#c99bb8', sky: '#ffe4cd', gnd: '#b99ccb', hi: 1.95, sun: '#ffb27a', si: 1.5, night: .55, cloud: '#ffd9c4', stars: .12 };
+const DAWN: Key = { top: '#9aa3d2', mid: '#dcbfd8', hor: '#ffd9c2', low: '#d5bcd9', sky: '#fff0e2', gnd: '#c5b1d8', hi: 1.95, sun: '#ffd0a3', si: 1.2, night: .35, cloud: '#ffe9de', stars: .1 };
+const NIGHT: Key = { top: '#232448', mid: '#39386c', hor: '#6a5f9c', low: '#474274', sky: '#a9a7e0', gnd: '#5d5590', hi: 1.42, sun: '#bcc6ff', si: .62, night: 1, cloud: '#8f8cc4', stars: 1 };
+const LEAF: Record<Season, Parameters<typeof setLeafColors>[0]> = {
+  spring: { leaf: '#9dbb74', grass: '#b7cc88', sakura: '#f4bfc9', maple: '#a9c07c', water: '#a6cdd6' }, summer: { leaf: '#74a062', grass: '#98b873', sakura: '#84ab6a', maple: '#7fa663', water: '#8ec6d2' },
+  autumn: { leaf: '#aa9f5a', grass: '#c6b377', sakura: '#d9935c', maple: '#cc6140', water: '#a3bfc6' }, winter: { leaf: '#8fa08c', grass: '#b9bfab', sakura: '#cdbcbb', maple: '#a88f86', water: '#b5cfdd' },
+};
+const mix = (a: Key, b: Key, t: number): Key => { const c = (k: keyof Key) => '#' + C(a[k] as string).lerp(C(b[k] as string), t).getHexString(THREE.SRGBColorSpace), n = (k: keyof Key) => (a[k] as number) + ((b[k] as number) - (a[k] as number)) * t; return { top: c('top'), mid: c('mid'), hor: c('hor'), low: c('low'), sky: c('sky'), gnd: c('gnd'), sun: c('sun'), cloud: c('cloud'), hi: n('hi'), si: n('si'), night: n('night'), stars: n('stars') }; };
+const SKY_F = `varying vec3 vD; uniform vec3 cT, cM, cH, cL, cSun; uniform float uStars, uT, uDark; uniform vec3 uSun;
+float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+void main(){ vec3 d = normalize(vD); float y = d.y; vec3 c = y > .28 ? mix(cM, cT, smoothstep(.28, .85, y)) : mix(cH, cM, smoothstep(-.02, .28, y)); c = mix(cL, c, smoothstep(-.22, .0, y));
+ float s = dot(d, uSun); float disc = smoothstep(.9972, .9976, s); c = mix(c, cSun, smoothstep(.93, 1., s) * .28 * (1. - uStars * .4)); c = mix(c, cSun * 1.05, disc);
+ if (uStars > .02 && y > .02) { vec2 g = vec2(atan(d.x, d.z) * 26., y * 34.); vec2 id = floor(g); vec2 f = fract(g) - .5; float r = h(id); if (r > .82) { vec2 o = vec2(h(id + 3.) - .5, h(id + 7.) - .5) * .6; float tw = .65 + .35 * sin(uT * (1. + r * 2.) + r * 40.); float z = .03 + .06 * h(id + 11.); vec2 q = abs(f - o); float st = smoothstep(z, 0., q.x * 2.2 + q.y) + smoothstep(z, 0., q.x + q.y * 2.2); c += vec3(1., .96, .86) * clamp(st, 0., 1.) * tw * uStars; } }
+ c = mix(c, c * .28, uDark); gl_FragColor = vec4(c, 1.); #include <colorspace_fragment>
+}`.replace('gl_FragColor = vec4(c, 1.); #include', 'gl_FragColor = vec4(c, 1.);\n#include');
+/** 一天 12 分鐘：白天約 7 分、傍晚與清晨各 1 分、夜晚約 3 分 */
+export const DAY_LEN = 720;
+export class Env {
+  hemi = new THREE.HemisphereLight(); sun = new THREE.DirectionalLight(); sky: THREE.Mesh; key: Key = DAY.spring; season: Season = 'spring'; from: Season = 'spring'; st = 1; tod = .3; hold: number | null = null; speed = 1; weather: 'clear' | 'rain' | 'snow' = 'clear'; wet = 0; dark = 0; darkTo = 0; clouds: Thing[] = []; fog = new THREE.Fog('#ffffff', 40, 130); tint = C('#ffffff'); shadow = 12;
+  constructor(public scene: THREE.Scene, private town: Town) {
+    this.sky = new THREE.Mesh(new THREE.SphereGeometry(300, 40, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { cT: { value: C('#fff') }, cM: { value: C('#fff') }, cH: { value: C('#fff') }, cL: { value: C('#fff') }, cSun: { value: C('#fff') }, uStars: { value: 0 }, uT: { value: 0 }, uDark: { value: 0 }, uSun: { value: new THREE.Vector3(0, 1, 0) } }, vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_Position = p.xyww; }', fragmentShader: SKY_F })); this.sky.renderOrder = -10; this.sky.frustumCulled = false;
+    const s = this.sun; s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -.0005; s.shadow.normalBias = .02; s.shadow.radius = 1.6; scene.add(this.hemi, s, s.target, this.sky); scene.fog = this.fog;
+  }
+  /** 雲海：真正的 3D 雲朵，分三層緩慢漂動 */
+  makeClouds(n = 190) { const r = (() => { let a = 7; return () => (a = (a * 16807) % 2147483647) / 2147483647; })(); for (let i = 0; i < n; i++) { const an = r() * Math.PI * 2, layer = i % 3, d = 13 + r() * (layer === 2 ? 100 : layer === 1 ? 62 : 38), s = .75 + r() * 1.25 + d * .024; const t = this.town.add('cloud-' + (1 + i % 3), Math.cos(an) * d, -5.4 - layer * 1.3 - r() * 1.6, Math.sin(an) * d, { s, ry: r() * 6.3, lodMax: 1 }); (t as any).an = an; (t as any).d = d; (t as any).sp = (.004 + r() * .006) * (18 / d); (t as any).cloud = 1; this.clouds.push(t); } for (let i = 0; i < 16; i++) { const an = i / 16 * Math.PI * 2 + r() * .3, d = 62 + r() * 38, t = this.town.add('cloud-' + (1 + i % 3), Math.cos(an) * d, 5 + r() * 13, Math.sin(an) * d, { s: 1.3 + r() * 1.9, ry: r() * 6, lodMax: 1 }); (t as any).an = an; (t as any).d = d; (t as any).sp = .0025; this.clouds.push(t); } }
+  get isNight() { return this.key.night > .6; }
+  get label(): Tod { const t = this.time; return t < .06 ? 'dawn' : t < .62 ? 'day' : t < .72 ? 'dusk' : t < .96 ? 'night' : 'dawn'; } get time() { return this.hold ?? this.tod; }
+  private keyAt(s: Season, t: number): Key { const D = DAY[s]; const e = (a: number, b: number) => { const x = Math.max(0, Math.min(1, (t - a) / (b - a))); return x * x * (3 - 2 * x); }; if (t < .08) return mix(DAWN, D, e(.02, .08)); if (t < .56) return D; if (t < .65) return mix(D, DUSK, e(.56, .65)); if (t < .74) return mix(DUSK, NIGHT, e(.67, .74)); if (t < .93) return NIGHT; return mix(NIGHT, DAWN, e(.93, 1)); }
+  setSeason(s: Season, now = false) { if (s === this.season && this.st >= 1 && !now) return; this.from = this.season; this.season = s; this.st = now ? 1 : 0; if (now) { setLeafColors(LEAF[s]); U.uSnow.value = s === 'winter' ? 1 : 0; } }
+  update(dt: number, target: THREE.Vector3, radius: number, cam: THREE.Camera) {
+    if (this.hold === null) this.tod = (this.tod + dt * this.speed / DAY_LEN) % 1; U.uTime.value += dt; if (this.st < 1) { this.st = Math.min(1, this.st + dt / 3); setLeafColors(LEAF[this.season], 1 - Math.pow(.02, dt)); if (this.st >= 1) setLeafColors(LEAF[this.season]); } const sn = this.season === 'winter' ? 1 : 0; U.uSnow.value += (sn - U.uSnow.value) * (1 - Math.pow(.25, dt));
+    let k = this.st < 1 ? mix(this.keyAt(this.from, this.time), this.keyAt(this.season, this.time), this.st) : this.keyAt(this.season, this.time); this.wet += ((this.weather === 'rain' ? 1 : 0) - this.wet) * (1 - Math.pow(.4, dt)); if (this.wet > .01) { const g = mix(k, { ...k, top: '#8f97b8', mid: '#a9adc6', hor: '#c6c4d4', low: '#a8a6be', sky: '#eceef6', gnd: '#b3abc9', si: k.si * .45, hi: k.hi * .94, cloud: '#d6d5e2' }, .55 * this.wet * (1 - k.night * .7)); k = g; } this.dark += (this.darkTo - this.dark) * (1 - Math.pow(.05, dt)); this.key = k; const u = (this.sky.material as THREE.ShaderMaterial).uniforms; u.cT.value.set(k.top); u.cM.value.set(k.mid); u.cH.value.set(k.hor); u.cL.value.set(k.low); u.uStars.value = k.stars * (1 - this.wet); u.uT.value += dt; u.uDark.value = this.dark; const night = k.night > .7; u.cSun.value.set(night ? '#fff6dc' : '#fff4d2');
+    const t = this.time, a = night ? .9 : .35 + Math.max(0, Math.min(.62, t)) * 2.6; const el = night ? .85 : .62 + Math.sin(Math.min(1, t / .62) * Math.PI) * .42; const dir = new THREE.Vector3(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el) * .9 + .25).normalize(); u.uSun.value.set(night ? .42 : dir.x * .9, night ? .34 : Math.max(.16, Math.sin(Math.min(1, t / .66) * Math.PI) * .75), night ? -.84 : -Math.abs(dir.z) - .4).normalize(); this.hemi.color.set(k.sky); this.hemi.groundColor.set(k.gnd); this.hemi.intensity = k.hi * (1 - this.dark * .62); this.sun.color.set(k.sun); this.sun.intensity = k.si * (1 - this.dark * .7) * (1 - this.wet * .3); U.uNight.value = Math.max(k.night, this.dark);
+    const S = Math.max(5, Math.min(26, radius)), tx = 2 * S / this.sun.shadow.mapSize.x; const r = new THREE.Vector3(0, 1, 0).cross(dir).normalize(), up = dir.clone().cross(r); const x = Math.round(target.dot(r) / tx) * tx, y = Math.round(target.dot(up) / tx) * tx, z = target.dot(dir); const c = r.multiplyScalar(x).add(up.multiplyScalar(y)).add(dir.clone().multiplyScalar(z)); this.sun.target.position.copy(c); this.sun.position.copy(c).addScaledVector(dir, 40); const sc = this.sun.shadow.camera; if (Math.abs(sc.right - S) > .01) { sc.left = -S; sc.right = S; sc.top = S; sc.bottom = -S; sc.near = 4; sc.far = 80; sc.updateProjectionMatrix(); this.sun.shadow.normalBias = S * .0022; } this.fog.color.set(k.hor).lerp(C(k.low), .4).multiplyScalar(1 - this.dark * .7); this.sky.position.copy(cam.position); for (const cl of this.clouds as any[]) { cl.an += cl.sp * dt; cl.p.x = Math.cos(cl.an) * cl.d + 10; cl.p.z = Math.sin(cl.an) * cl.d + 2; if (cl.cloud) cl.p.y += Math.sin(U.uTime.value * .25 + cl.v) * dt * .05; }
+  }
+}

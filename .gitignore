@@ -1,0 +1,12 @@
+# Made by Claude
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+public/models/dev/
+test-output/
+supabase/.temp/
