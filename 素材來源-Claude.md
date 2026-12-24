@@ -8,7 +8,7 @@
 | 貓、配件、建築、室內與家具、裝飾、植物、地形、交通工具、扭蛋機、道具的 3D 模型 | 由 `tools/models/` 的程式以幾何運算逐一建模，輸出成獨立 GLB，沒有使用現成模型 |
 | 人物的和服、羽織、袴、腰帶、鞋襪、帽子、背包、髮飾 | 自製。`tools/models/human.ts` 建模，`tools/models/lib/cloth.ts` 以布料模擬做出垂墜與皺褶 |
 | 人物的臉、身體與部分髮束 | 以第三方 CC0 範例模型為底改作，見下方「人物底模」 |
-| 貓與人物的動作 | `tools/models/cat-anim.ts`、`tools/models/human-anim.ts`，以反向運動學與慣性模擬產生 |
+| 貓與人物的動作 | `tools/models/cat-anim.ts`、`tools/models/human-anim.ts`，以反向運動學與慣性模擬產生。人物走路另由 `tools/models/gait.ts` 計算，髖、膝、踝的角度參考成人自然步速的平均曲線，自行整理成數值，沒有使用動作捕捉檔 |
 | 材質、描邊、光影、體積雲、天氣與粒子 | `src/gfx/`。除了人物的四張貼圖，其餘都沒有使用圖片 |
 | 音樂、環境音、音效、貓叫聲與呼嚕聲 | `src/audio/audio.ts`，由瀏覽器即時合成，沒有錄音檔 |
 | 介面圖示 | 程式繪製的向量圖 |

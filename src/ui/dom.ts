@@ -23,5 +23,9 @@ export const ico = (n: string, c = '') => { const s = document.createElementNS('
 export const btn = (label: Kid, on: () => void, o: { c?: string; i?: string; dis?: boolean; title?: string } = {}) => h('button', { class: 'btn ' + (o.c ?? ''), type: 'button', disabled: !!o.dis, 'aria-label': o.title, onclick: (e: Event) => { e.stopPropagation(); on(); } }, o.i ? ico(o.i) : null, label ? h('span', null, label) : null);
 export const thumb = (id: string, c = '', alt = '') => { const i = h('img', { class: 'th ' + c, src: ((import.meta as any).env?.BASE_URL ?? '/') + ver(`thumbs/${id}-Claude.webp`), alt, loading: 'lazy', draggable: 'false' }); return i; };
 export const bar = (v: number, c = '') => h('div', { class: 'pbar ' + c }, h('i', { style: { width: Math.max(0, Math.min(1, v)) * 100 + '%' } }));
+/** 說明文字：換行時優先斷在句子之間，不把詞拆開 */
+export const says = (t: string) => (t.match(/[^。？！]+[。？！」]*/g) ?? [t]).map(x => h('span.snt', null, x));
+/** 任務進度：括號裡的補充另起一行；只有一項的目標已有補充時，不重複顯示 0／1 */
+export const goalRow = (p: { text: string; n: number; of: number; ok: boolean }) => { const m = /^(.+?)（(.+)）$/.exec(p.text); return h('div.pg', { class: p.ok ? 'ok' : '' }, h('span', null, m ? m[1] : p.text, m && !p.ok ? h('small', null, m[2]) : null), p.ok ? h('b', null, '完成') : m && p.of === 1 ? null : h('b', null, `${p.n}／${p.of}`)); };
 export const mmss = (ms: number) => { const s = Math.ceil(ms / 1000), hh = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (hh ? hh + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s % 60).padStart(2, '0'); };
 export const hours = (m: number) => m < 60 ? `${m} 分鐘` : `${Math.floor(m / 60)} 小時${m % 60 ? ` ${m % 60} 分` : ''}`;
