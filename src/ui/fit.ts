@@ -10,7 +10,9 @@ const measure = () => { const tall = innerHeight > innerWidth, a = Math.min(scre
 function update(g: Game) {
   fit.top = parseFloat(getComputedStyle(probe).paddingTop) || 0; const gap = measure(); if (gap === fit.gap && root.style.getPropertyValue('--gap')) return; fit.gap = gap;
   /* 網頁從螢幕最頂端開始時，空的是底部：3D 畫面往下延伸；按鈕不動，免得有些 iOS 版本把它們切掉 */
-  root.style.setProperty('--gap', (fit.top > 0 ? gap : 0) + 'px'); root.classList.toggle('gap', gap > 0 && fit.top > 0); g.w.resize();
+  root.style.setProperty('--gap', (fit.top > 0 ? gap : 0) + 'px'); root.classList.toggle('gap', gap > 0 && fit.top > 0);
+  /* 狀態列獨立一條時，網頁本來就剛好；100vh 會多出一條而能捲動，改回 100% */
+  for (const e of [root, document.body]) e.style.height = gap > 0 && fit.top === 0 ? '100%' : ''; g.w.resize();
 }
 const PAPER = '#fffaf2'; let last = '', want = false, n = 0; const c2 = document.createElement('canvas'); c2.width = 4; c2.height = 1; const cx = c2.getContext('2d', { willReadFrequently: true });
 const paint = (c: string) => { if (c === last) return; last = c; root.style.setProperty('--edge', c); document.querySelector('meta[name=theme-color]')?.setAttribute('content', c); };
