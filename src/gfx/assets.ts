@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader, GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { CLASS_OF, SURF, lineMat, townMat } from './toon';
+import { ver } from './ver';
 
 export const BASE = (import.meta as any).env?.BASE_URL ?? '/';
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder as any);
@@ -10,7 +11,7 @@ const files = new Map<string, Promise<GLTF>>();
 export const progress = { total: 0, done: 0, on: () => { } };
 /** 載入 GLB；失敗會自動重試，並保留快取 */
 export function gltf(path: string): Promise<GLTF> {
-  let p = files.get(path); if (p) return p; progress.total++; const url = `${BASE}models/${path}-Claude.glb`;
+  let p = files.get(path); if (p) return p; progress.total++; const url = BASE + ver(`models/${path}-Claude.glb`);
   const go = (n: number): Promise<GLTF> => loader.loadAsync(url).catch(e => n > 0 ? new Promise<void>(r => setTimeout(r, 700 * (4 - n))).then(() => go(n - 1)) : Promise.reject(e));
   p = go(3).then(g => { progress.done++; progress.on(); return g; }, e => { files.delete(path); progress.done++; progress.on(); throw e; }); files.set(path, p); return p;
 }

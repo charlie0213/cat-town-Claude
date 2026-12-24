@@ -1,5 +1,6 @@
 // Made by Claude — 插畫風材質：柔和明暗交界、暖光冷影、透光樹葉、瓦片與水面反光、燈籠照亮周圍、四季與夜燈
 import * as THREE from 'three';
+import { ver } from './ver';
 
 const black = (() => { const t = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1); t.needsUpdate = true; return t; })();
 export const U = {
@@ -135,7 +136,7 @@ function patch(m: THREE.Material, town: boolean) {
 const mats = new Map<string, THREE.Material>();
 /** 人物貼圖：臉、身體、五官、髮絲。皮膚與頭髮是中性色，實際顏色由頂點顏色決定 */
 const TEX = ['face', 'body', 'feat', 'hair'] as const; const tex = new Map<string, THREE.Texture>(); let texP: Promise<void> | null = null;
-export const charTex = () => texP ??= Promise.all(TEX.map(async n => { const go = (k: number): Promise<THREE.Texture> => new THREE.TextureLoader().loadAsync(`${(import.meta as any).env?.BASE_URL ?? '/'}models/humans/tex-${n}-Claude.webp`).catch(e => k ? new Promise<void>(r => setTimeout(r, 900)).then(() => go(k - 1)) : Promise.reject(e)); const t = await go(3); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; tex.set(n, t); })).then(() => { }, e => { texP = null; throw e; });
+export const charTex = () => texP ??= Promise.all(TEX.map(async n => { const go = (k: number): Promise<THREE.Texture> => new THREE.TextureLoader().loadAsync(((import.meta as any).env?.BASE_URL ?? '/') + ver(`models/humans/tex-${n}-Claude.webp`)).catch(e => k ? new Promise<void>(r => setTimeout(r, 900)).then(() => go(k - 1)) : Promise.reject(e)); const t = await go(3); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; tex.set(n, t); })).then(() => { }, e => { texP = null; throw e; });
 /** 貼圖本身的平均亮度，染色時除回去 */
 const HAIR_K = .62, SKIN_K = .84;
 /** 角色用材質 */

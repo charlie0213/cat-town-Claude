@@ -1,4 +1,5 @@
 // Made by Claude — 介面小工具：建立元素、圖示、對話、提示與面板
+import { ver } from '../gfx/ver';
 export type Kid = Node | string | number | null | undefined | false | Kid[];
 type Props = Record<string, any>;
 type Head<S extends string> = S extends `${infer T}.${string}` ? T : S; type El<S extends string> = Head<S> extends keyof HTMLElementTagNameMap ? HTMLElementTagNameMap[Head<S>] : HTMLElement;
@@ -20,7 +21,7 @@ const I: Record<string, string> = {
 };
 export const ico = (n: string, c = '') => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ico ' + c); s.setAttribute('aria-hidden', 'true'); s.innerHTML = I[n] ?? I.paw; return s; };
 export const btn = (label: Kid, on: () => void, o: { c?: string; i?: string; dis?: boolean; title?: string } = {}) => h('button', { class: 'btn ' + (o.c ?? ''), type: 'button', disabled: !!o.dis, 'aria-label': o.title, onclick: (e: Event) => { e.stopPropagation(); on(); } }, o.i ? ico(o.i) : null, label ? h('span', null, label) : null);
-export const thumb = (id: string, c = '', alt = '') => { const i = h('img', { class: 'th ' + c, src: `${(import.meta as any).env?.BASE_URL ?? '/'}thumbs/${id}-Claude.webp`, alt, loading: 'lazy', draggable: 'false' }); return i; };
+export const thumb = (id: string, c = '', alt = '') => { const i = h('img', { class: 'th ' + c, src: ((import.meta as any).env?.BASE_URL ?? '/') + ver(`thumbs/${id}-Claude.webp`), alt, loading: 'lazy', draggable: 'false' }); return i; };
 export const bar = (v: number, c = '') => h('div', { class: 'pbar ' + c }, h('i', { style: { width: Math.max(0, Math.min(1, v)) * 100 + '%' } }));
 export const mmss = (ms: number) => { const s = Math.ceil(ms / 1000), hh = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (hh ? hh + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s % 60).padStart(2, '0'); };
 export const hours = (m: number) => m < 60 ? `${m} 分鐘` : `${Math.floor(m / 60)} 小時${m % 60 ? ` ${m % 60} 分` : ''}`;
