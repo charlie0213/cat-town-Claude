@@ -38,7 +38,10 @@ export class Game {
   async do(t: Act, quiet = false): Promise<any> { try { return await this.st.act(t); } catch (e) { if (!quiet) this.ui.error(e); return undefined; } }
   wants(e: string, isle = this.w.isle) { const s = this.st.s, q = mainQuest(s); if (s.main.acc && q) { const P = mainProg(s); if (q.goals.some((g, i) => g.t === 'ev' && g.e === e && !P[i].ok)) return true; } if (isle > 0 && s.isles[isle]?.acc) { const iq = isleQuest(s, isle), P = isleProg(s, isle); if (iq?.goals.some((g, i) => g.t === 'ev' && g.e === e && !P[i].ok)) return true; } return s.side.some(x => { const d = sideDef(x); return x.on && d.goal.t === 'ev' && d.goal.e === e && x.ev.length < d.goal.n; }); }
   async ev(e: string, key: string) { if (this.visiting || !this.wants(e)) return; const I = this.st.s.isles[this.w.isle], id = [e, key, this.st.s.main.i, this.w.isle, I?.q, this.st.s.side.map(x => x.k)].join(); if (this.evs.has(id)) return; this.evs.add(id); if (await this.do({ t: 'ev', e, key, isle: this.w.isle }, true) === undefined) this.evs.delete(id); else if (['pan', 'zoom', 'move', 'steam', 'footprint', 'isle', 'water', 'sweep', 'ring', 'sit', 'night', 'wish', 'gift', 'beam', 'tour'].includes(e)) this.au.play('get', .5); }
-  private changed() { this.applyOpt(); if (!this.hold && this.mode !== 'title' && !this.visiting) { this.w.focusK = this.focusK(); this.w.sync(this.st.s); this.season(); this.quests(); } this.bt = 0; this.drawHud(); this.ui.draw(); }
+  /** 正在挑外型，先不要換掉試穿中的衣服 */ fitting = false;
+  /** 畫面上的鎮長永遠跟存檔一致：登入後、或在別台裝置換了外型時，這裡會跟著換 */
+  wear() { const a = this.w.mayor?.a; if (a?.loaded && !this.fitting) a.dress(this.st.s.look).catch(() => { }); }
+  private changed() { this.applyOpt(); this.wear(); if (!this.hold && this.mode !== 'title' && !this.visiting) { this.w.focusK = this.focusK(); this.w.sync(this.st.s); this.season(); this.quests(); } this.bt = 0; this.drawHud(); this.ui.draw(); }
   private focusK() { const f = this.st.s.focus; return f && f.target !== null ? { k: f.target, start: f.start - this.st.skew, dur: f.dur } : null; }
   /** 劇情期間暫緩世界更新，結束後一次套用 */
   async held<T>(f: () => Promise<T>): Promise<T> { this.hold = true; try { return await f(); } finally { this.hold = false; this.changed(); } }
