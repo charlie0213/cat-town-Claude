@@ -1,12 +1,13 @@
 // Made by Claude — 插畫風材質：柔和明暗交界、暖光冷影、透光樹葉、瓦片與水面反光、燈籠照亮周圍、四季與夜燈
 import * as THREE from 'three';
-import { ver } from './ver';
+import { ver } from './ver'; import { TURF_M } from './turf';
+const T = (1 / TURF_M).toFixed(4);
 
 const black = (() => { const t = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1); t.needsUpdate = true; return t; })();
 export const U = {
   uTime: { value: 0 }, /** 臉部寫進 alpha 的值：後製用來避開環境遮蔽，直接輸出圖片時設 1 */ uFaceA: { value: .1 }, uNight: { value: 0 }, uSnow: { value: 0 }, uWind: { value: 1 }, uLine: { value: 1 },
   /** 立體雜訊與細節強度（未產生雜訊時為 0，外觀退回單色） */
-  uN3: { value: null as THREE.Texture | null }, uDet: { value: 0 },
+  uN3: { value: null as THREE.Texture | null }, uDet: { value: 0 }, /** 草地筆觸貼圖 */ uTurf: { value: black as THREE.Texture },
   /** 日光方向、天頂與地平線顏色、地面反光：供反射與輪廓光使用 */
   uSunD: { value: new THREE.Vector3(.4, .8, .5) }, uSkyU: { value: new THREE.Color('#a9c4e6') }, uSkyH: { value: new THREE.Color('#fbe0e6') }, uGndC: { value: new THREE.Color('#b9a58f') },
   /** 雲影：位移 xy、尺度、深淺 */
@@ -43,7 +44,7 @@ const VERT_WP = `
 #endif
 `;
 const FRAG_COMMON = `
-varying vec3 vWP; uniform float uNight, uSnow, uDet, uTime, uWet, uLampK; uniform highp sampler3D uN3; uniform vec3 uSunD, uSkyU, uSkyH, uGndC, uFill; uniform vec4 uClS, uLampB; uniform sampler2D uLampT; uniform vec3 uLampC;
+varying vec3 vWP; uniform float uNight, uSnow, uDet, uTime, uWet, uLampK; uniform highp sampler3D uN3; uniform vec3 uSunD, uSkyU, uSkyH, uGndC, uFill; uniform vec4 uClS, uLampB; uniform sampler2D uLampT, uTurf; uniform vec3 uLampC;
 float gGloss = 0., gPow = 24., gTrans = 0., gCloud = 1.; int gS = 0; vec3 gB = vec3(0.); vec3 gSpec = vec3(0.), gF0 = vec3(0.); float gFres = 0.;
 `;
 const FRAG_HEAD = `
@@ -69,7 +70,10 @@ const FRAG_COLOR = `
     else if (gS == 7) { float wv = sin(vLP.y * 520.) * sin((vLP.x + vLP.z) * 520.); diffuseColor.rgb *= 1. + (wv * .05 + (texture(uN3, vLP * 2.).b - .5) * .12) * near; gTrans = .35; }
     else if (gS == 14) { gGloss = .55; gPow = 40.; gFres = .22; diffuseColor.rgb *= 1. + (texture(uN3, vLP * vec3(1.2, 9., 1.2)).a - .5) * .1 * midd; }
     else if (gS == 12 || gS == 13) { float q = gS == 12 ? vLP.z : vLP.x, l = gS == 12 ? vLP.x : vLP.z, pw = max(fwidth(q), 1e-5), d = abs(fract(q / .026) - .5) * .026, ln = (1. - smoothstep(.0014, .0014 + pw, .013 - d)) * min(1., .0042 / pw); float st = texture(uN3, vec3(l * .9, q * 34., .4)).a * .6 + texture(uN3, vec3(l * 3.1, q * 13., .7)).b * .4, wv = sin(q * 1450.) * (1. - smoothstep(.0005, .0022, pw)); diffuseColor.rgb *= 1. + (st - .5) * .26 * midd + wv * .05 - ln * .2 * step(.5, vLN.y); gGloss = .1; gPow = 14.; }
-    if (cls == 2 || gS == 5) { vec2 g = vWP.xz; vec4 a = texture(uN3, vec3(g * .035, .2)), b = texture(uN3, vec3(mat2(.8, .6, -.6, .8) * g * .083, .7)); float m = a.b * .65 + b.b * .35; diffuseColor.rgb *= mix(vec3(1.), cls == 2 ? mix(vec3(.74, .85, .76), vec3(1.08, 1.04, .9), smoothstep(.3, .7, m)) : vec3(mix(.86, 1.07, smoothstep(.3, .7, m))), uDet * (1. - uSnow * .7)); gTrans = cls == 2 ? .12 : 0.; }
+    if (cls == 2 || gS == 5) { vec2 g = vWP.xz; vec4 a = texture(uN3, vec3(g * .035, .2)), b = texture(uN3, vec3(mat2(.8, .6, -.6, .8) * g * .083, .7)); float m = a.b * .65 + b.b * .35; diffuseColor.rgb *= mix(vec3(1.), cls == 2 ? mix(vec3(.74, .85, .76), vec3(1.08, 1.04, .9), smoothstep(.3, .7, m)) : vec3(mix(.86, 1.07, smoothstep(.3, .7, m))), uDet * (1. - uSnow * .7));
+      /* 草的筆觸：依世界位置貼在地面，兩份錯開混合，看不出重複 */
+      if (cls == 2 && vLN.y > .5) { float t = mix(texture(uTurf, g * ${T}).r, texture(uTurf, mat2(.985, .174, -.174, .985) * g * ${T} * .87 + .37).r, smoothstep(.42, .58, b.b)) - .5; diffuseColor.rgb *= 1. + t * uDet * (1. - uSnow) * vec3(.92, .74, .6); }
+      gTrans = cls == 2 ? .12 : 0.; }
     if (cls == 1 || cls == 3 || cls == 4) { gTrans = .85; float v = texture(uN3, vWP * .55).b; diffuseColor.rgb *= 1. + (v - .5) * .5 * uDet; gGloss = .06; gPow = 14.; }
   #endif
   float snow = uSnow * smoothstep(.45, .75, vLN.y) * (cls == 5 ? 0.0 : 1.0) * step(vFx.x, .01) * (1. - vI.w); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.93, .95, .99), snow * .92);

@@ -1,6 +1,8 @@
 // Made by Claude — 立體雜訊：啟動時在顯示卡上算一次，供雲海、雲影、木紋、石紋與水波共用
 import * as THREE from 'three';
 import { U } from './toon';
+import { turfTexture } from './turf';
+let turf: THREE.Texture | null = null;
 
 const F = `varying vec2 vU; uniform float uZ;
 vec3 h3(vec3 p, float f){ p = mod(p, f); vec3 q = vec3(dot(p, vec3(127.1, 311.7, 74.7)), dot(p, vec3(269.5, 183.3, 246.1)), dot(p, vec3(113.5, 271.9, 124.6))); return fract(sin(q) * 43758.5453); }
@@ -14,5 +16,5 @@ void main(){ vec3 u = vec3(vU, uZ);
 export function makeNoise(r: THREE.WebGLRenderer, n = 64) {
   const rt = new THREE.WebGL3DRenderTarget(n, n, n, { depthBuffer: false }), t = rt.texture; t.format = THREE.RGBAFormat; const gl = r.getContext(); t.type = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float') ? THREE.HalfFloatType : THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.generateMipmaps = false;
   const m = new THREE.ShaderMaterial({ uniforms: { uZ: { value: 0 } }, vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: F, depthTest: false, depthWrite: false }); const s = new THREE.Scene(), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m), c = new THREE.Camera(); q.frustumCulled = false; s.add(q);
-  const old = r.getRenderTarget(), sh = r.shadowMap.needsUpdate; r.shadowMap.needsUpdate = false; for (let z = 0; z < n; z++) { m.uniforms.uZ.value = (z + .5) / n; r.setRenderTarget(rt, z); r.render(s, c); } r.setRenderTarget(old); r.shadowMap.needsUpdate = sh; q.geometry.dispose(); m.dispose(); U.uN3.value = t; U.uDet.value = 1; return rt;
+  const old = r.getRenderTarget(), sh = r.shadowMap.needsUpdate; r.shadowMap.needsUpdate = false; for (let z = 0; z < n; z++) { m.uniforms.uZ.value = (z + .5) / n; r.setRenderTarget(rt, z); r.render(s, c); } r.setRenderTarget(old); r.shadowMap.needsUpdate = sh; q.geometry.dispose(); m.dispose(); U.uN3.value = t; U.uDet.value = 1; if (!turf) U.uTurf.value = turf = turfTexture(); return rt;
 }
