@@ -1,10 +1,18 @@
 // Made by Claude — 自然長出的樹不能擋住扭蛋機
 import { describe, expect, it } from 'vitest';
-import { hides, wild } from '../src/world/wild';
+import { hides, stored, wild } from '../src/world/wild';
 import { Save, center, newSave } from '../src/engine/state';
 import { applyAction, importSave, visitView } from '../src/engine/rules';
+import { gravel } from '../src/world/road';
 const T0 = 1793498460000, base = newSave(T0, 1);
 const bld = (k: number, id: string, x: number, z: number) => ({ k, id, isle: 0, x, z, r: 0, lv: 1, need: 0, got: 0, t: T0 });
+describe('碎石路', () => {
+  it('開口一定對著相鄰的路，封住的邊沒有路；單獨一塊照玩家的方向', () => {
+    /* 每個模型沒旋轉時的開口：東、北、西、南 */ const open: Record<string, number[]> = { 'path-gravel': [0, 2], 'path-gravel-l': [0, 3], 'path-gravel-t': [0, 2, 3], 'path-gravel-x': [0, 1, 2, 3] }, D = [[1, 0], [0, -1], [-1, 0], [0, 1]];
+    for (let m = 1; m < 16; m++) { const has = (x: number, z: number) => D.some(([a, b], i) => m >> i & 1 && a === x && b === z), g = gravel(has, 0, 0, 1), o = open[g.id].map(i => (i + g.r) % 4); for (let i = 0; i < 4; i++) if (m >> i & 1) expect(o, `${m}`).toContain(i); if (![1, 2, 4, 8].includes(m)) expect(o.length).toBe([0, 1, 2, 3].filter(i => m >> i & 1).length); expect(g.joined).toBe(true); }
+    for (let r = 0; r < 4; r++) expect(gravel(() => false, 0, 0, r)).toEqual({ id: 'path-gravel', r, joined: false });
+  });
+});
 describe('空地上的樹', () => {
   it('扭蛋機放在主島任何地方、轉任何方向，正面都沒有樹', () => {
     const areas = ['front', 'shop', 'onsen', 'shrine', 'port'] as Save['areas']; let bad = 0, near = 0;
@@ -26,6 +34,15 @@ describe('空地上的樹', () => {
     for (const t of wild(base, 0)) if (t.k !== 'front:0') expect(at(s, t.k)).toEqual(t);
     expect((visitView(s) as any).trees).toEqual({ 'front:0': [4, 4] }); expect(importSave({ ...s, trees: { ...s.trees, bad: [1, 1], 'front:2': ['x', 1] } }, T0).trees).toEqual({ 'front:0': [4, 4] });
     const b = { ...s, bld: [bld(10, 'station', 3, 3)] } as Save; expect([at(b, 'front:0').x, at(b, 'front:0').z]).not.toEqual([4.5, 4.5]); s = act(s, { t: 'tree', id: 'front:0', x: null, z: null }); expect(at(s, 'front:0')).toEqual(at(base, 'front:0'));
+  });
+  it('樹可以收進倉庫，再種回任何一座島', () => {
+    const c = { now: T0, rng: () => .5 }, act = (s: Save, t: any) => applyAction(s, t, c).s, two = { ...base, isles: [...base.isles, { theme: 'bamboo', seed: 3, name: '竹', q: 0, acc: false, ev: [], lit: false, at: T0 }] } as Save, n0 = wild(two, 0).length, n1 = wild(two, 1).length, id = wild(two, 0)[0].id;
+    let s = act(two, { t: 'tree', id: 'front:0', x: null, z: null, store: true }); expect(stored(s).map(t => [t.k, t.id])).toEqual([['front:0', id]]); expect(wild(s, 0)).toEqual(wild(two, 0).filter(t => t.k !== 'front:0'));
+    expect(importSave(s, T0).trees).toEqual({ 'front:0': 0 }); expect(wild(visitView(s) as any, 0)).toHaveLength(n0 - 1);
+    let spot: [number, number] | null = null; for (let x = 0; x < 12 && !spot; x++) for (let z = 0; z < 12 && !spot; z++) try { s = act(s, { t: 'tree', id: 'front:0', x, z, isle: 1 }); if (wild(s, 1).some(t => t.k === 'front:0' && t.x === x + .5 && t.z === z + .5)) spot = [x, z]; } catch { /* 有東西 */ }
+    expect(spot).toBeTruthy(); expect(stored(s)).toEqual([]); expect(wild(s, 0)).toHaveLength(n0 - 1); expect(wild(s, 1)).toHaveLength(n1 + 1); expect(importSave(s, T0).trees).toEqual({ 'front:0': [...spot!, 1] }); expect(importSave({ ...s, trees: { 'front:0': [1, 1, 9] } }, T0).trees).toEqual({});
+    expect(() => act(s, { t: 'tree', id: 'front:1', x: spot![0], z: spot![1], isle: 1 })).toThrow('放不下'); expect(() => act(s, { t: 'tree', id: 'front:1', x: 1, z: 1, isle: 7 })).toThrow();
+    s = act(s, { t: 'tree', id: 'front:0', x: null, z: null }); expect(wild(s, 0)).toEqual(wild(two, 0));
   });
   it('剛拿到扭蛋機時，擋到的樹會換位置而不是消失，也不擋房子正面', () => {
     const s = { ...base, areas: ['front'], bld: [bld(10, 'station', 2, 0), bld(11, 'machiya', 0, 3)], dec: [...base.dec, { k: 12, id: 'gacha', isle: 0, x: 2, z: 5, r: 0, p: 0 }] } as Save;

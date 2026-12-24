@@ -28,7 +28,7 @@ export interface Save {
   focus: Focus | null; report: Report | null; stats: Record<string, Record<string, number>>; plays: number;
   day: { d: number; shop: number; side: number }; days: number; seas: Record<string, { n: number; t: number; f: number }>;
   opt: Opt; recent: { a: string; r: unknown }[];
-  /** 玩家搬過的自然樹：編號 → 格子。沒搬過的不記 */ trees?: Record<string, [number, number]>;
+  /** 玩家安排過的自然樹：編號 → 0 收在倉庫、[x, z] 搬過、[x, z, 島] 搬到別座島。沒動過的不記 */ trees?: Record<string, 0 | [number, number] | [number, number, number]>;
 }
 /** 自然樹的編號：主島用街區（front:0），浮島用島（i2:0） */
 export const treeIsle = (s: Save, key: string): number | null => { const m = /^(?:(front|shop|onsen|shrine|port)|i([1-9]\d{0,2})):\d$/.exec(key); if (!m) return null; if (m[1]) return s.areas.includes(m[1] as AreaId) ? 0 : null; return s.isles[+m[2]] ? +m[2] : null; };

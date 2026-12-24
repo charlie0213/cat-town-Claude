@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { FURN, FloorKind, Put, ROOMS, RoomDef, Side, Win, floorAt } from '../../src/data/rooms';
 import { BUILDING } from '../../src/data/buildings';
 import { G, Model, Part, V3, emptyG, lin, mixHex, smoothNormals } from './lib/geo';
-import { C, beam, noren, resetIds, rng, sheet, vary } from './lib/kit';
+import { C, beam, noren, resetIds, rng, sheet, vary } from './lib/kit'; import { part2, settle } from './lib/settle';
 import { TAU, put, rocks } from './lib/props';
 import { FURNS } from './furn';
 import { land } from './decor';
@@ -48,8 +48,11 @@ function iwall(o: WallCtx, xf: { x: number; z: number; ry: number }) {
   const gaps = (test: (q: Win) => boolean, extra: [number, number][] = []) => { const cut = [...ops.filter(test).map(q => [q.x - q.w / 2 - .03, q.x + q.w / 2 + .03] as [number, number]), ...extra].sort((a, b) => a[0] - b[0]), out: [number, number][] = []; let s = -L / 2; for (const [a, b] of cut) { if (a > s + .03) out.push([s, a]); s = Math.max(s, b); } if (L / 2 > s + .03) out.push([s, L / 2]); return out; };
   if (bh > .2) at(F, p => { for (const [a, b] of gaps(q => !!(q as any).door || q.y < bh)) p.box(b - a, .035, T + .044, (a + b) / 2, bh - .012, -T / 2 + .002, wood, { r: .008 }); });
   at(F, p => { for (const [a, b] of gaps(q => !!(q as any).door)) { const n = Math.max(1, Math.round((b - a) / .1)); let s = a, y = o.fy(a + .01); for (let i = 1; i <= n; i++) { const u = a + (b - a) * i / n, yy = i === n ? -9 : o.fy(u + .01); if (yy !== y) { p.box(u - s, .065, T + .036, (s + u) / 2, y, -T / 2 + .002, wd, { r: .006 }); s = u; y = yy; } } } });
-  const ny = Math.max(1.13, ...ops.filter(q => q.t !== 'round').map(q => top(q) + .045)); if (ny < h - .16 && !clothy && !glassy) at(F, p => { for (const [a, b] of gaps(q => q.t === 'round' && top(q) > ny - .04, o.hang.filter(v => v[2] < ny + .07 && v[3] > ny - .02).map(v => [v[0] - .02, v[1] + .02]))) p.box(b - a, .05, T + .05, (a + b) / 2, ny, -T / 2 + .002, wood, { r: .008 }); });
-  const hit = (u: number) => ops.some(q => Math.abs(q.x - u) < q.w / 2 + (q.t === 'round' ? .1 : .075)) || o.hang.some(v => u > v[0] - .05 && u < v[1] + .05); const pw = glassy ? .06 : .085; const n = Math.max(1, Math.round(L / 1.15)); at(F, p => { for (let i = 0; i <= n; i++) { const e = i === 0 || i === n, u = e ? (i ? 1 : -1) * (L / 2 - pw / 2 + .008) : -L / 2 + L * i / n; if (e ? !o.ends : hit(u)) continue; p.box(e ? pw + .016 : pw, h - GY, e ? T + .054 : T + .042, u, GY, -T / 2 + .001, vary(wood, R, .05), { r: .012 }); } p.box(L, .06, T + .05, 0, h - .06, -T / 2, wood, { r: .01 }); p.box(L + (o.ends ? .04 : 0), .028, T + .06, 0, h, -T / 2, wd, { r: .008 }); });
+  const hit = (u: number) => ops.some(q => Math.abs(q.x - u) < q.w / 2 + (q.t === 'round' ? .1 : .075)) || o.hang.some(v => u > v[0] - .05 && u < v[1] + .05), n = Math.max(1, Math.round(L / 1.15)), posts = [-L / 2, ...Array.from({ length: n - 1 }, (_, i) => -L / 2 + L * (i + 1) / n).filter(u => !hit(u)), L / 2];
+  // 長押遇到掛在牆上的東西時，整段收到兩旁的柱子為止，不留一小截懸空的木條；靠牆的大櫃子則直接頂著櫃側
+  const stop = (v: [number, number, number, number]): [number, number] => v[2] < .3 ? [v[0] - .02, v[1] + .02] : [Math.max(...posts.filter(u => u <= v[0])), Math.min(...posts.filter(u => u >= v[1]))];
+  const ny = Math.max(1.13, ...ops.filter(q => q.t !== 'round').map(q => top(q) + .045)); if (ny < h - .16 && !clothy && !glassy) at(F, p => { for (const [a, b] of gaps(q => q.t === 'round' && top(q) > ny - .04, o.hang.filter(v => v[2] < ny + .07 && v[3] > ny - .02).map(stop))) p.box(b - a, .05, T + .05, (a + b) / 2, ny, -T / 2 + .002, wood, { r: .008 }); });
+  const pw = glassy ? .06 : .085; at(F, p => { for (let i = 0; i <= n; i++) { const e = i === 0 || i === n, u = e ? (i ? 1 : -1) * (L / 2 - pw / 2 + .008) : -L / 2 + L * i / n; if (e ? !o.ends : hit(u)) continue; p.box(e ? pw + .016 : pw, h - GY, e ? T + .054 : T + .042, u, GY, -T / 2 + .001, vary(wood, R, .05), { r: .012 }); } p.box(L, .06, T + .05, 0, h - .06, -T / 2, wood, { r: .01 }); p.box(L + (o.ends ? .04 : 0), .028, T + .06, 0, h, -T / 2, wd, { r: .008 }); });
   // 開口
   for (const q of ops) { const a = q.x - q.w / 2, b = q.x + q.w / 2, y = q.y, H = q.h;
     if (q.t === 'round') { const c = q.w / 2; at(F, p => { p.torus(c, .034, q.x, y, -T / 2 + .03, wd, { seg: 40, rad: 8 }); p.torus(c + .004, .022, q.x, y, -T, wd, { seg: 36, rad: 6 }); }); at(N, p => { for (let i = -3; i <= 3; i++) { const u = i * c * .27, l = Math.sqrt(c * c - u * u) * 2 - .02; if (i % 2 === 0 || Math.abs(i) === 3) p.cyl(.008, .008, l, q.x + u, y, -T / 2 - .01, '#a9975f', { c: true, seg: 7 }); if (Math.abs(i) === 2) p.cyl(.008, .008, l, q.x, y + u, -T / 2 + .006, '#a9975f', { rz: 90, c: true, seg: 7 }); } }); continue; }
@@ -116,6 +119,6 @@ export function makeRoom(id: string): Model {
 }
 export const ROOM_KEYS = [...ROOMS.map(r => 'room-' + r.id), ...Object.keys(FURN).map(k => 'in-' + k)];
 export const roomKind = (k: string) => k.startsWith('room-') ? 'room' : 'furniture';
-export async function makeRoomSet(k: string): Promise<Model> { if (k.startsWith('room-')) return makeRoom(k.slice(5)); const id = k.slice(3), f = FURN[id], fn = FURNS[id]; if (!fn) throw new Error('沒有家具 ' + id); const m = new Model(k, f.n); m.aoDist = .35; fn(m); m.lod = 0; if (f.wall) m.ground = false; m.extras.b = bounds(m); return m; }
+export async function makeRoomSet(k: string): Promise<Model> { if (k.startsWith('room-')) return makeRoom(k.slice(5)); const id = k.slice(3), f = FURN[id], fn = FURNS[id]; if (!fn) throw new Error('沒有家具 ' + id); const m = new Model(k, f.n); m.aoDist = .35; fn(m); if (!process.env.RAW) { for (const l of settle(m, !!f.wall)) console.log(l); part2(m); } m.lod = 0; if (f.wall) m.ground = false; m.extras.b = bounds(m); return m; }
 /** 實際外框（檢查模型有沒有超出資料裡的長寬） */
 const bounds = (m: Model) => { const a = [9, 9, 9, -9, -9, -9]; for (const p of m.parts) for (let k = 0; k < p.g.p.length; k++) { const v = p.g.p[k]; a[k % 3] = Math.min(a[k % 3], v); a[3 + k % 3] = Math.max(a[3 + k % 3], v); } return a.map(v => Math.round(v * 1000) / 1000); };

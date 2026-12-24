@@ -70,6 +70,13 @@ export const CATS: CatDef[] = [
 ];
 export const CAT = Object.fromEntries(CATS.map(x => [x.id, x])) as Record<string, CatDef>;
 export const POOL = CATS.filter(x => x.tier !== 'main');
+/** 小鎮夥伴：一開始就在的貓，列在圖鑑裡，不算在扭蛋收集數量內 */
+export interface Partner { id: string; name: string; job: string; nature: Nature; likes: string; intro: string; sig: string }
+export const PARTNERS: Partner[] = [
+  { id: 'stationmaster', name: '站長貓', job: '小車站站長', nature: 'sweet', likes: '準時響起的鐘聲', intro: '燈全熄了的那些日子，只有牠每天還是到月台敲鐘。你下車的那一刻，牠等了很久。', sig: '端正站好敬禮' },
+  { id: 'worker-a', name: '施工貓・阿木', job: '木工', nature: 'lively', likes: '剛刨好的木頭香', intro: '你專心的時候，叮叮咚咚的聲音多半是牠。釘子從來不會釘歪。', sig: '敲敲打打' },
+  { id: 'worker-b', name: '施工貓・小釘', job: '搬運與測量', nature: 'curious', likes: '捲尺彈回來的聲音', intro: '阿木的搭檔。量三次才肯放一塊木板，所以房子都很穩。', sig: '扛著木材小跑步' },
+];
 /** 背景角色，不計入收集 */
 export const NPC_CATS = [
   { id: 'stationmaster', name: '站長貓' }, { id: 'worker-a', name: '施工貓・阿木' }, { id: 'worker-b', name: '施工貓・小釘' },
