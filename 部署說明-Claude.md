@@ -10,6 +10,8 @@
 
 更新 `main` 分支後，GitHub 會自動測試、建置並發布網頁。後端要另外部署，見第二節。
 
+玩家開著的網頁每 10 分鐘會檢查一次新版，沒有在操作時自動換上。設定頁最下面的「版本」是建置時間，可以用來確認是不是最新版。
+
 ## 一、GitHub Pages
 
 1. 專案頁 **Settings → Pages → Build and deployment**，Source 選 **GitHub Actions**。

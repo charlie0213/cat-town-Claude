@@ -2,7 +2,7 @@
 import { BUILDING } from '../../src/data/buildings';
 import { Model, V3, mixHex } from './lib/geo';
 import { C, Open, RoofO, base, beam, catFinial, chochin, fishShape, nobori, noren, resetIds, rng, roof, room, sheet, sign, text, vary } from './lib/kit';
-import { TAU, aframe, andon, barrel, bench, bicycle, books, bucket, bush, catStatue, crate, dango, fence, flowerBloom, garland, gasLamp, grassTuft, hotspring, leaves, maneki, postLantern, postbox, pot, put, rocks, shimenawa, stoneLantern, taiyakiProp, teaSet, torii, trunk, wagasa, windbell, zabuton } from './lib/props';
+import { TAU, aframe, andon, barrel, bench, bicycle, books, bucket, bush, catStatue, crate, dango, fence, flowerBloom, garland, gasLamp, hotspring, leaves, maneki, postLantern, postbox, pot, put, rocks, shimenawa, stoneLantern, taiyakiProp, teaSet, torii, trunk, wagasa, windbell, zabuton } from './lib/props';
 
 type Fn = (m: Model, L: number) => void; const D = (m: Model) => m.part('details'), FN = (m: Model) => m.part('fine', 'fine');
 /** 貓咪專用小門 */
@@ -170,4 +170,4 @@ export function stage(m: Model, id: string, n: number) {
   if (n >= 3) { const a = mass[0], x0 = (a.x ?? 0) - a.w / 2 - .2, z0 = a.z ?? 0, bam = '#b7b26e', top = a.h + .25; for (const z of [-a.d / 2, 0, a.d / 2]) for (const dx of [0, -.24]) p.cyl(.022, .024, top, x0 + dx, 0, z0 + z, vary(bam, R, .08), { seg: 7 }); for (let y = .55; y < top; y += .6) { for (let i = 0; i < 3; i++) p.box(.075, .025, a.d + .2, x0 - .04 - i * .08, y, z0, vary(C.woodP, R, .1), { r: .005 }); p.cyl(.018, .018, a.d + .3, x0 - .25, y + .3, z0, bam, { rx: 90, c: true, seg: 6 }); } put(m, { x: x0 + .02, z: z0 + a.d / 2 + .22, rx: -10 }, t => { for (const s of [1, -1]) D(t).cyl(.017, .019, top, s * .1, 0, 0, C.woodP, { seg: 6 }); for (let i = 1; i < top / .17; i++) D(t).cyl(.012, .012, .2, 0, i * .17, 0, C.woodP, { rz: 90, c: true, seg: 6 }); }); if (n === 3) logs(W * .3, H * .34, 90); else { bucket(p, W * .3, .03, H * .36, 1.1); crate(m, W * .1, H * .38, { s: .9 }); } }
 }
 export async function makeBuilding(key: string) { resetIds(); const [id, s] = key.split(':'); const b = BUILDING[id]; const m = new Model(`${id}-${s}`, s[0] === 's' ? `${b.name}・${['整地', '地基', '木架', '屋頂與牆面'][+s[1] - 1]}` : `${b.name}・${s[1]} 級`); if (s[0] === 's') stage(m, id, +s[1]); else B[id](m, +s[1]); m.lod = id === 'lighthouse' || id === 'kamakura' ? .5 : id === 'observatory' ? .42 : .2; m.aoDist = .5; m.parts = m.parts.filter(p => p.g.i.length > 3); return m; }
-export const BUILDING_KEYS = Object.keys(B).flatMap(id => ['s1', 's2', 's3', 's4', 'l1', 'l2', 'l3', 'l4', 'l5'].map(s => `${id}:${s}`)); void grassTuft;
+export const BUILDING_KEYS = Object.keys(B).flatMap(id => ['s1', 's2', 's3', 's4', 'l1', 'l2', 'l3', 'l4', 'l5'].map(s => `${id}:${s}`));

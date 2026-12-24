@@ -17,11 +17,12 @@ const mock = (): Plugin => ({
   },
 });
 export default defineConfig(({ command }) => ({
-  define: { __FILE_VER__: JSON.stringify(command === 'build' ? fileVer() : {}) },
+  define: { /** 建置時間，顯示在設定頁，方便確認是不是新版 */ __BUILT__: JSON.stringify(new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Taipei' }).slice(0, 16)), __FILE_VER__: JSON.stringify(command === 'build' ? fileVer() : {}) },
   base: process.env.BASE_PATH ?? '/', build: { target: 'es2022', chunkSizeWarningLimit: 1500, rollupOptions: { output: { manualChunks: (id: string) => id.includes('node_modules/three') ? 'three' : undefined } } },
   plugins: [mock(), VitePWA({
     registerType: 'autoUpdate', injectRegister: false, includeAssets: ['icons/*.png'],
     manifest: { name: '貓咪小鎮', short_name: '貓咪小鎮', description: '專心一會兒，小鎮就亮起一盞燈。Made by Claude', lang: 'zh-Hant-TW', display: 'standalone', orientation: 'any', background_color: '#cfc3e0', theme_color: '#cfc3e0', icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icons/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] },
-    workbox: { globPatterns: ['**/*.{js,css,html,woff2,png}'], globIgnores: ['**/thumbs/**'], maximumFileSizeToCacheInBytes: 4e6, runtimeCaching: [{ urlPattern: /\/(models|thumbs)\/.*\.(glb|webp|json)/, handler: 'CacheFirst', options: { cacheName: 'cat-town-models-2', expiration: { maxEntries: 1500, purgeOnQuotaError: true } } }] },
+    /* 新版下載好就立刻接手；少了這兩項，要關掉所有分頁才會更新 */
+    workbox: { skipWaiting: true, clientsClaim: true, globPatterns: ['**/*.{js,css,html,woff2,png}'], globIgnores: ['**/thumbs/**'], maximumFileSizeToCacheInBytes: 4e6, runtimeCaching: [{ urlPattern: /\/(models|thumbs)\/.*\.(glb|webp|json)/, handler: 'CacheFirst', options: { cacheName: 'cat-town-models-2', expiration: { maxEntries: 1500, purgeOnQuotaError: true } } }] },
   })],
 }));

@@ -4,12 +4,12 @@ import { THEME_SIZE, ThemeId } from './land';
 export interface ThemeDef { id: ThemeId; name: string; b: string; words: string[]; decor: string; scenery: string[]; find: { e: string; prop: string; text: string }; light: string; intro: string }
 export const THEMES: ThemeDef[] = [
   { id: 'bamboo', name: '竹林', b: 'bamboohut', words: ['青', '風聲', '竹影', '綠雨', '晨霧'], decor: 'bamboo', scenery: ['bamboo-grove', 'rock-a', 'bamboo-grove', 'rock-b'], find: { e: 'isle', prop: 'prop-tea-leaf', text: '收集竹林裡的嫩葉' }, light: 'stone-lantern', intro: '風一吹，整座島都在說話。' },
-  { id: 'rice', name: '稻田', b: 'watermill', words: ['黃金', '蛙鳴', '新米', '水鏡', '稻香'], decor: 'nobori', scenery: ['paddy', 'paddy', 'susuki', 'paddy'], find: { e: 'isle', prop: 'prop-small-bell', text: '找回趕鳥用的鈴鐺' }, light: 'andon', intro: '水田像一面面小鏡子，裝著天空。' },
+  { id: 'rice', name: '稻田', b: 'watermill', words: ['黃金', '蛙鳴', '新米', '水鏡', '稻香'], decor: 'nobori', scenery: ['paddy', 'paddy', 'rock-b', 'paddy'], find: { e: 'isle', prop: 'prop-small-bell', text: '找回趕鳥用的鈴鐺' }, light: 'andon', intro: '水田像一面面小鏡子，裝著天空。' },
   { id: 'valley', name: '溫泉山谷', b: 'ryokan', words: ['湯煙', '石上', '白霧', '月見', '紅橋'], decor: 'shishi', scenery: ['rock-a', 'prop-steam-hole', 'rock-a', 'prop-steam-hole'], find: { e: 'isle', prop: 'prop-onsen-bubble', text: '追回跑掉的溫泉泡泡' }, light: 'stone-lantern', intro: '熱氣從石縫裡冒出來，暖暖的。' },
   { id: 'market', name: '燈籠夜市', b: 'yatai', words: ['千燈', '宵夜', '太鼓', '金魚', '夜風'], decor: 'barrels', scenery: ['lantern-string', 'lantern-string', 'lantern-string'], find: { e: 'isle', prop: 'prop-old-coin', text: '撿起掉在地上的古錢' }, light: 'chochin', intro: '白天很安靜，晚上很吵，剛剛好。' },
   { id: 'snow', name: '雪國', b: 'kamakura', words: ['初雪', '銀色', '靜雪', '冰花', '暖窗'], decor: 'snow-lantern', scenery: ['snow-pile', 'pine', 'snow-pile', 'pine'], find: { e: 'isle', prop: 'prop-snow-ball', text: '收集魔法雪球' }, light: 'snow-lantern', intro: '四季都有雪的島。腳印會留很久。' },
   { id: 'flower', name: '花海', b: 'flowershop', words: ['百花', '蜜香', '彩虹', '微風', '蝶影'], decor: 'flowerbed', scenery: ['flower-field', 'flower-field', 'sakura', 'flower-field'], find: { e: 'isle', prop: 'prop-magic-petal', text: '接住飛起來的花瓣' }, light: 'gas-lamp', intro: '走路要小心，花都很矮。' },
-  { id: 'star', name: '星見高原', b: 'observatory', words: ['銀河', '流星', '夜空', '北斗', '星屑'], decor: 'cat-statue', scenery: ['star-stone', 'rock-a', 'star-stone', 'susuki'], find: { e: 'isle', prop: 'prop-star', text: '撿起掉下來的星星' }, light: 'andon', intro: '離天空最近的島，伸手就有星星。' },
+  { id: 'star', name: '星見高原', b: 'observatory', words: ['銀河', '流星', '夜空', '北斗', '星屑'], decor: 'cat-statue', scenery: ['star-stone', 'rock-a', 'star-stone', 'rock-b'], find: { e: 'isle', prop: 'prop-star', text: '撿起掉下來的星星' }, light: 'andon', intro: '離天空最近的島，伸手就有星星。' },
 ];
 export const THEME = Object.fromEntries(THEMES.map(t => [t.id, t])) as Record<ThemeId, ThemeDef>;
 const SUFFIX = ['之丘', '小島', '之里', '岬', '庭園', '平原', '小徑'];

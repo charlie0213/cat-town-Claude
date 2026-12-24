@@ -16,6 +16,7 @@ import { canEnter } from './indoor';
 import { playMini } from './mini';
 import { SEASON_NAME, areaName } from './names';
 import * as scenes from './scenes';
+declare const __BUILT__: string;
 
 const sec = (i: string, t: string, r?: Kid) => h('div.sec', null, ico(i), t, r ? h('small', null, r) : null);
 const hearts = (n: number) => h('span.heart', { 'aria-label': `親密度 ${n}` }, [1, 2, 3, 4, 5].map(i => ico('heart', i > n ? 'off' : '')));
@@ -115,7 +116,7 @@ export function openSettings(g: Game) {
     sec('eye', '畫面'), h('div.set', null, h('span', null, '減少動態效果'), tg(o.reduce, v => opt({ reduce: v }), '減少動態效果')), h('div.set', null, h('span', null, '畫質')), pick('quality', [['auto', '自動'], ['low', '省電'], ['high', '精緻']]),
     sec('bell', '專注完成通知'), h('div.set', null, h('span', null, '時間到時通知我'), tg(o.notify, async v => { if (v) { if (typeof Notification === 'undefined') { g.ui.toast('這個瀏覽器不支援通知', 'bell'); g.ui.draw(); return; } const p = await Notification.requestPermission(); if (p !== 'granted') { g.ui.toast('瀏覽器沒有允許通知', 'bell'); g.ui.draw(); return; } } await opt({ notify: v }); g.focus.notify(); }, '時間到時通知我')), h('p.mut', { style: { fontSize: '.92em', lineHeight: '1.6' } }, '只有網頁仍在背景執行時才會跳出。iPhone 與 iPad 要先加入主畫面，而且鎖定螢幕或關閉網頁後通常收不到；Android 與電腦關閉瀏覽器後也收不到。不論有沒有通知，計時都會準確累積。'),
     sec('person', '帳號'), accountBox(g), sec('friend', '朋友參觀'), h('div.set', null, h('span', null, '開放好友參觀我的小鎮'), tg(o.visit, v => opt({ visit: v }), '開放好友參觀')), h('p.mut', { style: { fontSize: '.92em' } }, '朋友看得到小鎮與貓咪，看不到信箱、科目與專注紀錄。'),
-    sec('paw', '關於'), h('p', { style: { lineHeight: '1.7' } }, '貓咪小鎮。貓咪、建築、和服、動畫、音樂與音效皆為自製；人物的臉、身體與部分頭髮以 VRoid Project 的 CC0 範例模型改作；字型 jf open 粉圓與 three.js 等開源元件的授權列在專案文件。'), h('p.mut.cen', { style: { marginTop: '18px', fontSize: '13px' } }, 'Made by Claude')];
+    sec('paw', '關於'), h('p', { style: { lineHeight: '1.7' } }, '貓咪小鎮。貓咪、建築、和服、動畫、音樂與音效皆為自製；人物的臉、身體與部分頭髮以 VRoid Project 的 CC0 範例模型改作；字型 jf open 粉圓與 three.js 等開源元件的授權列在專案文件。'), h('p.mut.cen', { style: { marginTop: '18px', fontSize: '13px' } }, 'Made by Claude'), h('p.mut.cen', { style: { fontSize: '12px' } }, '版本 ' + __BUILT__)];
   }, { c: 'tall' });
 }
 function accountBox(g: Game): Kid {
