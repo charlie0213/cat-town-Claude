@@ -10,13 +10,13 @@
 
 | 類別 | 數量 | 合計大小 |
 | --- | ---: | ---: |
-| 貓咪 | 52 | 24.1 MB |
+| 貓咪 | 52 | 23.2 MB |
 | 貓咪配件 | 61 | 1.9 MB |
 | 人物 | 21 | 7.7 MB |
 | 建築 | 162 | 79.4 MB |
 | 室內 | 170 | 17.3 MB |
-| 裝飾、植物、地形、交通工具、扭蛋機與任務道具 | 132 | 11.9 MB |
-| 合計 | 598 | 142.3 MB |
+| 裝飾、植物、地形、交通工具、扭蛋機與任務道具 | 148 | 24.0 MB |
+| 合計 | 614 | 153.6 MB |
 
 ## 貓咪（52 個）
 
@@ -26,58 +26,58 @@
 
 | 名稱 | 檔案 | 部件 | 動作 | 三角形 | 大小 |
 | --- | --- | --- | --- | ---: | ---: |
-| 橘貓 | `cats/cat-orange-Claude.glb` | body, face, fine, pads, costume | 專屬動作：拋接鯛魚燒 | 15,092 | 527 KB |
-| 戴眼鏡的灰貓 | `cats/cat-grey-Claude.glb` | body, face, fine, pads, costume | 專屬動作：推眼鏡翻書 | 14,780 | 523 KB |
-| 白貓 | `cats/cat-white-Claude.glb` | body, face, fine, pads | 專屬動作：抖抖水珠 | 10,266 | 430 KB |
-| 三花貓 | `cats/cat-calico-Claude.glb` | body, face, fine, pads, costume | 專屬動作：優雅奉茶 | 13,404 | 482 KB |
-| 黑貓 | `cats/cat-black-Claude.glb` | body, face, fine, pads, mark | 專屬動作：躍起抓星星 | 9,180 | 412 KB |
-| 虎斑貓 | `cats/cat-tabby-Claude.glb` | body, face, fine, pads | 專屬動作：撲擊 | 14,098 | 516 KB |
-| 賓士貓 | `cats/cat-tuxedo-Claude.glb` | body, face, fine, pads | 專屬動作：紳士鞠躬 | 9,812 | 430 KB |
-| 玳瑁貓 | `cats/cat-tortie-Claude.glb` | body, face, fine, pads | 專屬動作：滾毛線球 | 9,844 | 423 KB |
-| 胖橘貓 | `cats/cat-chubby-Claude.glb` | body, face, fine, pads | 專屬動作：拍肚皮 | 15,268 | 518 KB |
-| 短腿貓 | `cats/cat-munchkin-Claude.glb` | body, face, fine, pads | 專屬動作：小碎步轉圈 | 12,830 | 495 KB |
-| 乳牛貓 | `cats/cat-cow-Claude.glb` | body, face, fine, pads | 專屬動作：哞喵合唱 | 10,022 | 429 KB |
-| 暹羅貓 | `cats/cat-siamese-Claude.glb` | body, face, fine, pads | 專屬動作：伸展日光操 | 9,080 | 413 KB |
-| 藍灰貓 | `cats/cat-blue-Claude.glb` | body, face, fine, pads | 專屬動作：慢動作倒下 | 10,436 | 437 KB |
-| 長毛貓 | `cats/cat-longhair-Claude.glb` | body, face, fine, pads | 專屬動作：甩動長毛 | 11,246 | 445 KB |
-| 捲毛貓 | `cats/cat-curly-Claude.glb` | body, face, fine, pads | 專屬動作：彈跳捲捲 | 10,590 | 439 KB |
-| 折耳貓 | `cats/cat-fold-Claude.glb` | body, face, fine, pads | 專屬動作：側耳聆聽 | 14,632 | 521 KB |
-| 奶油貓 | `cats/cat-cream-Claude.glb` | body, face, fine, pads | 專屬動作：捧臉陶醉 | 10,380 | 436 KB |
-| 雙色眼貓 | `cats/cat-oddeye-Claude.glb` | body, face, fine, pads | 專屬動作：左右眨眼 | 9,972 | 426 KB |
-| 白襪貓 | `cats/cat-socks-Claude.glb` | body, face, fine, pads | 專屬動作：踏踏步 | 9,500 | 419 KB |
-| 豹紋貓 | `cats/cat-leopard-Claude.glb` | body, face, fine, pads | 專屬動作：衝刺起跑 | 12,250 | 474 KB |
-| 銀虎斑貓 | `cats/cat-silver-Claude.glb` | body, face, fine, pads | 專屬動作：搖鈴舞 | 14,270 | 520 KB |
-| 壽司師傅貓 | `cats/cat-sushi-Claude.glb` | body, face, fine, pads, costume | 專屬動作：捏壽司 | 14,786 | 496 KB |
-| 郵差貓 | `cats/cat-postman-Claude.glb` | body, face, fine, pads, costume | 專屬動作：敬禮投信 | 13,970 | 489 KB |
-| 忍者貓 | `cats/cat-ninja-Claude.glb` | body, face, fine, pads, costume | 專屬動作：結印分身 | 17,950 | 525 KB |
-| 巫女貓 | `cats/cat-miko-Claude.glb` | body, face, fine, pads, costume | 專屬動作：神樂舞 | 16,625 | 528 KB |
-| 廚師貓 | `cats/cat-chef-Claude.glb` | body, face, fine, pads, costume | 專屬動作：甩鍋 | 14,713 | 495 KB |
-| 學者貓 | `cats/cat-scholar-Claude.glb` | body, face, fine, pads, costume | 專屬動作：點頭思考 | 13,876 | 489 KB |
-| 木匠貓 | `cats/cat-carpenter-Claude.glb` | body, face, fine, pads, costume | 專屬動作：敲敲鋸鋸 | 18,746 | 576 KB |
-| 園丁貓 | `cats/cat-gardener-Claude.glb` | body, face, fine, pads, costume | 專屬動作：澆水轉圈 | 12,369 | 458 KB |
-| 漁夫貓 | `cats/cat-fisher-Claude.glb` | body, face, fine, pads, costume | 專屬動作：拋竿 | 13,348 | 472 KB |
-| 畫家貓 | `cats/cat-painter-Claude.glb` | body, face, fine, pads, costume | 專屬動作：尾巴作畫 | 12,724 | 469 KB |
-| 樂師貓 | `cats/cat-musician-Claude.glb` | body, face, fine, pads, costume | 專屬動作：彈奏三味線 | 14,313 | 497 KB |
-| 飛行員貓 | `cats/cat-pilot-Claude.glb` | body, face, fine, pads, costume | 專屬動作：展翅滑翔 | 23,433 | 605 KB |
-| 櫻花貓 | `cats/cat-sakura-Claude.glb` | body, face, fine, pads, mark | 專屬動作：花瓣旋舞 | 12,704 | 473 KB |
-| 月亮貓 | `cats/cat-moon-Claude.glb` | body, face, fine, pads, glow | 專屬動作：抱月打盹 | 10,634 | 442 KB |
-| 雲朵貓 | `cats/cat-cloud-Claude.glb` | body, face, fine, pads | 專屬動作：飄浮翻身 | 11,460 | 452 KB |
-| 煙火貓 | `cats/cat-firework-Claude.glb` | body, face, fine, pads, glow | 專屬動作：尾巴放煙火 | 11,316 | 452 KB |
-| 楓葉貓 | `cats/cat-maple-Claude.glb` | body, face, fine, pads, mark | 專屬動作：落葉披風轉身 | 11,238 | 456 KB |
-| 雪花貓 | `cats/cat-snow-Claude.glb` | body, face, fine, pads, mark | 專屬動作：吹出雪花 | 12,162 | 453 KB |
-| 溫泉精靈貓 | `cats/cat-onsen-Claude.glb` | body, face, fine, pads, mark | 專屬動作：泡泡噴泉 | 10,800 | 441 KB |
-| 星空貓 | `cats/cat-starry-Claude.glb` | body, face, fine, pads, glow | 專屬動作：連成星座 | 11,776 | 472 KB |
-| 招財黃金貓 | `cats/cat-golden-Claude.glb` | body, face, fine, pads, mark | 專屬動作：招財招手 | 14,072 | 510 KB |
-| 透明玻璃貓 | `cats/cat-glass-Claude.glb` | body, face, fine, pads, core | 專屬動作：折射彩虹 | 9,452 | 411 KB |
-| 九尾貓 | `cats/cat-ninetail-Claude.glb` | body, face, fine, pads, mark | 專屬動作：九尾綻放 | 14,858 | 488 KB |
-| 浮空鯨魚貓 | `cats/cat-whale-Claude.glb` | body, face, fine, pads, fin, spout | 專屬動作：噴出雲花 | 13,592 | 497 KB |
-| 站長貓 | `cats/cat-stationmaster-Claude.glb` | body, face, fine, pads, costume | 共有動作 | 15,052 | 489 KB |
-| 施工貓・阿木 | `cats/cat-worker-a-Claude.glb` | body, face, fine, pads, costume | 搬木頭、敲槌子、saw | 17,844 | 587 KB |
-| 施工貓・小釘 | `cats/cat-worker-b-Claude.glb` | body, face, fine, pads, costume | 搬木頭、敲槌子、saw | 13,424 | 500 KB |
-| 客人貓 | `cats/cat-guest-a-Claude.glb` | body, face, fine, pads | 共有動作 | 9,970 | 417 KB |
-| 客人貓 | `cats/cat-guest-b-Claude.glb` | body, face, fine, pads | 共有動作 | 12,812 | 481 KB |
-| 客人貓 | `cats/cat-guest-c-Claude.glb` | body, face, fine, pads | 共有動作 | 9,802 | 411 KB |
-| 客人貓 | `cats/cat-guest-d-Claude.glb` | body, face, fine, pads | 共有動作 | 9,904 | 416 KB |
+| 橘貓 | `cats/cat-orange-Claude.glb` | body, face, fine, pads, costume | 專屬動作：拋接鯛魚燒 | 15,092 | 494 KB |
+| 戴眼鏡的灰貓 | `cats/cat-grey-Claude.glb` | body, face, fine, pads, costume | 專屬動作：推眼鏡翻書 | 14,780 | 491 KB |
+| 白貓 | `cats/cat-white-Claude.glb` | body, face, fine, pads | 專屬動作：抖抖水珠 | 10,266 | 411 KB |
+| 三花貓 | `cats/cat-calico-Claude.glb` | body, face, fine, pads, costume | 專屬動作：優雅奉茶 | 15,728 | 486 KB |
+| 黑貓 | `cats/cat-black-Claude.glb` | body, face, fine, pads, mark | 專屬動作：躍起抓星星 | 9,180 | 396 KB |
+| 虎斑貓 | `cats/cat-tabby-Claude.glb` | body, face, fine, pads | 專屬動作：撲擊 | 14,098 | 484 KB |
+| 賓士貓 | `cats/cat-tuxedo-Claude.glb` | body, face, fine, pads | 專屬動作：紳士鞠躬 | 9,812 | 411 KB |
+| 玳瑁貓 | `cats/cat-tortie-Claude.glb` | body, face, fine, pads | 專屬動作：滾毛線球 | 9,844 | 405 KB |
+| 胖橘貓 | `cats/cat-chubby-Claude.glb` | body, face, fine, pads | 專屬動作：拍肚皮 | 15,268 | 485 KB |
+| 短腿貓 | `cats/cat-munchkin-Claude.glb` | body, face, fine, pads | 專屬動作：小碎步轉圈 | 12,830 | 466 KB |
+| 乳牛貓 | `cats/cat-cow-Claude.glb` | body, face, fine, pads | 專屬動作：哞喵合唱 | 10,022 | 410 KB |
+| 暹羅貓 | `cats/cat-siamese-Claude.glb` | body, face, fine, pads | 專屬動作：伸展日光操 | 9,080 | 397 KB |
+| 藍灰貓 | `cats/cat-blue-Claude.glb` | body, face, fine, pads | 專屬動作：慢動作倒下 | 10,436 | 417 KB |
+| 長毛貓 | `cats/cat-longhair-Claude.glb` | body, face, fine, pads | 專屬動作：甩動長毛 | 11,246 | 424 KB |
+| 捲毛貓 | `cats/cat-curly-Claude.glb` | body, face, fine, pads | 專屬動作：彈跳捲捲 | 10,590 | 419 KB |
+| 折耳貓 | `cats/cat-fold-Claude.glb` | body, face, fine, pads | 專屬動作：側耳聆聽 | 14,632 | 488 KB |
+| 奶油貓 | `cats/cat-cream-Claude.glb` | body, face, fine, pads | 專屬動作：捧臉陶醉 | 10,380 | 416 KB |
+| 雙色眼貓 | `cats/cat-oddeye-Claude.glb` | body, face, fine, pads | 專屬動作：左右眨眼 | 9,972 | 407 KB |
+| 白襪貓 | `cats/cat-socks-Claude.glb` | body, face, fine, pads | 專屬動作：踏踏步 | 9,500 | 401 KB |
+| 豹紋貓 | `cats/cat-leopard-Claude.glb` | body, face, fine, pads | 專屬動作：衝刺起跑 | 12,250 | 448 KB |
+| 銀虎斑貓 | `cats/cat-silver-Claude.glb` | body, face, fine, pads | 專屬動作：搖鈴舞 | 14,270 | 488 KB |
+| 壽司師傅貓 | `cats/cat-sushi-Claude.glb` | body, face, fine, pads, costume | 專屬動作：捏壽司 | 17,698 | 502 KB |
+| 郵差貓 | `cats/cat-postman-Claude.glb` | body, face, fine, pads, costume | 專屬動作：敬禮投信 | 16,294 | 492 KB |
+| 忍者貓 | `cats/cat-ninja-Claude.glb` | body, face, fine, pads, costume | 專屬動作：結印分身 | 19,494 | 516 KB |
+| 巫女貓 | `cats/cat-miko-Claude.glb` | body, face, fine, pads, costume | 專屬動作：神樂舞 | 21,268 | 557 KB |
+| 廚師貓 | `cats/cat-chef-Claude.glb` | body, face, fine, pads, costume | 專屬動作：甩鍋 | 16,902 | 495 KB |
+| 學者貓 | `cats/cat-scholar-Claude.glb` | body, face, fine, pads, costume | 專屬動作：點頭思考 | 16,318 | 494 KB |
+| 木匠貓 | `cats/cat-carpenter-Claude.glb` | body, face, fine, pads, costume | 專屬動作：敲敲鋸鋸 | 21,900 | 571 KB |
+| 園丁貓 | `cats/cat-gardener-Claude.glb` | body, face, fine, pads, costume | 專屬動作：澆水轉圈 | 13,734 | 450 KB |
+| 漁夫貓 | `cats/cat-fisher-Claude.glb` | body, face, fine, pads, costume | 專屬動作：拋竿 | 15,050 | 466 KB |
+| 畫家貓 | `cats/cat-painter-Claude.glb` | body, face, fine, pads, costume | 專屬動作：尾巴作畫 | 14,832 | 473 KB |
+| 樂師貓 | `cats/cat-musician-Claude.glb` | body, face, fine, pads, costume | 專屬動作：彈奏三味線 | 17,268 | 506 KB |
+| 飛行員貓 | `cats/cat-pilot-Claude.glb` | body, face, fine, pads, costume | 專屬動作：展翅滑翔 | 19,770 | 529 KB |
+| 櫻花貓 | `cats/cat-sakura-Claude.glb` | body, face, fine, pads, mark | 專屬動作：花瓣旋舞 | 12,704 | 448 KB |
+| 月亮貓 | `cats/cat-moon-Claude.glb` | body, face, fine, pads, glow | 專屬動作：抱月打盹 | 10,634 | 422 KB |
+| 雲朵貓 | `cats/cat-cloud-Claude.glb` | body, face, fine, pads | 專屬動作：飄浮翻身 | 11,460 | 431 KB |
+| 煙火貓 | `cats/cat-firework-Claude.glb` | body, face, fine, pads, glow | 專屬動作：尾巴放煙火 | 11,316 | 430 KB |
+| 楓葉貓 | `cats/cat-maple-Claude.glb` | body, face, fine, pads, mark | 專屬動作：落葉披風轉身 | 11,238 | 434 KB |
+| 雪花貓 | `cats/cat-snow-Claude.glb` | body, face, fine, pads, mark | 專屬動作：吹出雪花 | 12,162 | 431 KB |
+| 溫泉精靈貓 | `cats/cat-onsen-Claude.glb` | body, face, fine, pads, mark | 專屬動作：泡泡噴泉 | 10,800 | 421 KB |
+| 星空貓 | `cats/cat-starry-Claude.glb` | body, face, fine, pads, glow | 專屬動作：連成星座 | 11,776 | 443 KB |
+| 招財黃金貓 | `cats/cat-golden-Claude.glb` | body, face, fine, pads, mark | 專屬動作：招財招手 | 14,072 | 479 KB |
+| 透明玻璃貓 | `cats/cat-glass-Claude.glb` | body, face, fine, pads, core | 專屬動作：折射彩虹 | 9,452 | 395 KB |
+| 九尾貓 | `cats/cat-ninetail-Claude.glb` | body, face, fine, pads, mark | 專屬動作：九尾綻放 | 14,858 | 460 KB |
+| 浮空鯨魚貓 | `cats/cat-whale-Claude.glb` | body, face, fine, pads, fin, spout | 專屬動作：噴出雲花 | 13,592 | 468 KB |
+| 站長貓 | `cats/cat-stationmaster-Claude.glb` | body, face, fine, pads, costume | 共有動作 | 17,926 | 496 KB |
+| 施工貓・阿木 | `cats/cat-worker-a-Claude.glb` | body, face, fine, pads, costume | 搬木頭、敲槌子、saw | 20,394 | 580 KB |
+| 施工貓・小釘 | `cats/cat-worker-b-Claude.glb` | body, face, fine, pads, costume | 搬木頭、敲槌子、saw | 15,796 | 503 KB |
+| 客人貓 | `cats/cat-guest-a-Claude.glb` | body, face, fine, pads | 共有動作 | 9,970 | 399 KB |
+| 客人貓 | `cats/cat-guest-b-Claude.glb` | body, face, fine, pads | 共有動作 | 12,812 | 453 KB |
+| 客人貓 | `cats/cat-guest-c-Claude.glb` | body, face, fine, pads | 共有動作 | 9,802 | 393 KB |
+| 客人貓 | `cats/cat-guest-d-Claude.glb` | body, face, fine, pads | 共有動作 | 9,904 | 398 KB |
 
 ## 貓咪配件（61 個）
 
@@ -154,26 +154,26 @@
 | 名稱 | 檔案 | 部件 | 動作 | 三角形 | 大小 |
 | --- | --- | --- | --- | ---: | ---: |
 | 鎮長身體 | `humans/mayor-body-Claude.glb` | skin-neck, skin-collar, skin-knee, skin-shin, skin-ankle, skin-fore, skin-wrist, skin-foot, skin-hand, skin-head, brow, face | — | 8,823 | 215 KB |
-| 俏皮翹髮 | `humans/hair-spiky-Claude.glb` | hair | — | 9,500 | 153 KB |
-| 郵差 | `humans/visitor-mailman-Claude.glb` | skin-neck, skin-collar, skin-wrist, skin-hand, skin-head, brow, face, hair, momohiki, kyahan, kimono, haneri, collar, haori, haori-collar, himo, obi, tabi, zori, mark, cap, bag, strap | — | 52,741 | 763 KB |
+| 俏皮翹髮 | `humans/hair-spiky-Claude.glb` | hair | — | 9,500 | 154 KB |
+| 郵差 | `humans/visitor-mailman-Claude.glb` | skin-neck, skin-collar, skin-wrist, skin-hand, skin-head, brow, face, hair, momohiki, kyahan, kimono, haneri, collar, haori, haori-collar, himo, obi, tabi, zori, mark, cap, bag, strap | — | 53,001 | 755 KB |
 | 清爽短髮 | `humans/hair-short-Claude.glb` | hair | — | 9,196 | 154 KB |
-| 花火浴衣 | `humans/outfit-yukata-Claude.glb` | kimono, haneri, collar, obi, cord, zori | — | 20,179 | 271 KB |
-| 攝影師 | `humans/visitor-photographer-Claude.glb` | skin-neck, skin-collar, skin-wrist, skin-hand, skin-head, brow, face, hair, kimono, haneri, collar, obi, cord, haori, haori-collar, himo, tabi, zori, beret, camera | — | 59,920 | 852 KB |
+| 花火浴衣 | `humans/outfit-yukata-Claude.glb` | kimono, haneri, collar, obi, cord, zori | — | 20,179 | 269 KB |
+| 攝影師 | `humans/visitor-photographer-Claude.glb` | skin-neck, skin-collar, skin-wrist, skin-hand, skin-head, brow, face, hair, kimono, haneri, collar, obi, cord, haori, haori-collar, himo, tabi, zori, beret, camera | — | 59,920 | 841 KB |
 | 圓圓鮑伯 | `humans/hair-bob-Claude.glb` | hair | — | 8,606 | 130 KB |
-| 小紋和服與羽織 | `humans/outfit-haori-Claude.glb` | kimono, haneri, collar, obi, cord, haori, haori-collar, himo, tabi, zori | — | 39,087 | 533 KB |
-| 人物共用動作 | `humans/human-animations-Claude.glb` | — | 站立、走路、跑步、坐下、正座、喝茶、揮手、蹲下、摸貓、抱貓、抱貓走路、餵貓、逗貓棒、看書、寫字、歡呼、比耶、鞠躬、合掌、釣魚、泡湯、拍照、澆水、騎車、睡覺、站著喝、站著看書、看一看、轉動、推、打鼓、拉、烤火、跪坐喝茶、跪坐看書、跪坐寫字、彈箏、躺下、掃地 | 0 | 742 KB |
+| 小紋和服與羽織 | `humans/outfit-haori-Claude.glb` | kimono, haneri, collar, obi, cord, haori, haori-collar, himo, tabi, zori | — | 39,087 | 524 KB |
+| 人物共用動作 | `humans/human-animations-Claude.glb` | — | 站立、走路、跑步、坐下、正座、喝茶、揮手、蹲下、摸貓、抱貓、抱貓走路、餵貓、逗貓棒、看書、寫字、歡呼、比耶、鞠躬、合掌、釣魚、泡湯、拍照、澆水、騎車、睡覺、站著喝、站著看書、看一看、轉動、推、打鼓、拉、烤火、跪坐喝茶、跪坐看書、跪坐寫字、彈箏、躺下、掃地 | 0 | 788 KB |
 | 姬式長髮 | `humans/hair-long-Claude.glb` | hair, ribbon | — | 10,859 | 162 KB |
-| 袴與長靴 | `humans/outfit-hakama-Claude.glb` | kimono, haneri, collar, hakama, himo, boots, laces | — | 31,806 | 433 KB |
-| 高馬尾 | `humans/hair-ponytail-Claude.glb` | hair, ribbon | — | 11,111 | 154 KB |
-| 櫻花振袖 | `humans/outfit-furisode-Claude.glb` | kimono, haneri, collar, obi, cord, tabi, zori | — | 24,247 | 319 KB |
+| 袴與長靴 | `humans/outfit-hakama-Claude.glb` | kimono, haneri, collar, hakama, himo, boots, laces, heel | — | 31,806 | 429 KB |
+| 高馬尾 | `humans/hair-ponytail-Claude.glb` | hair, ribbon | — | 11,111 | 155 KB |
+| 櫻花振袖 | `humans/outfit-furisode-Claude.glb` | kimono, haneri, collar, obi, cord, tabi, zori | — | 24,247 | 313 KB |
 | 雙馬尾 | `humans/hair-twintails-Claude.glb` | hair, ribbon | — | 12,603 | 174 KB |
-| 縞紋著流 | `humans/outfit-kinagashi-Claude.glb` | kimono, haneri, collar, obi, tabi, zori | — | 30,799 | 461 KB |
+| 縞紋著流 | `humans/outfit-kinagashi-Claude.glb` | kimono, haneri, collar, obi, tabi, zori | — | 30,799 | 454 KB |
 | 髮簪盤髮 | `humans/hair-bun-Claude.glb` | hair, ribbon | — | 10,513 | 136 KB |
-| 茶染作務衣 | `humans/outfit-samue-Claude.glb` | momohiki, pants, kimono, haneri, collar, ties, tenugui, zori | — | 29,103 | 392 KB |
+| 茶染作務衣 | `humans/outfit-samue-Claude.glb` | momohiki, pants, kimono, haneri, collar, ties, tenugui, zori | — | 29,475 | 389 KB |
 | 蓬蓬捲髮 | `humans/hair-curly-Claude.glb` | hair, ribbon | — | 10,859 | 144 KB |
-| 鎮長羽織袴 | `humans/outfit-formal-Claude.glb` | kimono, haneri, collar, hakama, himo, haori, haori-collar, tabi, zori | — | 52,808 | 702 KB |
-| 雙麻花辮 | `humans/hair-braid-Claude.glb` | hair, ribbon | — | 12,555 | 156 KB |
-| 旅人 | `humans/visitor-traveler-Claude.glb` | skin-neck, skin-collar, skin-wrist, skin-hand, skin-head, brow, face, hair, ribbon, momohiki, kyahan, kimono, haneri, collar, obi, tabi, zori, kappa, hat, bundle, strap | — | 57,401 | 840 KB |
+| 鎮長羽織袴 | `humans/outfit-formal-Claude.glb` | kimono, haneri, collar, hakama, himo, haori, haori-collar, tabi, zori | — | 52,808 | 689 KB |
+| 雙麻花辮 | `humans/hair-braid-Claude.glb` | hair, ribbon | — | 12,555 | 157 KB |
+| 旅人 | `humans/visitor-traveler-Claude.glb` | skin-neck, skin-collar, skin-wrist, skin-hand, skin-head, brow, face, hair, ribbon, momohiki, kyahan, kimono, haneri, collar, obi, tabi, zori, kappa, hat, bundle, strap | — | 57,605 | 832 KB |
 
 ## 建築（162 個）
 
@@ -521,7 +521,7 @@
 | 矮書櫃 | `rooms/in-low-bookcase-Claude.glb` | details, gold, light_a | — | 5,640 | 37 KB |
 | 天球儀 | `rooms/in-star-globe-Claude.glb` | details, gold | — | 5,636 | 41 KB |
 
-## 裝飾、植物、地形、交通工具、扭蛋機與任務道具（132 個）
+## 裝飾、植物、地形、交通工具、扭蛋機與任務道具（148 個）
 
 | 名稱 | 檔案 | 部件 | 動作 | 三角形 | 大小 |
 | --- | --- | --- | --- | ---: | ---: |
@@ -643,6 +643,22 @@
 | 浮島・star | `town/land-star-Claude.glb` | ground, turf, cliff, roots | — | 26,936 | 361 KB |
 | 地塊接合岩 | `town/land-knob-Claude.glb` | ground, turf, cliff, roots, vine | — | 3,228 | 67 KB |
 | 島邊瀑布 | `town/waterfall-Claude.glb` | details, water, crown | — | 9,804 | 122 KB |
+| 地景・雲上靈峰 | `town/scene-falls-Claude.glb` | ground0, turf0, cliff, vine, ground1, turf1, ground2, turf2, ground3, turf3, moss, details, water, foam | — | 98,159 | 1648 KB |
+| 地景・五重塔之島 | `town/scene-pagoda-Claude.glb` | ground0, turf0, cliff, vine, ground1, turf1, details, water, foam, light_a, wall, roof0, roof0_trim, roof0_eaves, roof1, roof1_trim, roof1_eaves, roof2, roof2_trim, roof2_eaves, roof3, roof3_trim, roof3_eaves, roof4, roof4_trim, roof4_eaves | — | 111,034 | 1396 KB |
+| 地景・雲海大鳥居 | `town/scene-gate-Claude.glb` | ground0, turf0, cliff, vine, details, water, foam | — | 12,465 | 222 KB |
+| 地景・櫻之浮島 | `town/scene-grove-a-Claude.glb` | ground0, turf0, cliff, vine, ground1, turf1, details, water, foam | — | 14,087 | 249 KB |
+| 地景・紅葉浮島 | `town/scene-grove-b-Claude.glb` | ground0, turf0, cliff, vine, ground1, turf1, details, water, foam | — | 22,147 | 368 KB |
+| 地景・竹林瀑布 | `town/scene-bamboo-Claude.glb` | ground0, turf0, cliff, vine, ground1, turf1, ground2, turf2, moss, details, water, foam | — | 46,155 | 804 KB |
+| 地景・山坡梯田 | `town/scene-rice-Claude.glb` | ground0, turf0, cliff, vine, ground1, turf1, water, bank, rice, ground2, turf2, ground3, turf3, ground4, turf4 | — | 71,754 | 1058 KB |
+| 地景・溪谷大瀑布 | `town/scene-valley-Claude.glb` | ground0, turf0, cliff, vine, ground1, turf1, ground2, turf2, ground3, turf3, moss, details, water, foam | — | 69,920 | 1181 KB |
+| 地景・城山石垣 | `town/scene-market-Claude.glb` | ground0, turf0, cliff, vine, ground1, turf1, ground2, turf2, details, details_g1, details_g2 | — | 30,776 | 498 KB |
+| 地景・雪嶺冰瀑 | `town/scene-snow-Claude.glb` | ground0, turf0, cliff, ground1, turf1, ground2, turf2, details, ice | — | 47,572 | 882 KB |
+| 地景・花之丘 | `town/scene-flower-Claude.glb` | ground0, turf0, cliff, vine, ground1, turf1, flowers, leafrow, ground2, turf2, ground3, turf3 | — | 65,782 | 953 KB |
+| 地景・星見之岩 | `town/scene-star-Claude.glb` | ground0, turf0, cliff, ground1, turf1, ground2, turf2, ground3, turf3, details, water, foam, spark | — | 35,138 | 608 KB |
+| 櫻花樹・二 | `town/tree-sakura-b-Claude.glb` | details, crown | — | 44,460 | 779 KB |
+| 楓樹・二 | `town/tree-maple-b-Claude.glb` | details, crown | — | 29,630 | 474 KB |
+| 枝垂櫻 | `town/tree-shidare-Claude.glb` | details, crown | — | 52,490 | 820 KB |
+| 銀杏 | `town/tree-ginkgo-Claude.glb` | details, crown | — | 30,760 | 519 KB |
 | 貓咪飛船 | `town/airship-Claude.glb` | details, balloon, fine, light_port, light_bow, propeller | — | 17,684 | 208 KB |
 | 石板路・二 | `town/path-stone-b-Claude.glb` | details | — | 300 | 9 KB |
 | 石板路・三 | `town/path-stone-c-Claude.glb` | details | — | 300 | 9 KB |
