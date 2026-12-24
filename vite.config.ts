@@ -22,6 +22,6 @@ export default defineConfig(({ command }) => ({
   plugins: [mock(), VitePWA({
     registerType: 'autoUpdate', injectRegister: false, includeAssets: ['icons/*.png'],
     manifest: { name: '貓咪小鎮', short_name: '貓咪小鎮', description: '專心一會兒，小鎮就亮起一盞燈。Made by Claude', lang: 'zh-Hant-TW', display: 'standalone', orientation: 'any', background_color: '#cfc3e0', theme_color: '#cfc3e0', icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icons/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] },
-    workbox: { globPatterns: ['**/*.{js,css,html,woff2,png}'], globIgnores: ['**/thumbs/**'], maximumFileSizeToCacheInBytes: 4e6, navigateFallbackDenylist: [/^\/functions/], runtimeCaching: [{ urlPattern: /\/(models|thumbs)\/.*\.(glb|webp|json)/, handler: 'CacheFirst', options: { cacheName: 'cat-town-models-2', expiration: { maxEntries: 900, purgeOnQuotaError: true } } }] },
+    workbox: { globPatterns: ['**/*.{js,css,html,woff2,png}'], globIgnores: ['**/thumbs/**'], maximumFileSizeToCacheInBytes: 4e6, navigateFallbackDenylist: [/^\/functions/], runtimeCaching: [{ urlPattern: /\/(models|thumbs)\/.*\.(glb|webp|json)/, handler: 'CacheFirst', options: { cacheName: 'cat-town-models-2', expiration: { maxEntries: 1500, purgeOnQuotaError: true } } }] },
   })],
 }));

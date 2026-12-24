@@ -99,7 +99,7 @@ GitHub 專案頁 **Settings → Secrets and variables → Actions → Variables*
 
 | 服務 | 免費方案 | 對這個遊戲的影響 |
 | --- | --- | --- |
-| GitHub Pages | 網站最多 1 GB，每月約 100 GB 流量 | 模型合計約 120 MB，只在需要時下載，並會存在玩家的瀏覽器 |
+| GitHub Pages | 網站最多 1 GB，每月約 100 GB 流量 | 模型合計約 143 MB，只在需要時下載，並會存在玩家的瀏覽器 |
 | Supabase | 資料庫 500 MB、每月 5 萬名活躍使用者、每月 50 萬次函式呼叫、每月 5 GB 流量 | 一份存檔只有幾十 KB，個人與朋友使用綽綽有餘 |
 | Supabase | **連續一週沒有使用會暫停**，沒有自動備份，最多 2 個使用中的專案 | 暫停後要到後台按恢復；進度不會消失 |
 
@@ -128,4 +128,5 @@ npm run models:wear
 npm run models:humans
 npm run models:decor
 npm run models:buildings
+npm run models:rooms
 ```

@@ -37,6 +37,7 @@
     "models:wear": "tsx tools/models/cat-acc.ts",
     "models:humans": "tsx tools/models/human.ts",
     "models:decor": "tsx tools/models/build-town.ts decor",
-    "models:buildings": "tsx tools/models/build-town.ts buildings"
+    "models:buildings": "tsx tools/models/build-town.ts buildings",
+    "models:rooms": "tsx tools/models/build-town.ts rooms"
   }
 }

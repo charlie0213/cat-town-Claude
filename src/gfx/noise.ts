@@ -7,8 +7,8 @@ vec3 h3(vec3 p, float f){ p = mod(p, f); vec3 q = vec3(dot(p, vec3(127.1, 311.7,
 float worley(vec3 u, float f){ vec3 i = floor(u * f), p = fract(u * f); float m = 9.; for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) { vec3 o = vec3(x, y, z), d = o + h3(i + o, f) - p; m = min(m, dot(d, d)); } return 1. - clamp(m, 0., 1.); }
 float perlin(vec3 u, float f){ vec3 i = floor(u * f), p = fract(u * f), w = p * p * p * (p * (p * 6. - 15.) + 10.); float r[8]; int k = 0; for (int z = 0; z < 2; z++) for (int y = 0; y < 2; y++) for (int x = 0; x < 2; x++) { vec3 o = vec3(x, y, z); r[k++] = dot(h3(i + o, f) * 2. - 1., p - o); } return mix(mix(mix(r[0], r[1], w.x), mix(r[2], r[3], w.x), w.y), mix(mix(r[4], r[5], w.x), mix(r[6], r[7], w.x), w.y), w.z); }
 float fbm(vec3 u, float f){ return .5 + perlin(u, f) * .62 + perlin(u, f * 2.) * .31 + perlin(u, f * 4.) * .16; }
-void main(){ vec3 u = vec3(vU, uZ); float w = worley(u, 4.) * .625 + worley(u, 8.) * .25 + worley(u, 16.) * .125; float p = fbm(u + .31, 4.); float pw = clamp((p - (1. - w) * .55) / (1. - (1. - w) * .55), 0., 1.);
- gl_FragColor = vec4(mix(pw, w, .45), worley(u + .5, 8.) * .62 + worley(u, 16.) * .38, clamp(fbm(u, 2.), 0., 1.), clamp(.5 + perlin(u, 16.) * .7 + perlin(u, 28.) * .5, 0., 1.)); }`;
+void main(){ vec3 u = vec3(vU, uZ);
+ gl_FragColor = vec4(worley(u, 4.), worley(u + .5, 8.) * .62 + worley(u, 16.) * .38, clamp(fbm(u, 2.), 0., 1.), clamp(.5 + perlin(u, 16.) * .7 + perlin(u, 28.) * .5, 0., 1.)); }`;
 
 /** 產生 64×64×64 可無縫重複的雜訊 */
 export function makeNoise(r: THREE.WebGLRenderer, n = 64) {

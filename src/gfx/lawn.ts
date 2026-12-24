@@ -1,4 +1,4 @@
-// Made by Claude — 草坪與野花：鏡頭附近一株株真正的草，會隨風擺動、透光，並避開房子與道路；另含夜間燈光圖
+// Made by Claude — 草坪與野花：一株株真正的草，固定長在島上，會隨風擺動、透光，並避開房子與道路；另含夜間燈光圖
 import * as THREE from 'three';
 import type { Season } from '../data/quests';
 import { U, townMat } from './toon';
@@ -6,8 +6,8 @@ import { U, townMat } from './toon';
 type Pt4 = [number, number, number, number];
 const HEAD = `attribute vec4 seed; uniform vec3 uLC; uniform vec2 uLBox; uniform float uLAmt, uLSz, uLFar; uniform sampler2D uMask; uniform vec4 uMB; varying float vTip;`;
 const BODY = `
-  { vec2 bx = uLBox, b = seed.xy * bx, q = mod(b - uLC.xz + bx * .5, bx) - bx * .5, w = q + uLC.xz; vec4 mk = textureLod(uMask, (w - uMB.xy) * uMB.zw, 0.); float pn = sin(w.x * .9 + sin(w.y * .7) * 1.3) * sin(w.y * .8 + sin(w.x * .5)) * .5 + .5; float r1 = fract(seed.w * 17.3), r2 = fract(seed.w * 91.7);
-    float on = smoothstep(.35, .7, mk.r) * (1. - smoothstep(.36, .5, max(abs(q.x) / bx.x, abs(q.y) / bx.y))) * step(seed.z, uLAmt); PATCH
+  { vec2 w = uLC.xz + (seed.xy - .5) * uLBox; vec4 mk = textureLod(uMask, (w - uMB.xy) * uMB.zw, 0.); float pn = sin(w.x * .9 + sin(w.y * .7) * 1.3) * sin(w.y * .8 + sin(w.x * .5)) * .5 + .5; float r1 = fract(seed.w * 17.3), r2 = fract(seed.w * 91.7);
+    float on = smoothstep(.35, .7, mk.r) * step(seed.z, uLAmt); PATCH
     float a = seed.w * 6.2832, ca = cos(a), sa = sin(a), h = uLSz * (.6 + .75 * r1) * mix(.7, 1.35, pn) * on; vec3 p = position; vec2 xz = mat2(ca, sa, -sa, ca) * p.xz * uLSz * (.9 + .5 * r2) * step(.01, on);
     float gust = sin(uTime * 1.3 + w.x * .8 + w.y * .55) * .5 + sin(uTime * 2.7 + w.x * 1.9 + seed.w * 6.) * .25; xz += vec2(.055, .035) * (gust + .35) * uWind * p.y * p.y * uLSz;
     transformed = vec3(w.x + xz.x, mk.g * 4. - 1. + p.y * h, w.y + xz.y); vTip = mix(p.y, .75, uLFar); }
@@ -29,12 +29,13 @@ class Field {
 }
 const PETAL: Record<Season, string[]> = { spring: ['#fff6f4', '#f7b9c6', '#f8dc83'], summer: ['#9fb7ee', '#ffffff', '#f6c667'], autumn: ['#e98a54', '#f3cf73', '#c96d84'], winter: ['#ffffff', '#ffffff', '#ffffff'] };
 export class Lawn {
-  root = new THREE.Group(); private mask: { value: THREE.DataTexture }; private mb = { value: new THREE.Vector4(0, 0, 1, 1) }; private grass: Field; private flowers: Field[] = []; amt = 1; on = true; private season = '';
-  constructor(scene: THREE.Object3D) { const t = new THREE.DataTexture(new Uint8Array(4), 1, 1); t.needsUpdate = true; this.mask = { value: t }; scene.add(this.root); this.grass = new Field(this.root, tuft(), 15000, '', false, this.mask, this.mb); for (let i = 0; i < 3; i++) this.flowers.push(new Field(this.root, bloom(), 420, `on *= smoothstep(.62, .8, sin(w.x * .73 + ${(i * 2.1).toFixed(1)}) * sin(w.y * .61 + ${(i * 1.7 + 1).toFixed(1)}) * .5 + .5); `, true, this.mask, this.mb)); }
+  root = new THREE.Group(); private mask: { value: THREE.DataTexture }; private mb = { value: new THREE.Vector4(0, 0, 1, 1) }; private grass: Field; private flowers: Field[] = []; amt = 1; on = true; private season = ''; private area = 1;
+  constructor(scene: THREE.Object3D) { const t = new THREE.DataTexture(new Uint8Array(4), 1, 1); t.needsUpdate = true; this.mask = { value: t }; scene.add(this.root); this.grass = new Field(this.root, tuft(), 24000, '', false, this.mask, this.mb); for (let i = 0; i < 3; i++) this.flowers.push(new Field(this.root, bloom(), 640, `on *= smoothstep(.62, .8, sin(w.x * .73 + ${(i * 2.1).toFixed(1)}) * sin(w.y * .61 + ${(i * 1.7 + 1).toFixed(1)}) * .5 + .5); `, true, this.mask, this.mb)); }
   /** 依可長草的位置建立遮罩；h 為地面高度 */
-  build(b: Pt4, ok: (x: number, z: number) => boolean, h: (x: number, z: number) => number) { const R = 6, [x0, z0, x1, z1] = b, w = Math.max(1, Math.round((x1 - x0) * R)), d = Math.max(1, Math.round((z1 - z0) * R)), a = new Uint8Array(w * d * 4); for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) { const x = x0 + (i + .5) / R, z = z0 + (j + .5) / R, k = (j * w + i) * 4; a[k] = ok(x, z) ? 255 : 0; a[k + 1] = Math.round((h(x, z) + 1) / 4 * 255); a[k + 3] = 255; } this.mask.value.dispose(); const t = new THREE.DataTexture(a, w, d); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; this.mask.value = t; this.mb.value.set(x0, z0, 1 / (x1 - x0), 1 / (z1 - z0)); }
-  update(c: THREE.Vector3, walk: boolean, dist: number, season: Season) {
-    if (season !== this.season) { this.season = season; this.flowers.forEach((f, i) => f.tint(PETAL[season][i], i === 1 && season === 'summer' ? '#f0b84f' : '#f3d27a')); } this.root.visible = this.on && this.amt > 0; const box = walk ? 15 : Math.min(38, 11 + dist * 1.15), sz = walk ? .078 : Math.min(.17, .07 + dist * .004); const cut = 1 - U.uSnow.value * .8; for (const f of [this.grass, ...this.flowers]) { const fl = f !== this.grass; f.u.uLC.value.copy(c); f.u.uLBox.value.set(box, box); f.u.uLSz.value = fl ? sz * 1.7 : sz; f.u.uLAmt.value = 1; f.u.uLFar.value = walk ? 0 : Math.min(.85, dist * .035); (f.mesh.geometry as THREE.InstancedBufferGeometry).instanceCount = Math.round(f.max * this.amt * cut); if (fl) f.mesh.visible = season !== 'winter'; }
+  build(b: Pt4, ok: (x: number, z: number) => boolean, h: (x: number, z: number) => number) { const R = 6, [x0, z0, x1, z1] = b, w = Math.max(1, Math.round((x1 - x0) * R)), d = Math.max(1, Math.round((z1 - z0) * R)), a = new Uint8Array(w * d * 4); for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) { const x = x0 + (i + .5) / R, z = z0 + (j + .5) / R, k = (j * w + i) * 4; a[k] = ok(x, z) ? 255 : 0; a[k + 1] = Math.round((h(x, z) + 1) / 4 * 255); a[k + 3] = 255; } this.mask.value.dispose(); const t = new THREE.DataTexture(a, w, d); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; this.mask.value = t; this.mb.value.set(x0, z0, 1 / (x1 - x0), 1 / (z1 - z0)); this.area = (x1 - x0) * (z1 - z0); for (const f of [this.grass, ...this.flowers]) { f.u.uLC.value.set((x0 + x1) / 2, 0, (z0 + z1) / 2); f.u.uLBox.value.set(x1 - x0, z1 - z0); f.u.uLSz.value = f === this.grass ? .092 : .15; } }
+  /** 只處理季節、積雪與遠近的明暗；草的位置和大小不隨鏡頭改變 */
+  update(walk: boolean, dist: number, season: Season) {
+    if (season !== this.season) { this.season = season; this.flowers.forEach((f, i) => f.tint(PETAL[season][i], i === 1 && season === 'summer' ? '#f0b84f' : '#f3d27a')); } this.root.visible = this.on && this.amt > 0; const cut = 1 - U.uSnow.value * .8; for (const f of [this.grass, ...this.flowers]) { const fl = f !== this.grass;  f.u.uLFar.value = walk ? 0 : Math.min(.85, dist * .035); (f.mesh.geometry as THREE.InstancedBufferGeometry).instanceCount = Math.round(Math.min(f.max, this.area * (fl ? .9 : 36)) * this.amt * cut); if (fl) f.mesh.visible = season !== 'winter'; }
   }
 }
 
