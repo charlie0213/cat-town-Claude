@@ -1,4 +1,5 @@
 // Made by Claude — 遊戲主控：把規則、3D 世界、介面、聲音與輸入接在一起
+import { sampled } from '../ui/fit';
 import { Act, seasonOf } from '../engine/rules';
 import { countTag, Bld, Save, center, dayOf, focusLeft, isleProg, isleQuest, levelOf, expFor, mainProg, mainQuest, shopLeft, shopPot, sideDef, sideProg, sizeOf } from '../engine/state';
 import { BUILDING } from '../data/buildings';
@@ -47,7 +48,7 @@ export class Game {
   season() { const s = this.s, I = s.isles[this.w.isle], S: Season = I?.theme === 'snow' ? 'winter' : seasonOf(s, this.now); if (this.w.env.season !== S) { this.w.env.setSeason(S, this.mode === 'title'); if (this.mode === 'town' && !this.lock) this.ui.banner({ spring: '春', summer: '夏', autumn: '秋', winter: '冬' }[S], { spring: '櫻花開了', summer: '蟬開始唱歌', autumn: '葉子換了顏色', winter: '下雪了' }[S]); } return S; }
   // ── 啟動 ──
   begin() { this.mode = 'town'; this.birth = 0; this.changed(); this.w.rig.release(); this.drawHud(); }
-  loop() { this.last = performance.now(); const f = (t: number) => { this.raf = requestAnimationFrame(f); const el = (t - this.last) / 1000; if (this.dim && el < .5) return; const dt = Math.min(.05, el); this.last = t; this.frame(dt, el); }; this.raf = requestAnimationFrame(f); }
+  loop() { this.last = performance.now(); const f = (t: number) => { this.raf = requestAnimationFrame(f); const el = (t - this.last) / 1000; if (this.dim && el < .5) return; const dt = Math.min(.05, el); this.last = t; this.frame(dt, el); sampled(this.w.canvas); }; this.raf = requestAnimationFrame(f); }
   private frame(dt: number, el: number) {
     if (this.draw3) { this.draw3(dt); return; } this.input?.tick(dt); this.onFrame?.(dt); this.w.frame(dt); if (this.mode === 'title') return; this.slow -= dt; if (this.slow <= 0) { this.slow = .5; this.second(); } this.bt -= dt; if (this.bt <= 0) { this.bt = .25; this.srcs = this.lock || this.edit.on || this.mode === 'photo' ? [] : this.sources(); this.qrect = document.querySelector('.qcard')?.getBoundingClientRect() ?? null; this.act(); } indoor.watch(this);
     for (const b of this.srcs) if (b.o) { b.x = b.o.x; b.y = b.o.y + (b.h ?? .42); b.z = b.o.z; } this.ui.bubbles(this.srcs, (x, y, z, b) => this.bubAt(x, y, z, b)); this.ambient(dt, el);
