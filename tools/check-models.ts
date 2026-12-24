@@ -1,0 +1,22 @@
+// Made by Claude — 開發用：檢查模型有沒有「飄在空中的零件」與「兩個面疊在同一平面而閃爍」。用法：npx tsx tools/check-models.ts [rooms|decor|buildings] [名稱…]
+import { fork } from 'node:child_process';
+import * as THREE from 'three';
+import type { Model } from './models/lib/geo'; import { Piece, biggest, gapOf, groups, label, split } from './models/lib/settle';
+const [set = 'rooms', ...arg] = process.argv.slice(2);
+const { FURN } = await import('../src/data/rooms');
+const src = set === 'rooms' ? await import('./models/rooms').then(x => ({ keys: x.ROOM_KEYS.filter(k => k.startsWith('in-')), make: x.makeRoomSet })) : set === 'buildings' ? await import('./models/buildings').then(x => ({ keys: x.BUILDING_KEYS, make: x.makeBuilding })) : await import('./models/decor').then((x: any) => ({ keys: x.DECOR_KEYS as string[], make: x.makeDecor as (k: string) => Promise<Model> }));
+
+type P2 = [number, number]; const area = (q: P2[]) => { let s = 0; for (let i = 0; i < q.length; i++) { const [a, b] = q[i], [c, d] = q[(i + 1) % q.length]; s += a * d - b * c; } return s / 2; };
+const clip = (s: P2[], c: P2[]) => { if (area(c) < 0) c = [...c].reverse(); let o = s; for (let i = 0; i < 3 && o.length; i++) { const A = c[i], B = c[(i + 1) % 3], side = (p: P2) => (B[0] - A[0]) * (p[1] - A[1]) - (B[1] - A[1]) * (p[0] - A[0]), r: P2[] = []; o.forEach((p, k) => { const q = o[(k + 1) % o.length], a = side(p), b = side(q); if (a >= 0) r.push(p); if (a * b < 0) { const t = a / (a - b); r.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } }); o = r; } return Math.abs(area(o)); };
+interface Tri { n: THREE.Vector3; d: number; v: THREE.Vector3[]; box: THREE.Box3 }
+const tris = (p: Piece): Tri[] => { const o: Tri[] = []; for (let k = 0; k < p.t.length; k += 9) { const v = [0, 3, 6].map(a => new THREE.Vector3(p.t[k + a], p.t[k + a + 1], p.t[k + a + 2])), n = v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0])), l = n.length(); if (l < 4e-5) continue; n.divideScalar(l); if (n.y < -.9) continue; o.push({ n, d: n.dot(v[0]), v, box: new THREE.Box3().setFromPoints(v).expandByScalar(.0012) }); } return o; };
+const dist = (a: string, b: string) => { const x = new THREE.Color(a), y = new THREE.Color(b); return Math.hypot(x.r - y.r, x.g - y.g, x.b - y.b); };
+
+const check = async (k: string) => {
+  const m = await src.make(k), P = split(m), id = k.replace(/^in-/, ''), wall = set === 'rooms' && !!(FURN as any)[id]?.wall, out: string[] = []; const { base, loose } = groups(P, wall, .003);
+  for (const l of loose) { if (l.every(p => /leaf|water|smoke|glass|steam/.test(p.part))) continue; const g = gapOf(l, base); out.push(`飄 ${k} ${(g.d * 1000).toFixed(0)}‰ 往下${(g.down * 1000).toFixed(0)}‰ ${l.length}塊 ${label(biggest(l))}`); }
+  const T = P.map(tris), a2 = new THREE.Vector3(), b2 = new THREE.Vector3(); for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { if (dist(P[i].col, P[j].col) < .05 || !P[i].box.clone().expandByScalar(.0012).intersectsBox(P[j].box)) continue; let s = 0; let w: THREE.Vector3 | null = null; for (const x of T[i]) for (const y of T[j]) { if (Math.abs(x.d - y.d) > .0011 || x.n.dot(y.n) < .9995 || !x.box.intersectsBox(y.box)) continue; a2.set(Math.abs(x.n.y) > .9 ? 1 : 0, Math.abs(x.n.y) > .9 ? 0 : 1, 0).cross(x.n).normalize(); b2.copy(x.n).cross(a2); const pr = (t: Tri) => t.v.map(v => [v.dot(a2), v.dot(b2)] as P2), q = clip(pr(x), pr(y)); if (q > 1e-6) { s += q; w = x.n; } } if (s > 6e-5) out.push(`疊 ${k} ${(s * 1e4).toFixed(1)}cm² 朝(${w!.toArray().map(v => v.toFixed(1))}) ${label(P[i])} ✕ ${label(P[j])}`); }
+  return out;
+};
+if (process.send) { const o: string[] = []; for (const k of arg) try { o.push(...await check(k)); } catch (e) { o.push('錯誤 ' + k + ' ' + (e as Error).stack?.slice(0, 200)); } process.send(o, undefined, undefined, () => process.exit(0)); }
+else { const ids = arg.length ? src.keys.filter(k => arg.includes(k) || arg.includes(k.replace(/^in-/, ''))) : src.keys, n = Math.min(8, ids.length), g: string[][] = Array.from({ length: n }, () => []); ids.forEach((x, i) => g[i % n].push(x)); const r = (await Promise.all(g.map(l => new Promise<string[]>(ok => { let m: string[] = ['錯誤 子程序沒有回報 ' + l]; const p = fork(process.argv[1], [set, ...l], { execArgv: process.execArgv }); p.on('message', v => m = v as string[]); p.on('exit', () => ok(m)); })))).flat().sort(); for (const l of r) console.log(l); console.log(`${ids.length} 個模型：飄 ${r.filter(x => x[0] === '飄').length}、疊 ${r.filter(x => x[0] === '疊').length}、錯誤 ${r.filter(x => x[0] === '錯').length}`); }

@@ -28,7 +28,10 @@ export interface Save {
   focus: Focus | null; report: Report | null; stats: Record<string, Record<string, number>>; plays: number;
   day: { d: number; shop: number; side: number }; days: number; seas: Record<string, { n: number; t: number; f: number }>;
   opt: Opt; recent: { a: string; r: unknown }[];
+  /** 玩家搬過的自然樹：編號 → 格子。沒搬過的不記 */ trees?: Record<string, [number, number]>;
 }
+/** 自然樹的編號：主島用街區（front:0），浮島用島（i2:0） */
+export const treeIsle = (s: Save, key: string): number | null => { const m = /^(?:(front|shop|onsen|shrine|port)|i([1-9]\d{0,2})):\d$/.exec(key); if (!m) return null; if (m[1]) return s.areas.includes(m[1] as AreaId) ? 0 : null; return s.isles[+m[2]] ? +m[2] : null; };
 export const newSave = (now: number, seed: number, tz = 480): Save => ({
   v: 1, uid: 10, seed, created: now, name: '', look: { hair: 'short', hairColor: '#5a4038', skin: '#f0c9a8', outfit: 'yukata' }, intro: false, tut: [], coins: 0, mats: 0, exp: 0, snack: 2, tix: 0,
   areas: ['front'], lit: [], isles: [{ theme: 'main', seed: 0, name: '貓咪小鎮', q: 0, acc: false, ev: [], lit: false, at: now }], bld: [], dec: [{ k: 1, id: 'sakura', isle: 0, x: 0, z: 0, r: 0, p: 0 }, { k: 2, id: 'bush', isle: 0, x: 7, z: 7, r: 0, p: 0 }, { k: 3, id: 'pine', isle: 0, x: 7, z: 0, r: 1, p: 0 }], inv: {}, bp: {}, known: [],
@@ -45,7 +48,7 @@ export const loveLevel = (v: number) => v >= 200 ? 5 : v >= 120 ? 4 : v >= 60 ? 
 export const LOVE_AT = [0, 20, 60, 120, 200];
 
 // ── 地圖 ──
-export const sizeOf = (kind: 'b' | 'd', id: string, r: number): [number, number] => { const o = kind === 'b' ? BUILDING[id] : id === 'gacha' ? { w: 1, d: 1 } : DECOR[id]; return r % 2 ? [o.d, o.w] : [o.w, o.d]; };
+export const sizeOf = (kind: 'b' | 'd', id: string, r: number): [number, number] => { const o = kind === 'b' ? BUILDING[id] : id === 'gacha' || id === 'wild' ? { w: 1, d: 1 } : DECOR[id]; return r % 2 ? [o.d, o.w] : [o.w, o.d]; };
 export const bounds = (isle: number): [number, number, number, number] => isle === 0 ? [0, -12, 20, 16] : [0, 0, THEME_SIZE, THEME_SIZE];
 export const areaAt = (x: number, z: number): AreaId | null => AREAS.find(a => x >= a.x && x < a.x + a.w && z >= a.z && z < a.z + a.d)?.id ?? null;
 export function landAt(s: Save, isle: number, x: number, z: number) { if (isle === 0) { const a = areaAt(x, z); return !!a && s.areas.includes(a); } return x >= 0 && z >= 0 && x < THEME_SIZE && z < THEME_SIZE; }
