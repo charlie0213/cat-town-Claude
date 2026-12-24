@@ -1,0 +1,8 @@
+{
+  // Made by Claude — 貓咪小鎮後端：Cloudflare Pages 與 D1 資料庫。這裡沒有任何要保密的內容
+  "name": "cat-town-claude-api",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-15",
+  "vars": { "ORIGINS": "https://charlie0213.github.io" },
+  "d1_databases": [{ "binding": "DB", "database_name": "cat-town-claude-db", "database_id": "6c7b6e46-0a42-4915-9413-342eea8591f6", "migrations_dir": "./migrations" }]
+}

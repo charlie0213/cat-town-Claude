@@ -1,0 +1,13 @@
+// Made by Claude — 夜間燈光圖：把燈籠的光照到周圍的牆面、貓和人
+import * as THREE from 'three';
+import { U } from './toon';
+
+type Pt4 = [number, number, number, number];
+/** 燈光圖：把每盞燈的方向、高度、強度畫進一張俯視圖，牆面、貓和人都能被燈籠照亮 */
+export class LampMap {
+  private rt = new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); private g = new THREE.InstancedBufferGeometry(); private a: THREE.InstancedBufferAttribute; private p: THREE.InstancedBufferAttribute; private sc = new THREE.Scene(); private cam = new THREE.Camera(); n = 0; private max = 512; private dirty = true;
+  constructor() { const q = new THREE.PlaneGeometry(2, 2); this.g.index = q.index; this.g.setAttribute('position', q.attributes.position); this.a = new THREE.InstancedBufferAttribute(new Float32Array(this.max * 4), 4); this.p = new THREE.InstancedBufferAttribute(new Float32Array(this.max), 1); this.g.setAttribute('aL', this.a); this.g.setAttribute('aP', this.p); const m = new THREE.Mesh(this.g, new THREE.ShaderMaterial({ uniforms: { uB: U.uLampB }, depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor, side: THREE.DoubleSide, vertexShader: 'attribute vec4 aL; attribute float aP; uniform vec4 uB; varying vec2 vP; varying vec3 vK; void main(){ vP = position.xy; vK = vec3(aL.w, aL.z, aP); gl_Position = vec4(((aL.xy + position.xy * aL.w - uB.xy) * uB.zw) * 2. - 1., 0., 1.); }', fragmentShader: 'varying vec2 vP; varying vec3 vK; void main(){ float d = length(vP), w = pow(max(0., 1. - d), 1.8) * vK.z; gl_FragColor = vec4(-vP * vK.x * w, vK.y * w, w); }' })); m.frustumCulled = false; this.sc.add(m); U.uLampT.value = this.rt.texture; }
+  bounds(b: Pt4) { const m = 4; U.uLampB.value.set(b[0] - m, b[1] - m, 1 / (b[2] - b[0] + m * 2), 1 / (b[3] - b[1] + m * 2)); this.dirty = true; } begin() { this.n = 0; }
+  add(x: number, y: number, z: number, R: number, k: number) { if (this.n >= this.max || k < .02) return; this.a.setXYZW(this.n, x, z, y, R); this.p.setX(this.n, k); this.n++; }
+  draw(r: THREE.WebGLRenderer, night: number) { U.uLampK.value = Math.max(0, Math.min(1, (night - .1) / .6)); if (U.uLampK.value <= .01) return; this.g.instanceCount = this.n; this.a.needsUpdate = this.p.needsUpdate = true; const s = r.shadowMap.needsUpdate, c = new THREE.Color(), al = r.getClearAlpha(); r.getClearColor(c); r.shadowMap.needsUpdate = false; r.setClearColor(0, 0); r.setRenderTarget(this.rt); r.clear(); if (this.n) r.render(this.sc, this.cam); r.setRenderTarget(null); r.setClearColor(c, al); r.shadowMap.needsUpdate = s; void this.dirty; }
+}

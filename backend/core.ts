@@ -2,7 +2,7 @@
 import { Act, RuleError, applyOnce, importSave, visitView } from '../src/engine/rules';
 import { Save, levelOf, newSave } from '../src/engine/state';
 
-/** 呼叫資料庫函式；正式環境是 Supabase，測試環境是 PGlite */
+/** 呼叫資料庫函式；正式環境是 Cloudflare D1，測試環境是 SQLite */
 export type Rpc = (fn: string, args: Record<string, unknown>) => Promise<any>;
 export interface Env { rpc: Rpc; now: () => number; rng: () => number; remove: (uid: string) => Promise<void>; log?: (e: unknown) => void }
 export class Reject extends Error { constructor(public status: number, message: string) { super(message); } }

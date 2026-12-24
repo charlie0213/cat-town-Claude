@@ -31,6 +31,7 @@ export class Store {
   /** 離線開啟時先顯示上次同步的畫面 */
   cached(uid: string) { try { const c = JSON.parse(localStorage.getItem(CKEY + uid) ?? 'null'); if (!c) return false; this.uid = uid; this.mode = 'cloud'; this.s = c.s; this.ver = c.v; this.queue = JSON.parse(localStorage.getItem(QKEY + uid) ?? '[]'); this.stat('offline'); return true; } catch { return false; } }
   async refresh() { if (this.mode !== 'cloud' || this.sending || this.queue.length) return; try { const r = await cloud.call('load', { tz: tzNow() }); if (r.ver !== this.ver) { this.s = r.save; this.ver = r.ver; this.emit(); } this.stat('ok'); } catch { this.stat('offline'); } }
-  logout() { try { for (const k of [QKEY, CKEY]) localStorage.removeItem(k + this.uid); } catch { /* 無 */ } this.mode = 'guest'; this.queue = []; this.uid = ''; this.ver = 0; this.skew = 0; this.s = Store.guest() ?? newSave(Date.now(), Math.floor(rnd() * 1e9), tzNow()); this.fresh = !Store.guest(); this.stat('guest'); for (const f of this.on) f(); }
+  /** keep：登入過期時保留還沒同步的動作，重新登入後會補送 */
+  logout(keep = false) { try { for (const k of keep ? [CKEY] : [QKEY, CKEY]) localStorage.removeItem(k + this.uid); } catch { /* 無 */ } this.mode = 'guest'; this.queue = []; this.uid = ''; this.ver = 0; this.skew = 0; this.s = Store.guest() ?? newSave(Date.now(), Math.floor(rnd() * 1e9), tzNow()); this.fresh = !Store.guest(); this.stat('guest'); for (const f of this.on) f(); }
   wipeGuest() { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-backup'); this.s = newSave(Date.now(), Math.floor(rnd() * 1e9), tzNow()); this.fresh = true; for (const f of this.on) f(); }
 }

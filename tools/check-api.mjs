@@ -1,0 +1,18 @@
+// Made by Claude — 檢查已部署的後端：註冊、登入、存檔、隔離、好友、鎖定；測試帳號最後會刪除。node tools/check-api.mjs [後端網址] [網站來源]
+const API = (process.argv[2] ?? 'https://cat-town-claude-api.pages.dev').replace(/\/$/, ''), SITE = process.argv[3] ?? 'https://charlie0213.github.io', run = Date.now().toString(36); const res = [], times = [];
+const check = (n, ok, x = '') => { res.push(!!ok); console.log(ok ? '通過' : '失敗', n, ok ? '' : typeof x === 'string' ? x : JSON.stringify(x)); };
+const post = async (path, body, token = '', origin = SITE) => { const t = Date.now(), r = await fetch(API + path, { method: 'POST', headers: { origin, 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body) }); times.push(Date.now() - t); return { s: r.status, h: r.headers, j: await r.json().catch(() => ({})) }; };
+const A = 'ta' + run, B = '測試' + run, P = crypto.randomUUID(); const live = [];
+try {
+  const a = await post('/auth/register', { name: A, pass: P }), b = await post('/auth/register', { name: B, pass: P }); check('可以建立帳號（含中文帳號）', a.s === 200 && b.s === 200, [a, b]); live.push(a.j.token, b.j.token);
+  check('同名帳號會被擋下', (await post('/auth/register', { name: A.toUpperCase(), pass: P })).s === 409); check('跨來源標頭只給自己的網站', a.h.get('access-control-allow-origin') === SITE && (await post('/auth/login', {}, '', 'https://evil.example')).s === 403);
+  const l = await post('/game', { op: 'load', tz: 480 }, a.j.token); check('讀得到新存檔', l.s === 200 && l.j.ver === 1, l); const act = await post('/game', { op: 'act', items: [{ a: 't1', t: { t: 'profile', name: '測試員', intro: true } }] }, a.j.token); check('可以存檔', act.s === 200 && act.j.save?.name === '測試員', act);
+  const many = []; for (let i = 0; i < 6; i++) many.push(await post('/auth/login', { name: A, pass: P })); check('連續登入 6 次都成功', many.every(x => x.s === 200), many.map(x => [x.s, x.j.error])); const a2 = many[0].j.token; check('換裝置看到同一份進度', (await post('/game', { op: 'load' }, a2)).j.save?.name === '測試員');
+  check('伺服器時間正確', Math.abs(l.j.now - Date.now()) < 60000, String(l.j.now)); check('沒登入或亂打權杖都不行', (await post('/game', { op: 'load' })).s === 401 && (await post('/game', { op: 'load' }, '0'.repeat(64))).s === 401);
+  await post('/game', { op: 'load' }, b.j.token); const code = (await post('/game', { op: 'friends' }, b.j.token)).j.code; check('不是好友就不能參觀', (await post('/game', { op: 'visit', id: b.j.id }, a2)).s === 403); await post('/game', { op: 'friendAdd', code }, a2); await post('/game', { op: 'friendAccept', id: a.j.id }, b.j.token); check('成為好友', (await post('/game', { op: 'friends' }, a2)).j.friends?.length === 1); check('對方沒開放時仍不能參觀', (await post('/game', { op: 'visit', id: b.j.id }, a2)).s === 403);
+  await post('/game', { op: 'act', items: [{ a: 'v1', t: { t: 'opt', o: { visit: true } } }] }, b.j.token); const v = await post('/game', { op: 'visit', id: b.j.id }, a2); check('開放後可以參觀，內容不含帳號', v.s === 200 && !JSON.stringify(v.j).includes(B), v.s); await post('/auth/logout', {}, a2); check('登出後失效', (await post('/game', { op: 'load' }, a2)).s === 401);
+  const bad = []; for (let i = 0; i < 6; i++) bad.push((await post('/auth/login', { name: B, pass: 'wrong-' + i })).s); check('輸錯五次後鎖住', bad.slice(0, 5).every(s => s === 401) && bad[5] === 429, bad);
+} catch (e) { check('流程中斷', false, e.message); } finally {
+  const del = []; for (const t of live.filter(Boolean)) del.push((await post('/game', { op: 'delete', confirm: '刪除' }, t)).s); check('測試帳號已刪除', del.length === 2 && del.every(s => s === 200), del);
+}
+times.sort((x, y) => x - y); console.log(`${res.filter(Boolean).length}／${res.length} 項通過；回應時間中位數 ${times[times.length >> 1]} 毫秒，最久 ${times.at(-1)} 毫秒`); process.exitCode = res.every(Boolean) ? 0 : 1;

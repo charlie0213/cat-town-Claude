@@ -4,11 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "dependencies": {
-    "@supabase/supabase-js": "^2.121.0",
     "three": "^0.188.0"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.6.4",
     "@fontsource/huninn": "^5.3.2",
     "@gltf-transform/core": "^4.5.1",
     "@gltf-transform/extensions": "^4.5.1",
@@ -32,12 +30,12 @@
     "build": "tsc --noEmit -p . && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "build:edge": "node tools/build-edge.mjs",
     "models:cats": "tsx tools/models/build-cats.ts",
     "models:wear": "tsx tools/models/cat-acc.ts",
     "models:humans": "tsx tools/models/human.ts",
     "models:decor": "tsx tools/models/build-town.ts decor",
     "models:buildings": "tsx tools/models/build-town.ts buildings",
-    "models:rooms": "tsx tools/models/build-town.ts rooms"
+    "models:rooms": "tsx tools/models/build-town.ts rooms",
+    "build:api": "node tools/build-api.mjs"
   }
 }

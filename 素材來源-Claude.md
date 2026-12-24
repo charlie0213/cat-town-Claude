@@ -46,7 +46,6 @@
 | --- | --- | --- |
 | [Huninn 粉圓體](https://github.com/justfont/Huninn)（The Huninn Project Authors） | 介面文字、招牌與燈籠上的立體文字 | SIL Open Font License 1.1 |
 | [Three.js](https://threejs.org) | 3D 繪圖 | MIT |
-| [supabase-js](https://github.com/supabase/supabase-js) | 登入與雲端連線 | MIT |
 | [Workbox](https://github.com/GoogleChrome/workbox)、[vite-plugin-pwa](https://github.com/vite-pwa/vite-plugin-pwa) | 加入主畫面與離線快取 | MIT |
 | [meshoptimizer](https://github.com/zeux/meshoptimizer) | 模型壓縮與遠景簡化 | MIT |
 
@@ -55,4 +54,4 @@
 | 名稱 | 授權 |
 | --- | --- |
 | glTF Transform、opentype.js、three-mesh-bvh、Vite、Vitest、tsx、esbuild | MIT |
-| TypeScript、sharp、Playwright、PGlite | Apache-2.0 |
+| TypeScript、sharp、Playwright | Apache-2.0 |
