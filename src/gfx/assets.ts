@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader, GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { CLASS_OF, lineMat, townMat } from './toon';
+import { CLASS_OF, SURF, lineMat, townMat } from './toon';
 
 export const BASE = (import.meta as any).env?.BASE_URL ?? '/';
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder as any);
@@ -22,12 +22,18 @@ export interface TownModel { id: string; lods: Lod[]; parts: MovePart[]; box: TH
 const NOLINE = new Set(['fine', 'eye', 'glow', 'glass', 'water']); const MOVE = new Set(['wheel', 'propeller', 'arm', 'lid', 'feather']);
 interface Src { m: THREE.Mesh; mat: string; name: string; tf: THREE.Matrix4 }
 
+/** 依部件名稱與顏色判斷表面種類，讓木頭有木紋、石頭有斑點、瓦片有光澤 */
+function surf(s: Src, r: number, g: number, b: number, ny: number): number {
+  const m = s.mat; if (m === 'light' || m === 'window' || m === 'glass' || m === 'water' || CLASS_OF[m]) return 255; if (m === 'noren') return SURF.cloth; if (m === 'gold') return SURF.gold; const n = s.name, hi = Math.max(r, g, b), lo = Math.min(r, g, b), sat = (hi - lo) / Math.max(hi, .004);
+  if (n === 'cliff') return SURF.stone; if (n === 'ground' || n === 'turf') return SURF.ground; if (/^roof/.test(n) && !/eaves|gable/.test(n) && b > r * .8) return SURF.roof; if (hi === r && r > .25 && g > r * .55 && b < g * .38 && sat > .72) return SURF.gold; if (n.startsWith('LOD') && b > r * 1.04 && sat > .16 && hi < .5 && ny > .2) return SURF.roof;
+  if (hi === r && g >= b && sat > .42 && sat < .88 && g > r * .3 && g < r * .82) return SURF.wood; if (sat < .2 && hi < .62) return SURF.stone; if (hi > .62 && sat < .36 && /wall|gable|LOD/.test(n)) return SURF.plaster; return 255;
+}
 function build(list: Src[], line = true): Geo | null {
   if (!list.length) return null; list = [...list].sort((a, b) => +NOLINE.has(a.mat) - +NOLINE.has(b.mat)); let nv = 0, ni = 0, nl = 0; for (const s of list) { nv += s.m.geometry.attributes.position.count; const c = s.m.geometry.index!.count; ni += c; if (!NOLINE.has(s.mat)) nl += c; }
   const P = new Float32Array(nv * 3), N = new Int8Array(nv * 4), C = new Uint8Array(nv * 4), F = new Int8Array(nv * 4), I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let v = 0, i = 0; const p = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3();
   for (const s of list) {
     const g = s.m.geometry, a = g.attributes, ct = a.position.count, col = a.color; nm.getNormalMatrix(s.tf); const em = s.mat === 'light' || s.mat === 'window' ? 127 : 0, sway = s.mat === 'noren' ? 1 : s.mat === 'foliage' || s.mat === 'sakura' || s.mat === 'maple' ? .22 : 0, cls = (CLASS_OF[s.mat] ?? 0) * 10; const u = s.m.userData.slide !== undefined ? s.m.userData : s.m.parent?.userData ?? {}, slide = s.name.startsWith('door') ? (u.slide ?? -.3) * Math.cos(u.ry ?? 0) : 0;
-    let y0 = 1e9, y1 = -1e9; for (let k = 0; k < ct; k++) { p.fromBufferAttribute(a.position as any, k).applyMatrix4(s.tf); P[(v + k) * 3] = p.x; P[(v + k) * 3 + 1] = p.y; P[(v + k) * 3 + 2] = p.z; y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); n.fromBufferAttribute(a.normal as any, k).applyMatrix3(nm).normalize(); if (!(n.lengthSq() > .1)) n.set(0, 1, 0); N[(v + k) * 4] = n.x * 127; N[(v + k) * 4 + 1] = n.y * 127; N[(v + k) * 4 + 2] = n.z * 127; if (col) { C[(v + k) * 4] = col.getX(k) * 255; C[(v + k) * 4 + 1] = col.getY(k) * 255; C[(v + k) * 4 + 2] = col.getZ(k) * 255; } else C.fill(255, (v + k) * 4, (v + k) * 4 + 3); C[(v + k) * 4 + 3] = 255; }
+    let y0 = 1e9, y1 = -1e9; for (let k = 0; k < ct; k++) { p.fromBufferAttribute(a.position as any, k).applyMatrix4(s.tf); P[(v + k) * 3] = p.x; P[(v + k) * 3 + 1] = p.y; P[(v + k) * 3 + 2] = p.z; y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); n.fromBufferAttribute(a.normal as any, k).applyMatrix3(nm).normalize(); if (!(n.lengthSq() > .1)) n.set(0, 1, 0); N[(v + k) * 4] = n.x * 127; N[(v + k) * 4 + 1] = n.y * 127; N[(v + k) * 4 + 2] = n.z * 127; if (col) { C[(v + k) * 4] = col.getX(k) * 255; C[(v + k) * 4 + 1] = col.getY(k) * 255; C[(v + k) * 4 + 2] = col.getZ(k) * 255; } else C.fill(255, (v + k) * 4, (v + k) * 4 + 3); C[(v + k) * 4 + 3] = surf(s, C[(v + k) * 4] / 255, C[(v + k) * 4 + 1] / 255, C[(v + k) * 4 + 2] / 255, n.y); }
     const h = Math.max(.01, y1 - y0); for (let k = 0; k < ct; k++) { const t = (P[(v + k) * 3 + 1] - y0) / h, w = s.mat === 'noren' ? 1 - t : sway ? t : 0; F[(v + k) * 4] = em; F[(v + k) * 4 + 1] = (sway ? sway * (s.mat === 'noren' ? w : w * w) : 0) * 127; F[(v + k) * 4 + 2] = slide * 127; F[(v + k) * 4 + 3] = cls; } const ix = g.index!; for (let k = 0; k < ix.count; k++) I[i + k] = ix.getX(k) + v; v += ct; i += ix.count;
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); g.setAttribute('color', new THREE.BufferAttribute(C, 4, true)); g.setAttribute('aFx', new THREE.BufferAttribute(F, 4, true)); g.setIndex(new THREE.BufferAttribute(I, 1)); g.computeBoundingSphere();
