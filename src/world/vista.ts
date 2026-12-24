@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import type { Season } from '../data/quests';
 import type { Env } from '../gfx/env';
-import { mul } from '../data/scenic';
+import { mul } from '../data/scenic'; import { ORDER } from '../gfx/batch';
 
 const V = `varying vec3 vP, vN, vW; varying float vH; attribute float aH; void main(){ vP = position; vN = normal; vH = aH; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const F = `varying vec3 vP, vN, vW; varying float vH; uniform vec3 uSun, uSunC, uSkyC, uGnd, uHaze, uRock, uTree, uTree2; uniform float uSnow, uFar, uGlow;
@@ -37,7 +37,7 @@ export class Vista {
   root = new THREE.Group(); private mats: { m: THREE.ShaderMaterial; far: number; big: boolean }[] = []; private birds: THREE.InstancedMesh; private lan: THREE.InstancedMesh; private t = 0; private lk: Look & { r: THREE.Color; a: THREE.Color; b: THREE.Color }; private bs: number[][] = []; private ls: number[][] = []; private night = 0;
   constructor() {
     const L = LK.spring; this.lk = { ...L, r: C(L.rock), a: C(L.tree), b: C(L.tree2) };
-    const add = (g: THREE.BufferGeometry, x: number, y: number, z: number, far: number, big = false) => { const m = new THREE.ShaderMaterial({ vertexShader: V, fragmentShader: F, side: THREE.DoubleSide, uniforms: Object.fromEntries(['uSun', 'uSunC', 'uSkyC', 'uGnd', 'uHaze', 'uRock', 'uTree', 'uTree2'].map(k => [k, { value: new THREE.Vector3() }]).concat([['uSnow', { value: .5 }], ['uFar', { value: far }], ['uGlow', { value: 0 }]] as any)) }); const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.frustumCulled = false; o.renderOrder = -5; this.root.add(o); this.mats.push({ m, far, big }); };
+    const add = (g: THREE.BufferGeometry, x: number, y: number, z: number, far: number, big = false) => { const m = new THREE.ShaderMaterial({ vertexShader: V, fragmentShader: F, side: THREE.DoubleSide, uniforms: Object.fromEntries(['uSun', 'uSunC', 'uSkyC', 'uGnd', 'uHaze', 'uRock', 'uTree', 'uTree2'].map(k => [k, { value: new THREE.Vector3() }]).concat([['uSnow', { value: .5 }], ['uFar', { value: far }], ['uGlow', { value: 0 }]] as any)) }); const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.frustumCulled = false; o.renderOrder = ORDER.vista + this.mats.length; this.root.add(o); this.mats.push({ m, far, big }); };
     add(fuji(150, 74), -112, -17, -206, .2, true); const PI = Math.PI;
     add(range(PI * .62, PI * 1.02, 178, 30, 24, 11), 0, -13, 0, .2); add(range(PI * 1.2, PI * 1.72, 190, 27, 24, 17), 0, -13, 0, .24); add(range(PI * .52, PI * 1.1, 232, 46, 30, 23), 0, -15, 0, .44); add(range(PI * 1.12, PI * 1.6, 246, 40, 30, 29), 0, -15, 0, .5); add(range(-.5, 1.5, 236, 30, 28, 31), 0, -14, 0, .46);
     // 飛鳥：左右翅膀拍動

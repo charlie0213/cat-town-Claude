@@ -1,6 +1,7 @@
 // Made by Claude — 進出房子，以及在屋裡能做的事
 import * as THREE from 'three';
 import { BUILDING } from '../data/buildings';
+import { SHRINE } from '../data/shrines';
 import { ROOM, turn } from '../data/rooms';
 import { Bld, sizeOf } from '../engine/state';
 import { OX, OZ, RoomView, liftOf } from '../world/room';
@@ -53,6 +54,12 @@ async function lieOn(g: Game, o: Solid) {
   const w = g.w, R = w.room!, m = w.mayor, a = o.f.act!, [x, z] = turn(o.p, 0, -.07), y = o.y0 + (o.p.m === 'bunk' ? .262 : .035), X = OX + x, Z = OZ + z, ry = o.p.r * Math.PI / 180; if (m.sitting && Math.hypot(m.x - X, m.z - Z) < .1) return; if ([...w.cats.values()].some(c => c.inside && !c.held && Math.hypot(c.x - X, c.z - Z) < .5 && c.lift > .02) && !await shoo(g, X, Z, .5)) return; const at = R.nav.approach({ x: X, z: Z, ry, o });
   m.sit(X, y - R.nav.height(X, Z), Z, ry, 'lie', { at, then: () => { const id = m.seq; R.cover(o); g.ev('sit', 's'); if (a.say) g.say(m, any(a.say), 3400); (async () => { while (m.sitting && m.seq === id && w.room === R) { await sleep(2600); if (m.sitting && m.seq === id && w.room === R) { const p = m.eye; w.fx.emit('zzz', p.x, p.y + .16, p.z, { n: 1, c: '#fffaf2', up: .28, v: .05, life: 2.4, s: .9 }); } } })(); } });
 }
+/** 參拜：鞠躬、拍手兩下、合掌許願；每座神社的聲音、光點與願望都不同 */
+export async function worship(g: Game, id: string, still: () => boolean, at: [number, number, number]) {
+  const S = SHRINE[id], m = g.w.mayor, F = g.w.fx, [x, y, z] = at; g.au.play('gong'); await m.act('bow'); if (!still()) return; m.act('pray'); const seq = m.seq; for (const t of [1150, 1750]) setTimeout(() => { if (still() && m.seq === seq) g.au.play('clap'); }, t); await sleep(2600); if (!still() || m.seq !== seq) return; if (S && S.snd !== 'gong') g.au.play(S.snd, .8);
+  const k = S?.fx ?? 'star'; if (k === 'heart') F.hearts(new THREE.Vector3(x, y, z), 6); else if (k === 'drop') { F.emit('drop', x, y, z, { n: 18, c: ['#cfe8ee', '#a9d8e2'], up: .7, v: .5, g: 2, life: 1.1 }); F.emit('spark', x, y, z, { n: 10, c: ['#e6fbff', '#fff'], up: .4, v: .4, life: 1.6 }); } else if (k === 'spark') F.emit('spark', x, y, z, { n: 22, c: ['#ffd27a', '#ffe9a8', '#ffb38a'], up: .6, v: .55, life: 1.7, s: 1.6 }); else F.emit('star', x, y, z, { n: 14, c: ['#ffe9a8', '#fff', '#d9ccf2'], up: .5, v: .5 });
+  g.say(m, any(S?.wish ?? ['希望今天也能慢慢來。', '希望大家都睡得好。', '希望下一次專注，也有貓陪。']), 3600); await sleep(1500);
+}
 /** 走近家具，做它能做的事 */
 export async function use(g: Game, o: Solid) {
   const w = g.w, R = w.room, a = o.f.act, m = w.mayor; if (!R || !a || g.lock || g.ui.talking || using || busy) return; using = true;
@@ -65,7 +72,7 @@ export async function use(g: Game, o: Solid) {
       case 'hotel': if (g.visiting) await hostTap(g); else panels.openHotel(g); break;
       case 'ride': await outside(g); await scenes.flight(g); break;
       case 'up': case 'star': { const b = g.s.bld.find(x => x.k === R.k), v = w.bv.get(R.k); if (!b || !v) return; await leave(g); await scenes.vista(g, v, a.k === 'star'); await into(g, b, RoomView.load(b.id, b.lv).catch(() => null)); const N = w.room as RoomView | null; if (N) { const q = N.nav.near(p.x, p.z); m.place(q[0], q[1], p.ry); } break; }
-      case 'pray': g.au.play('gong'); await m.act('bow'); if (w.room !== R) return; m.act('pray'); burst(g, o, 'star'); g.say(m, any(['希望今天也能慢慢來。', '希望大家都睡得好。', '希望下一次專注，也有貓陪。']), 3200); break;
+      case 'pray': { const q = top(o); await worship(g, R.def.id, () => w.room === R, [q.x, q.y + .1, q.z]); break; }
       default: { const t = o.p.m === 'food-bar' ? R : null; if (a.snd) g.au.play(a.snd, .9); if (a.fx) burst(g, o, a.fx); if (a.say) g.say(m, any(a.say), 3400); if (a.times) for (let i = 1; i < a.times; i++) setTimeout(() => { if (w.room === R && a.snd) g.au.play(a.snd, .8); }, i * 1500); if (t) for (const c of w.cats.values()) if (c.inside && c.mood === 'free' && Math.random() < .7) c.a.look = m.eye; await m.act(a.clip ?? 'look', { hold: a.hold, times: a.times }); }
     }
   } finally { using = false; }
@@ -81,5 +88,5 @@ export function todo(g: Game): Todo | null {
   for (const c of w.cats.values()) if (c.inside && !c.held) add(g.who(c.id).name, 'cat', c.x, c.z, Math.hypot(c.x - m.x, c.z - m.z) - .06, .62, () => g.touch({ kind: 'cat', id: c.id, x: c.x, z: c.z })); const H = R.host; if (H) add(H.h.n, H.human ? 'person' : 'cat', H.x, H.z, Math.hypot(H.x - m.x, H.z - m.z) - .45, .7, () => { hostTap(g); });
   for (const o of R.acts()) { const x = OX + o.p.x, z = OZ + o.p.z; add(o.f.act!.n, o.f.act!.i, x, z, Math.max(0, gap(o, m.x - OX, m.z - OZ)), .46, () => { use(g, o); }); } add('出去', 'door', OX + R.def.door.x, OZ + R.nav.front, Math.hypot(OX + R.def.door.x - m.x, OZ + R.nav.front - m.z) - .1, .5, () => { leave(g); }); return b;
 }
-export function hud(g: Game, cam: HTMLElement, view: HTMLElement) { const R = g.w.room!, b = g.s.bld.find(x => x.k === R.k), n = b?.lv ?? 1; return [h('div.chipbar.room', null, h('span', null, ico('door'), BUILDING[R.def.id].name), h('span.lvs', { 'aria-label': n + ' 級' }, Array.from({ length: n }, () => ico('star')))), h('div.vbtn', null, cam, btn('出去', () => { g.au.play('tap'); toDoorOrLeave(g); }, { i: 'door', c: 'main out' }), view)]; }
+export function hud(g: Game, cam: HTMLElement, view: HTMLElement, tilt: HTMLElement) { const R = g.w.room!, b = g.s.bld.find(x => x.k === R.k), n = b?.lv ?? 1; return [h('div.chipbar.room', null, h('span', null, ico('door'), BUILDING[R.def.id].name), h('span.lvs', { 'aria-label': n + ' 級' }, Array.from({ length: n }, () => ico('star')))), h('div.vbtn', null, cam, tilt, btn('出去', () => { g.au.play('tap'); toDoorOrLeave(g); }, { i: 'door', c: 'main out' }), view)]; }
 function toDoorOrLeave(g: Game) { const R = g.w.room, m = g.w.mayor; if (!R || g.lock) return; if (Math.hypot(m.x - OX - R.def.door.x, m.z - OZ - R.nav.front) < .9 || m.busy) leave(g); else toDoor(g); }

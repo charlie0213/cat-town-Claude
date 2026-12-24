@@ -1,0 +1,5 @@
+// Made by Claude — 開發用：把幾個模型排成一張圖。node tools/sheet.mjs <輸出.jpg> <欄數> <寬> <模型[@轉角]>…（先啟動開發伺服器）
+import { chromium } from 'playwright-core'; import sharp from 'sharp';
+const [out, cols, w, ...ids] = process.argv.slice(2); const items = ids.map(s => { const [f, ry] = s.split('@'); return { f, ry: +(ry ?? -28) }; });
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: +w, height: 900 } }); p.on('pageerror', e => console.log('ERR', e.message.slice(0, 200)));
+await p.goto(`http://localhost:5199/dev/sheet.html?cols=${cols}&w=${w}&ar=${process.env.AR ?? 1}&items=${encodeURIComponent(JSON.stringify(items))}`); await p.waitForFunction('window.__done', null, { timeout: 90000 }); const u = await p.evaluate(() => document.querySelector('canvas').toDataURL('image/png')); await sharp(Buffer.from(u.split(',')[1], 'base64')).jpeg({ quality: 88 }).toFile(out); await b.close(); console.log(out);

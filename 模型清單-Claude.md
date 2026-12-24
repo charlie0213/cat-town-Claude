@@ -13,10 +13,10 @@
 | 貓咪 | 52 | 23.2 MB |
 | 貓咪配件 | 61 | 1.9 MB |
 | 人物 | 21 | 7.7 MB |
-| 建築 | 162 | 79.4 MB |
-| 室內 | 170 | 17.3 MB |
-| 裝飾、植物、地形、交通工具、扭蛋機與任務道具 | 148 | 24.0 MB |
-| 合計 | 614 | 153.6 MB |
+| 建築 | 198 | 103.9 MB |
+| 室內 | 192 | 20.5 MB |
+| 裝飾、植物、地形、交通工具、扭蛋機與任務道具 | 151 | 24.1 MB |
+| 合計 | 675 | 181.4 MB |
 
 ## 貓咪（52 個）
 
@@ -161,7 +161,7 @@
 | 攝影師 | `humans/visitor-photographer-Claude.glb` | skin-neck, skin-collar, skin-wrist, skin-hand, skin-head, brow, face, hair, kimono, haneri, collar, obi, cord, haori, haori-collar, himo, tabi, zori, beret, camera | — | 59,920 | 841 KB |
 | 圓圓鮑伯 | `humans/hair-bob-Claude.glb` | hair | — | 8,606 | 130 KB |
 | 小紋和服與羽織 | `humans/outfit-haori-Claude.glb` | kimono, haneri, collar, obi, cord, haori, haori-collar, himo, tabi, zori | — | 39,087 | 524 KB |
-| 人物共用動作 | `humans/human-animations-Claude.glb` | — | 站立、走路、跑步、坐下、正座、喝茶、揮手、蹲下、摸貓、抱貓、抱貓走路、餵貓、逗貓棒、看書、寫字、歡呼、比耶、鞠躬、合掌、釣魚、泡湯、拍照、澆水、騎車、睡覺、站著喝、站著看書、看一看、轉動、推、打鼓、拉、烤火、跪坐喝茶、跪坐看書、跪坐寫字、彈箏、躺下、掃地 | 0 | 788 KB |
+| 人物共用動作 | `humans/human-animations-Claude.glb` | — | 站立、走路、brisk、跑步、坐下、正座、喝茶、揮手、蹲下、摸貓、抱貓、抱貓走路、餵貓、逗貓棒、看書、寫字、歡呼、比耶、鞠躬、合掌、釣魚、泡湯、拍照、澆水、騎車、睡覺、站著喝、站著看書、看一看、轉動、推、打鼓、拉、烤火、跪坐喝茶、跪坐看書、跪坐寫字、彈箏、躺下、掃地 | 0 | 805 KB |
 | 姬式長髮 | `humans/hair-long-Claude.glb` | hair, ribbon | — | 10,859 | 162 KB |
 | 袴與長靴 | `humans/outfit-hakama-Claude.glb` | kimono, haneri, collar, hakama, himo, boots, laces, heel | — | 31,806 | 429 KB |
 | 高馬尾 | `humans/hair-ponytail-Claude.glb` | hair, ribbon | — | 11,111 | 155 KB |
@@ -175,57 +175,93 @@
 | 雙麻花辮 | `humans/hair-braid-Claude.glb` | hair, ribbon | — | 12,555 | 157 KB |
 | 旅人 | `humans/visitor-traveler-Claude.glb` | skin-neck, skin-collar, skin-wrist, skin-hand, skin-head, brow, face, hair, ribbon, momohiki, kyahan, kimono, haneri, collar, obi, tabi, zori, kappa, hat, bundle, strap | — | 57,605 | 832 KB |
 
-## 建築（162 個）
+## 建築（198 個）
 
 `-s1`～`-s4` 是施工階段（整地、地基、木架、屋頂與牆面），`-l1`～`-l5` 是完工後的五個等級。
 
 | 名稱 | 檔案 | 部件 | 動作 | 三角形 | 大小 |
 | --- | --- | --- | --- | ---: | ---: |
+| 稻荷神社・整地 | `buildings/inari-s1-Claude.glb` | details, ground, fine | — | 6,830 | 82 KB |
+| 稻荷神社・地基 | `buildings/inari-s2-Claude.glb` | details, ground, fine, base | — | 9,092 | 99 KB |
+| 稻荷神社・木架 | `buildings/inari-s3-Claude.glb` | details, ground, fine, base | — | 10,528 | 121 KB |
+| 稻荷神社・屋頂與牆面 | `buildings/inari-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 20,648 | 247 KB |
+| 稻荷神社・1 級 | `buildings/inari-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign | — | 60,544 | 643 KB |
+| 稻荷神社・2 級 | `buildings/inari-l2-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, light_a, leaf, light_b | — | 69,548 | 764 KB |
+| 稻荷神社・3 級 | `buildings/inari-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, light_a, leaf, light_b | — | 95,960 | 997 KB |
+| 稻荷神社・4 級 | `buildings/inari-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, light_a, leaf, light_b, noren_fi10, noren_fi11, noren_fi-10, noren_fi-11 | — | 117,532 | 1341 KB |
+| 稻荷神社・5 級 | `buildings/inari-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, light_a, leaf, light_b, noren_fi10, noren_fi11, noren_fi-10, noren_fi-11, light_ig | — | 170,934 | 1931 KB |
+| 緣結神社・整地 | `buildings/enmusubi-s1-Claude.glb` | details, ground, fine | — | 5,990 | 74 KB |
+| 緣結神社・地基 | `buildings/enmusubi-s2-Claude.glb` | details, ground, fine, base | — | 8,208 | 90 KB |
+| 緣結神社・木架 | `buildings/enmusubi-s3-Claude.glb` | details, ground, fine, base | — | 9,452 | 109 KB |
+| 緣結神社・屋頂與牆面 | `buildings/enmusubi-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 18,736 | 224 KB |
+| 緣結神社・1 級 | `buildings/enmusubi-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, noren_bell0, noren_bell1, noren_bell2, noren_bell3, noren_bell4, noren_bell5, bloom | — | 61,620 | 808 KB |
+| 緣結神社・2 級 | `buildings/enmusubi-l2-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, noren_bell0, noren_bell1, noren_bell2, noren_bell3, noren_bell4, noren_bell5, noren_bell6, noren_bell7, bloom, light_a, light_b, leaf | — | 74,936 | 980 KB |
+| 緣結神社・3 級 | `buildings/enmusubi-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, noren_bell0, noren_bell1, noren_bell2, noren_bell3, noren_bell4, noren_bell5, noren_bell6, noren_bell7, noren_bell8, noren_bell9, bloom, light_a, light_b, leaf | — | 78,040 | 1016 KB |
+| 緣結神社・4 級 | `buildings/enmusubi-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, noren_bell0, noren_bell1, noren_bell2, noren_bell3, noren_bell4, noren_bell5, noren_bell6, noren_bell7, noren_bell8, noren_bell9, bloom, light_a, light_b, leaf, noren_fa, noren_fb | — | 89,600 | 1185 KB |
+| 緣結神社・5 級 | `buildings/enmusubi-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, noren_bell0, noren_bell1, noren_bell2, noren_bell3, noren_bell4, noren_bell5, noren_bell6, noren_bell7, noren_bell8, noren_bell9, noren_bell10, noren_bell11, bloom, light_a, light_b, leaf, noren_fa, noren_fb, light_eg, arm | — | 106,302 | 1371 KB |
+| 天滿宮・整地 | `buildings/tenjin-s1-Claude.glb` | details, ground, fine | — | 6,890 | 83 KB |
+| 天滿宮・地基 | `buildings/tenjin-s2-Claude.glb` | details, ground, fine, base | — | 9,372 | 100 KB |
+| 天滿宮・木架 | `buildings/tenjin-s3-Claude.glb` | details, ground, fine, base | — | 10,828 | 123 KB |
+| 天滿宮・屋頂與牆面 | `buildings/tenjin-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 23,012 | 275 KB |
+| 天滿宮・1 級 | `buildings/tenjin-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, noren_tj, sign, bloom | — | 90,276 | 1144 KB |
+| 天滿宮・2 級 | `buildings/tenjin-l2-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, noren_tj, sign, bloom, light_a, leaf, light_b | — | 96,936 | 1247 KB |
+| 天滿宮・3 級 | `buildings/tenjin-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, noren_tj, sign, bloom, light_a, leaf, light_b | — | 110,576 | 1422 KB |
+| 天滿宮・4 級 | `buildings/tenjin-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, noren_tj, sign, bloom, light_a, leaf, light_b, noren_fa, noren_fb | — | 120,020 | 1571 KB |
+| 天滿宮・5 級 | `buildings/tenjin-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, noren_tj, sign, bloom, light_a, leaf, light_b, noren_fa, noren_fb, light_tg, arm | — | 171,086 | 2162 KB |
+| 水神社・整地 | `buildings/suijin-s1-Claude.glb` | details, ground, fine | — | 8,010 | 94 KB |
+| 水神社・地基 | `buildings/suijin-s2-Claude.glb` | details, ground, fine, base | — | 10,316 | 110 KB |
+| 水神社・木架 | `buildings/suijin-s3-Claude.glb` | details, ground, fine, base | — | 11,732 | 133 KB |
+| 水神社・屋頂與牆面 | `buildings/suijin-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 22,668 | 271 KB |
+| 水神社・1 級 | `buildings/suijin-l1-Claude.glb` | details, base, water, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, leaf | — | 63,068 | 663 KB |
+| 水神社・2 級 | `buildings/suijin-l2-Claude.glb` | details, base, water, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, leaf, light_t0, light_t1, light_t2, light_a, light_b | — | 67,604 | 727 KB |
+| 水神社・3 級 | `buildings/suijin-l3-Claude.glb` | details, base, water, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, leaf, light_t0, light_t1, light_t2, light_a, light_b | — | 79,636 | 864 KB |
+| 水神社・4 級 | `buildings/suijin-l4-Claude.glb` | details, base, water, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, leaf, light_t0, light_t1, light_t2, light_t3, light_t4, light_a, light_b, noren_fa, noren_fb, light_w | — | 86,158 | 960 KB |
+| 水神社・5 級 | `buildings/suijin-l5-Claude.glb` | details, base, water, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, noren_bell, sign, leaf, light_t0, light_t1, light_t2, light_t3, light_t4, light_a, light_b, noren_fa, noren_fb, light_w, light_sg | — | 103,238 | 1138 KB |
 | 小車站・整地 | `buildings/station-s1-Claude.glb` | details, ground, fine | — | 6,890 | 83 KB |
 | 小車站・地基 | `buildings/station-s2-Claude.glb` | details, ground, fine, base | — | 9,460 | 101 KB |
 | 小車站・木架 | `buildings/station-s3-Claude.glb` | details, ground, fine, base | — | 10,952 | 125 KB |
 | 小車站・屋頂與牆面 | `buildings/station-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 24,456 | 294 KB |
-| 小車站・1 級 | `buildings/station-l1-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, roof, roof_trim, roof_eaves, sign, noren_st, light_clock, noren_cat, leaf | — | 51,632 | 556 KB |
+| 小車站・1 級 | `buildings/station-l1-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, roof, roof_trim, roof_eaves, sign, noren_st, light_clock, noren_cat, leaf | — | 51,632 | 555 KB |
 | 小車站・2 級 | `buildings/station-l2-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, roof, roof_trim, roof_eaves, sign, noren_st, light_clock, noren_cat, leaf, light_a, light_b | — | 62,090 | 685 KB |
-| 小車站・3 級 | `buildings/station-l3-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, roof, roof_trim, roof_eaves, sign, noren_st, light_clock, noren_cat, leaf, light_a, light_b, window_tra, window_trb, window_trc, light_tr, canopy | — | 68,490 | 764 KB |
-| 小車站・4 級 | `buildings/station-l4-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, roof, roof_trim, roof_eaves, roof_gable, sign, noren_st, light_clock, noren_cat, leaf, light_a, light_b, window_tra, window_trb, window_trc, light_tr, canopy, window_7, troof, troof_trim, troof_eaves, light_g1 | — | 90,530 | 976 KB |
+| 小車站・3 級 | `buildings/station-l3-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, roof, roof_trim, roof_eaves, sign, noren_st, light_clock, noren_cat, leaf, light_a, light_b, window_tra, window_trb, window_trc, light_tr, canopy | — | 68,490 | 763 KB |
+| 小車站・4 級 | `buildings/station-l4-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, roof, roof_trim, roof_eaves, roof_gable, sign, noren_st, light_clock, noren_cat, leaf, light_a, light_b, window_tra, window_trb, window_trc, light_tr, canopy, window_7, troof, troof_trim, troof_eaves, light_g1 | — | 90,530 | 975 KB |
 | 小車站・5 級 | `buildings/station-l5-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, roof, roof_trim, roof_eaves, roof_gable, sign, noren_st, light_clock, noren_cat, leaf, light_a, light_b, window_tra, window_trb, window_trc, light_tr, canopy, window_7, troof, troof_trim, troof_eaves, light_g1, light_stg, light_g2, noren_fst, arm | — | 127,684 | 1401 KB |
 | 町家・整地 | `buildings/machiya-s1-Claude.glb` | details, ground, fine | — | 5,090 | 64 KB |
 | 町家・地基 | `buildings/machiya-s2-Claude.glb` | details, ground, fine, base | — | 7,704 | 83 KB |
 | 町家・木架 | `buildings/machiya-s3-Claude.glb` | details, ground, fine, base | — | 9,168 | 105 KB |
-| 町家・屋頂與牆面 | `buildings/machiya-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 18,860 | 224 KB |
-| 町家・1 級 | `buildings/machiya-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, roof, roof_trim, roof_eaves, roof_gable, noren_m, noren_cat, leaf | — | 34,420 | 376 KB |
+| 町家・屋頂與牆面 | `buildings/machiya-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 18,860 | 223 KB |
+| 町家・1 級 | `buildings/machiya-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, roof, roof_trim, roof_eaves, roof_gable, noren_m, noren_cat, leaf | — | 34,420 | 375 KB |
 | 町家・2 級 | `buildings/machiya-l2-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, roof, roof_trim, roof_eaves, roof_gable, noren_m, noren_cat, leaf, light_a | — | 57,768 | 637 KB |
-| 町家・3 級 | `buildings/machiya-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_6, window_7, window_8, roof, roof_trim, roof_eaves, roof_gable, noren_m, noren_cat, leaf, light_a | — | 75,290 | 818 KB |
-| 町家・4 級 | `buildings/machiya-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_6, window_7, window_8, roof, roof_trim, roof_eaves, roof_gable, noren_m, noren_cat, leaf, light_a, noren_fm, noren_bell0 | — | 86,230 | 945 KB |
+| 町家・3 級 | `buildings/machiya-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_6, window_7, window_8, roof, roof_trim, roof_eaves, roof_gable, noren_m, noren_cat, leaf, light_a | — | 75,290 | 817 KB |
+| 町家・4 級 | `buildings/machiya-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_6, window_7, window_8, roof, roof_trim, roof_eaves, roof_gable, noren_m, noren_cat, leaf, light_a, noren_fm, noren_bell0 | — | 86,230 | 944 KB |
 | 町家・5 級 | `buildings/machiya-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_6, window_7, window_8, roof, roof_trim, roof_eaves, roof_gable, noren_m, noren_cat, leaf, light_a, noren_fm, noren_bell0, light_mg, arm, walls3, frame3, fine3, window_9, window_10, loft, loft_trim, loft_eaves, loft_gable, light_sl | — | 110,650 | 1211 KB |
 | 鯛魚燒店・整地 | `buildings/taiyaki-s1-Claude.glb` | details, ground, fine | — | 4,530 | 59 KB |
 | 鯛魚燒店・地基 | `buildings/taiyaki-s2-Claude.glb` | details, ground, fine, base | — | 6,924 | 77 KB |
 | 鯛魚燒店・木架 | `buildings/taiyaki-s3-Claude.glb` | details, ground, fine, base | — | 8,344 | 98 KB |
-| 鯛魚燒店・屋頂與牆面 | `buildings/taiyaki-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 16,768 | 204 KB |
+| 鯛魚燒店・屋頂與牆面 | `buildings/taiyaki-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 16,768 | 203 KB |
 | 鯛魚燒店・1 級 | `buildings/taiyaki-l1-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_t, smoke_a | — | 38,546 | 400 KB |
 | 鯛魚燒店・2 級 | `buildings/taiyaki-l2-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_t, smoke_a, sign_fish, awning, light_a | — | 47,622 | 531 KB |
 | 鯛魚燒店・3 級 | `buildings/taiyaki-l3-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_t, smoke_a, sign_fish, awning, light_a, light_b | — | 57,038 | 647 KB |
 | 鯛魚燒店・4 級 | `buildings/taiyaki-l4-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_t, smoke_a, sign_fish, awning, light_a, light_b, noren_fa, noren_fb, leaf | — | 66,914 | 777 KB |
-| 鯛魚燒店・5 級 | `buildings/taiyaki-l5-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_t, smoke_a, sign_fish, awning, light_a, light_b, noren_fa, noren_fb, leaf, light_tg, arm | — | 81,636 | 929 KB |
+| 鯛魚燒店・5 級 | `buildings/taiyaki-l5-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_t, smoke_a, sign_fish, awning, light_a, light_b, noren_fa, noren_fb, leaf, light_tg, arm | — | 81,636 | 928 KB |
 | 魚攤・整地 | `buildings/fishstall-s1-Claude.glb` | details, ground, fine | — | 4,530 | 59 KB |
 | 魚攤・地基 | `buildings/fishstall-s2-Claude.glb` | details, ground, fine, base | — | 6,792 | 76 KB |
 | 魚攤・木架 | `buildings/fishstall-s3-Claude.glb` | details, ground, fine, base | — | 8,124 | 96 KB |
-| 魚攤・屋頂與牆面 | `buildings/fishstall-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 15,824 | 191 KB |
-| 魚攤・1 級 | `buildings/fishstall-l1-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, roof, roof_trim, roof_eaves, roof_gable, awning, sign, noren_f | — | 36,492 | 381 KB |
-| 魚攤・2 級 | `buildings/fishstall-l2-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, roof, roof_trim, roof_eaves, roof_gable, awning, sign, noren_f, light_a | — | 44,642 | 492 KB |
+| 魚攤・屋頂與牆面 | `buildings/fishstall-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 15,824 | 190 KB |
+| 魚攤・1 級 | `buildings/fishstall-l1-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, roof, roof_trim, roof_eaves, roof_gable, awning, sign, noren_f | — | 36,492 | 380 KB |
+| 魚攤・2 級 | `buildings/fishstall-l2-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, roof, roof_trim, roof_eaves, roof_gable, awning, sign, noren_f, light_a | — | 44,642 | 491 KB |
 | 魚攤・3 級 | `buildings/fishstall-l3-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, roof, roof_trim, roof_eaves, roof_gable, awning, sign, noren_f, light_a, sign_fish, light_b | — | 53,458 | 604 KB |
 | 魚攤・4 級 | `buildings/fishstall-l4-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, roof, roof_trim, roof_eaves, roof_gable, awning, sign, noren_f, light_a, sign_fish, light_b, noren_fa, noren_fb, water | — | 58,858 | 692 KB |
-| 魚攤・5 級 | `buildings/fishstall-l5-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, roof, roof_trim, roof_eaves, roof_gable, awning, sign, noren_f, light_a, sign_fish, light_b, noren_fa, noren_fb, water, light_fg, arm | — | 72,960 | 847 KB |
+| 魚攤・5 級 | `buildings/fishstall-l5-Claude.glb` | details, base, walls, frame, fine, inside, light_in, window_0, window_1, roof, roof_trim, roof_eaves, roof_gable, awning, sign, noren_f, light_a, sign_fish, light_b, noren_fa, noren_fb, water, light_fg, arm | — | 72,960 | 846 KB |
 | 舊書店・整地 | `buildings/bookshop-s1-Claude.glb` | details, ground, fine | — | 5,090 | 65 KB |
 | 舊書店・地基 | `buildings/bookshop-s2-Claude.glb` | details, ground, fine, base | — | 7,836 | 84 KB |
 | 舊書店・木架 | `buildings/bookshop-s3-Claude.glb` | details, ground, fine, base | — | 9,124 | 104 KB |
 | 舊書店・屋頂與牆面 | `buildings/bookshop-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 18,972 | 225 KB |
-| 舊書店・1 級 | `buildings/bookshop-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, roof, roof_trim, roof_eaves, roof_gable, sign, noren_cat | — | 34,798 | 378 KB |
+| 舊書店・1 級 | `buildings/bookshop-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, roof, roof_trim, roof_eaves, roof_gable, sign, noren_cat | — | 34,798 | 377 KB |
 | 舊書店・2 級 | `buildings/bookshop-l2-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, roof, roof_trim, roof_eaves, roof_gable, sign, noren_cat, awning, light_g, leaf, light_a | — | 42,254 | 467 KB |
 | 舊書店・3 級 | `buildings/bookshop-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, walls2, frame2, fine2, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, roof, roof_trim, roof_eaves, sign, noren_cat, awning, light_g, leaf, light_a | — | 66,838 | 736 KB |
-| 舊書店・4 級 | `buildings/bookshop-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, walls2, frame2, fine2, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, roof, roof_trim, roof_eaves, sign, noren_cat, awning, light_g, leaf, light_a, sign_book | — | 70,128 | 763 KB |
-| 舊書店・5 級 | `buildings/bookshop-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, walls2, frame2, fine2, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, roof, roof_trim, roof_eaves, sign, noren_cat, awning, light_g, leaf, light_a, sign_book, walls3, frame3, fine3, window_9, window_10, window_11, window_12, tower, tower_trim, tower_eaves, light_bg | — | 93,572 | 1020 KB |
+| 舊書店・4 級 | `buildings/bookshop-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, walls2, frame2, fine2, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, roof, roof_trim, roof_eaves, sign, noren_cat, awning, light_g, leaf, light_a, sign_book | — | 70,128 | 762 KB |
+| 舊書店・5 級 | `buildings/bookshop-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, walls2, frame2, fine2, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, roof, roof_trim, roof_eaves, sign, noren_cat, awning, light_g, leaf, light_a, sign_book, walls3, frame3, fine3, window_9, window_10, window_11, window_12, tower, tower_trim, tower_eaves, light_bg | — | 93,572 | 1019 KB |
 | 錢湯・整地 | `buildings/sento-s1-Claude.glb` | details, ground, fine | — | 8,010 | 94 KB |
 | 錢湯・地基 | `buildings/sento-s2-Claude.glb` | details, ground, fine, base | — | 11,152 | 117 KB |
 | 錢湯・木架 | `buildings/sento-s3-Claude.glb` | details, ground, fine, base | — | 12,864 | 144 KB |
@@ -233,35 +269,35 @@
 | 錢湯・1 級 | `buildings/sento-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, window_6, window_7, window_8, roof, roof_trim, roof_eaves, roof_gable, karahafu, noren_s, water | — | 72,846 | 774 KB |
 | 錢湯・2 級 | `buildings/sento-l2-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, window_6, window_7, window_8, roof, roof_trim, roof_eaves, roof_gable, karahafu, noren_s, water, light_a, light_b, leaf, light_sl | — | 99,190 | 1090 KB |
 | 錢湯・3 級 | `buildings/sento-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, window_6, window_7, window_8, roof, roof_trim, roof_eaves, roof_gable, karahafu, noren_s, water, light_a, light_b, leaf, light_sl, leaf2, pav, pav_trim, pav_eaves | — | 121,778 | 1354 KB |
-| 錢湯・4 級 | `buildings/sento-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, window_6, window_7, window_8, roof, roof_trim, roof_eaves, roof_gable, karahafu, noren_s, water, light_a, light_b, leaf, light_sl, leaf2, pav, pav_trim, pav_eaves, noren_fa, light_pl, arm, sign | — | 133,022 | 1518 KB |
-| 錢湯・5 級 | `buildings/sento-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, window_6, window_7, window_8, roof, roof_trim, roof_eaves, roof_gable, karahafu, noren_s, water, light_a, light_b, leaf, light_sl, leaf2, pav, pav_trim, pav_eaves, noren_fa, light_pl, arm, sign, walls2, frame2, fine2, window_9, window_10, window_11, top, top_trim, top_eaves, top_gable, light_sg | — | 166,792 | 1897 KB |
+| 錢湯・4 級 | `buildings/sento-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, window_6, window_7, window_8, roof, roof_trim, roof_eaves, roof_gable, karahafu, noren_s, water, light_a, light_b, leaf, light_sl, leaf2, pav, pav_trim, pav_eaves, noren_fa, light_pl, arm, sign | — | 133,022 | 1517 KB |
+| 錢湯・5 級 | `buildings/sento-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, window_5, window_6, window_7, window_8, roof, roof_trim, roof_eaves, roof_gable, karahafu, noren_s, water, light_a, light_b, leaf, light_sl, leaf2, pav, pav_trim, pav_eaves, noren_fa, light_pl, arm, sign, walls2, frame2, fine2, window_9, window_10, window_11, top, top_trim, top_eaves, top_gable, light_sg | — | 166,792 | 1896 KB |
 | 茶屋・整地 | `buildings/teahouse-s1-Claude.glb` | details, ground, fine | — | 5,990 | 73 KB |
 | 茶屋・地基 | `buildings/teahouse-s2-Claude.glb` | details, ground, fine, base | — | 8,604 | 93 KB |
 | 茶屋・木架 | `buildings/teahouse-s3-Claude.glb` | details, ground, fine, base | — | 10,072 | 115 KB |
 | 茶屋・屋頂與牆面 | `buildings/teahouse-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 23,872 | 288 KB |
-| 茶屋・1 級 | `buildings/teahouse-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, roof, roof_trim, roof_eaves, roof_gable, noren_t, leaf | — | 62,384 | 791 KB |
-| 茶屋・2 級 | `buildings/teahouse-l2-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, roof, roof_trim, roof_eaves, roof_gable, noren_t, leaf, light_a, light_sl | — | 72,072 | 814 KB |
-| 茶屋・3 級 | `buildings/teahouse-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, roof, roof_trim, roof_eaves, roof_gable, noren_t, leaf, light_a, light_sl, noren_bell0, noren_bell1, noren_bell2, water | — | 77,778 | 881 KB |
-| 茶屋・4 級 | `buildings/teahouse-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, roof, roof_trim, roof_eaves, roof_gable, noren_t, leaf, light_a, light_sl, noren_bell0, noren_bell1, noren_bell2, water, noren_fa, noren_fb, light_an | — | 84,348 | 971 KB |
-| 茶屋・5 級 | `buildings/teahouse-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, roof, roof_trim, roof_eaves, roof_gable, noren_t, leaf, light_a, light_sl, noren_bell0, noren_bell1, noren_bell2, water, noren_fa, noren_fb, light_an, walls2, frame2, fine2, window_5, window_6, top, top_trim, top_eaves, light_tg | — | 130,354 | 1501 KB |
+| 茶屋・1 級 | `buildings/teahouse-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, roof, roof_trim, roof_eaves, roof_gable, noren_t, leaf | — | 62,454 | 791 KB |
+| 茶屋・2 級 | `buildings/teahouse-l2-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, roof, roof_trim, roof_eaves, roof_gable, noren_t, leaf, light_a, light_sl | — | 72,142 | 814 KB |
+| 茶屋・3 級 | `buildings/teahouse-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, roof, roof_trim, roof_eaves, roof_gable, noren_t, leaf, light_a, light_sl, noren_bell0, noren_bell1, noren_bell2, water | — | 77,848 | 880 KB |
+| 茶屋・4 級 | `buildings/teahouse-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, roof, roof_trim, roof_eaves, roof_gable, noren_t, leaf, light_a, light_sl, noren_bell0, noren_bell1, noren_bell2, water, noren_fa, noren_fb, light_an | — | 84,488 | 971 KB |
+| 茶屋・5 級 | `buildings/teahouse-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, window_4, roof, roof_trim, roof_eaves, roof_gable, noren_t, leaf, light_a, light_sl, noren_bell0, noren_bell1, noren_bell2, water, noren_fa, noren_fb, light_an, walls2, frame2, fine2, window_5, window_6, top, top_trim, top_eaves, light_tg | — | 130,494 | 1501 KB |
 | 貓神神社・整地 | `buildings/shrine-s1-Claude.glb` | details, ground, fine | — | 6,830 | 82 KB |
 | 貓神神社・地基 | `buildings/shrine-s2-Claude.glb` | details, ground, fine, base | — | 9,576 | 102 KB |
 | 貓神神社・木架 | `buildings/shrine-s3-Claude.glb` | details, ground, fine, base | — | 11,052 | 125 KB |
 | 貓神神社・屋頂與牆面 | `buildings/shrine-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 25,612 | 307 KB |
-| 貓神神社・1 級 | `buildings/shrine-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, kohai, kohai_trim, kohai_eaves, kohai_gable, noren_bell | — | 64,550 | 674 KB |
+| 貓神神社・1 級 | `buildings/shrine-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, kohai, kohai_trim, kohai_eaves, kohai_gable, noren_bell | — | 64,550 | 673 KB |
 | 貓神神社・2 級 | `buildings/shrine-l2-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, kohai, kohai_trim, kohai_eaves, kohai_gable, noren_bell, light_a, leaf, light_b | — | 70,858 | 762 KB |
-| 貓神神社・3 級 | `buildings/shrine-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, kohai, kohai_trim, kohai_eaves, kohai_gable, noren_bell, light_a, leaf, light_b | — | 77,636 | 853 KB |
-| 貓神神社・4 級 | `buildings/shrine-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, kohai, kohai_trim, kohai_eaves, kohai_gable, noren_bell, light_a, leaf, light_b, noren_fa, noren_fb, water | — | 85,524 | 977 KB |
-| 貓神神社・5 級 | `buildings/shrine-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, kohai, kohai_trim, kohai_eaves, kohai_gable, noren_bell, light_a, leaf, light_b, noren_fa, noren_fb, water, light_sg, arm | — | 134,138 | 1524 KB |
+| 貓神神社・3 級 | `buildings/shrine-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, kohai, kohai_trim, kohai_eaves, kohai_gable, noren_bell, light_a, leaf, light_b | — | 77,636 | 852 KB |
+| 貓神神社・4 級 | `buildings/shrine-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, kohai, kohai_trim, kohai_eaves, kohai_gable, noren_bell, light_a, leaf, light_b, noren_fa, noren_fb, water | — | 85,524 | 976 KB |
+| 貓神神社・5 級 | `buildings/shrine-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, roof, roof_trim, roof_eaves, roof_gable, kohai, kohai_trim, kohai_eaves, kohai_gable, noren_bell, light_a, leaf, light_b, noren_fa, noren_fb, water, light_sg, arm | — | 134,138 | 1525 KB |
 | 飛船碼頭・整地 | `buildings/pier-s1-Claude.glb` | details, ground, fine | — | 6,890 | 83 KB |
 | 飛船碼頭・地基 | `buildings/pier-s2-Claude.glb` | details, ground, fine, base | — | 9,240 | 100 KB |
 | 飛船碼頭・木架 | `buildings/pier-s3-Claude.glb` | details, ground, fine, base | — | 10,572 | 120 KB |
 | 飛船碼頭・屋頂與牆面 | `buildings/pier-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 18,712 | 217 KB |
-| 飛船碼頭・1 級 | `buildings/pier-l1-Claude.glb` | details, walls, frame, fine, inside, light_in, window_0, window_1, window_2, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_wind, noren_cat | — | 36,774 | 385 KB |
+| 飛船碼頭・1 級 | `buildings/pier-l1-Claude.glb` | details, walls, frame, fine, inside, light_in, window_0, window_1, window_2, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_wind, noren_cat | — | 36,774 | 384 KB |
 | 飛船碼頭・2 級 | `buildings/pier-l2-Claude.glb` | details, walls, frame, fine, inside, light_in, window_0, window_1, window_2, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_wind, noren_cat, light_a | — | 43,662 | 471 KB |
-| 飛船碼頭・3 級 | `buildings/pier-l3-Claude.glb` | details, walls, frame, fine, inside, light_in, window_0, window_1, window_2, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_wind, noren_cat, light_a, noren_fa | — | 52,338 | 582 KB |
+| 飛船碼頭・3 級 | `buildings/pier-l3-Claude.glb` | details, walls, frame, fine, inside, light_in, window_0, window_1, window_2, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_wind, noren_cat, light_a, noren_fa | — | 52,338 | 581 KB |
 | 飛船碼頭・4 級 | `buildings/pier-l4-Claude.glb` | details, walls, frame, fine, inside, light_in, window_0, window_1, window_2, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_wind, noren_cat, light_a, noren_fa, walls2, frame2, fine2, window_3, window_4, window_5, window_6, top, top_trim, top_eaves, light_b | — | 70,912 | 801 KB |
-| 飛船碼頭・5 級 | `buildings/pier-l5-Claude.glb` | details, walls, frame, fine, inside, light_in, window_0, window_1, window_2, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_wind, noren_cat, light_a, noren_fa, walls2, frame2, fine2, window_3, window_4, window_5, window_6, top, top_trim, top_eaves, light_b, light_pg, light_clock, arm | — | 86,194 | 959 KB |
+| 飛船碼頭・5 級 | `buildings/pier-l5-Claude.glb` | details, walls, frame, fine, inside, light_in, window_0, window_1, window_2, door, roof, roof_trim, roof_eaves, roof_gable, sign, noren_wind, noren_cat, light_a, noren_fa, walls2, frame2, fine2, window_3, window_4, window_5, window_6, top, top_trim, top_eaves, light_b, light_pg, light_clock, arm | — | 86,194 | 958 KB |
 | 燈塔・整地 | `buildings/lighthouse-s1-Claude.glb` | details, ground, fine | — | 4,530 | 70 KB |
 | 燈塔・地基 | `buildings/lighthouse-s2-Claude.glb` | details, ground, fine, base | — | 6,704 | 90 KB |
 | 燈塔・木架 | `buildings/lighthouse-s3-Claude.glb` | details, ground, fine, base | — | 9,028 | 129 KB |
@@ -274,39 +310,39 @@
 | 貓咪旅館・整地 | `buildings/hotel-s1-Claude.glb` | details, ground, fine | — | 5,990 | 74 KB |
 | 貓咪旅館・地基 | `buildings/hotel-s2-Claude.glb` | details, ground, fine, base | — | 8,780 | 94 KB |
 | 貓咪旅館・木架 | `buildings/hotel-s3-Claude.glb` | details, ground, fine, base | — | 11,248 | 125 KB |
-| 貓咪旅館・屋頂與牆面 | `buildings/hotel-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 27,028 | 322 KB |
-| 貓咪旅館・1 級 | `buildings/hotel-l1-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_9, window_10, window_11, window_12, window_13, window_14, roof, roof_trim, roof_eaves, roof_gable, sign, noren_h, noren_cat | — | 70,894 | 749 KB |
+| 貓咪旅館・屋頂與牆面 | `buildings/hotel-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 27,028 | 321 KB |
+| 貓咪旅館・1 級 | `buildings/hotel-l1-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_9, window_10, window_11, window_12, window_13, window_14, roof, roof_trim, roof_eaves, roof_gable, sign, noren_h, noren_cat | — | 70,894 | 748 KB |
 | 貓咪旅館・2 級 | `buildings/hotel-l2-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_9, window_10, window_11, window_12, window_13, window_14, roof, roof_trim, roof_eaves, roof_gable, sign, noren_h, noren_cat, light_a, light_b, leaf | — | 81,680 | 880 KB |
-| 貓咪旅館・3 級 | `buildings/hotel-l3-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_9, window_10, window_11, window_12, window_13, window_14, walls3, frame3, fine3, window_15, window_16, window_17, window_18, eave2, eave2_trim, eave2_eaves, eave2_gable, roof, roof_trim, roof_eaves, roof_gable, sign, noren_h, noren_cat, light_a, light_b, leaf | — | 91,136 | 971 KB |
-| 貓咪旅館・4 級 | `buildings/hotel-l4-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_9, window_10, window_11, window_12, window_13, window_14, walls3, frame3, fine3, window_15, window_16, window_17, window_18, eave2, eave2_trim, eave2_eaves, eave2_gable, roof, roof_trim, roof_eaves, roof_gable, sign, noren_h, noren_cat, light_a, light_b, leaf, light_p, noren_fa | — | 98,408 | 1071 KB |
-| 貓咪旅館・5 級 | `buildings/hotel-l5-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_9, window_10, window_11, window_12, window_13, window_14, walls3, frame3, fine3, window_15, window_16, window_17, window_18, eave2, eave2_trim, eave2_eaves, eave2_gable, roof, roof_trim, roof_eaves, roof_gable, sign, noren_h, noren_cat, light_a, light_b, leaf, light_p, noren_fa, light_hg, arm | — | 113,166 | 1231 KB |
+| 貓咪旅館・3 級 | `buildings/hotel-l3-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_9, window_10, window_11, window_12, window_13, window_14, walls3, frame3, fine3, window_15, window_16, window_17, window_18, eave2, eave2_trim, eave2_eaves, eave2_gable, roof, roof_trim, roof_eaves, roof_gable, sign, noren_h, noren_cat, light_a, light_b, leaf | — | 91,136 | 970 KB |
+| 貓咪旅館・4 級 | `buildings/hotel-l4-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_9, window_10, window_11, window_12, window_13, window_14, walls3, frame3, fine3, window_15, window_16, window_17, window_18, eave2, eave2_trim, eave2_eaves, eave2_gable, roof, roof_trim, roof_eaves, roof_gable, sign, noren_h, noren_cat, light_a, light_b, leaf, light_p, noren_fa | — | 98,408 | 1069 KB |
+| 貓咪旅館・5 級 | `buildings/hotel-l5-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, window_6, window_7, window_8, eave, eave_trim, eave_eaves, eave_gable, walls2, frame2, fine2, window_9, window_10, window_11, window_12, window_13, window_14, walls3, frame3, fine3, window_15, window_16, window_17, window_18, eave2, eave2_trim, eave2_eaves, eave2_gable, roof, roof_trim, roof_eaves, roof_gable, sign, noren_h, noren_cat, light_a, light_b, leaf, light_p, noren_fa, light_hg, arm | — | 113,166 | 1229 KB |
 | 竹林草庵・整地 | `buildings/bamboohut-s1-Claude.glb` | details, ground, fine | — | 4,530 | 59 KB |
 | 竹林草庵・地基 | `buildings/bamboohut-s2-Claude.glb` | details, ground, fine, base | — | 6,836 | 76 KB |
 | 竹林草庵・木架 | `buildings/bamboohut-s3-Claude.glb` | details, ground, fine, base | — | 8,300 | 97 KB |
 | 竹林草庵・屋頂與牆面 | `buildings/bamboohut-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 20,120 | 254 KB |
-| 竹林草庵・1 級 | `buildings/bamboohut-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, noren_b, leaf | — | 40,352 | 558 KB |
-| 竹林草庵・2 級 | `buildings/bamboohut-l2-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, noren_b, leaf, light_a | — | 43,566 | 600 KB |
-| 竹林草庵・3 級 | `buildings/bamboohut-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, noren_b, leaf, light_a, water, light_sl | — | 46,708 | 638 KB |
-| 竹林草庵・4 級 | `buildings/bamboohut-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, noren_b, leaf, light_a, water, light_sl, noren_fa | — | 51,710 | 702 KB |
-| 竹林草庵・5 級 | `buildings/bamboohut-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, noren_b, leaf, light_a, water, light_sl, noren_fa, light_bg, arm | — | 63,352 | 837 KB |
+| 竹林草庵・1 級 | `buildings/bamboohut-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, noren_b, leaf | — | 40,422 | 559 KB |
+| 竹林草庵・2 級 | `buildings/bamboohut-l2-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, noren_b, leaf, light_a | — | 43,636 | 601 KB |
+| 竹林草庵・3 級 | `buildings/bamboohut-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, noren_b, leaf, light_a, water, light_sl | — | 46,778 | 639 KB |
+| 竹林草庵・4 級 | `buildings/bamboohut-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, noren_b, leaf, light_a, water, light_sl, noren_fa | — | 51,780 | 702 KB |
+| 竹林草庵・5 級 | `buildings/bamboohut-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, noren_b, leaf, light_a, water, light_sl, noren_fa, light_bg, arm | — | 63,422 | 838 KB |
 | 水車小屋・整地 | `buildings/watermill-s1-Claude.glb` | details, ground, fine | — | 5,150 | 65 KB |
 | 水車小屋・地基 | `buildings/watermill-s2-Claude.glb` | details, ground, fine, base | — | 7,632 | 83 KB |
 | 水車小屋・木架 | `buildings/watermill-s3-Claude.glb` | details, ground, fine, base | — | 9,032 | 105 KB |
-| 水車小屋・屋頂與牆面 | `buildings/watermill-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 18,168 | 216 KB |
+| 水車小屋・屋頂與牆面 | `buildings/watermill-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 18,080 | 216 KB |
 | 水車小屋・1 級 | `buildings/watermill-l1-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, roof_gable, wheel, water, noren_w | — | 29,166 | 337 KB |
 | 水車小屋・2 級 | `buildings/watermill-l2-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, roof_gable, wheel, water, noren_w, light_a | — | 36,994 | 414 KB |
-| 水車小屋・3 級 | `buildings/watermill-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, roof_gable, wheel, water, noren_w, light_a, leaf | — | 66,686 | 718 KB |
+| 水車小屋・3 級 | `buildings/watermill-l3-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, roof_gable, wheel, water, noren_w, light_a, leaf | — | 66,686 | 717 KB |
 | 水車小屋・4 級 | `buildings/watermill-l4-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, roof_gable, wheel, water, noren_w, light_a, leaf, sign, noren_fa | — | 71,540 | 786 KB |
 | 水車小屋・5 級 | `buildings/watermill-l5-Claude.glb` | details, base, walls, frame, fine, window_0, door, inside, window_1, window_2, window_3, roof, roof_trim, roof_eaves, roof_gable, wheel, water, noren_w, light_a, leaf, sign, noren_fa, light_wg, arm | — | 84,084 | 921 KB |
 | 山谷溫泉旅館・整地 | `buildings/ryokan-s1-Claude.glb` | details, ground, fine | — | 6,890 | 83 KB |
 | 山谷溫泉旅館・地基 | `buildings/ryokan-s2-Claude.glb` | details, ground, fine, base | — | 10,076 | 106 KB |
 | 山谷溫泉旅館・木架 | `buildings/ryokan-s3-Claude.glb` | details, ground, fine, base | — | 12,704 | 140 KB |
 | 山谷溫泉旅館・屋頂與牆面 | `buildings/ryokan-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 30,880 | 363 KB |
-| 山谷溫泉旅館・1 級 | `buildings/ryokan-l1-Claude.glb` | details, base, walls0, frame0, fine0, window_0, window_1, door0, inside, window_2, window_3, window_4, window_5, window_6, window_7, r0, r0_trim, r0_eaves, walls1, frame1, fine1, window_8, window_9, window_10, window_11, window_12, window_13, window_14, window_15, window_16, r1, r1_trim, r1_eaves, r1_gable, light_f1a, light_f1b, porch, porch_trim, porch_eaves, porch_gable, noren_r, frame, light_a, light_b, water, leaf | — | 135,944 | 1473 KB |
-| 山谷溫泉旅館・2 級 | `buildings/ryokan-l2-Claude.glb` | details, base, walls0, frame0, fine0, window_0, window_1, door0, inside, window_2, window_3, window_4, window_5, window_6, window_7, r0, r0_trim, r0_eaves, walls1, frame1, fine1, window_8, window_9, window_10, window_11, window_12, window_13, window_14, window_15, window_16, r1, r1_trim, r1_eaves, light_f1a, light_f1b, walls2, frame2, fine2, window_17, window_18, window_19, window_20, window_21, window_22, window_23, window_24, r2, r2_trim, r2_eaves, r2_gable, light_f2a, light_f2b, porch, porch_trim, porch_eaves, porch_gable, noren_r, frame, light_a, light_b, water, leaf, light_sl | — | 168,208 | 1793 KB |
-| 山谷溫泉旅館・3 級 | `buildings/ryokan-l3-Claude.glb` | details, base, walls0, frame0, fine0, window_0, window_1, door0, inside, window_2, window_3, window_4, window_5, window_6, window_7, r0, r0_trim, r0_eaves, walls1, frame1, fine1, window_8, window_9, window_10, window_11, window_12, window_13, window_14, window_15, window_16, r1, r1_trim, r1_eaves, light_f1a, light_f1b, walls2, frame2, fine2, window_17, window_18, window_19, window_20, window_21, window_22, window_23, window_24, r2, r2_trim, r2_eaves, r2_gable, light_f2a, light_f2b, porch, porch_trim, porch_eaves, porch_gable, noren_r, frame, light_a, light_b, water, leaf, light_sl, noren_fa | — | 177,986 | 1890 KB |
-| 山谷溫泉旅館・4 級 | `buildings/ryokan-l4-Claude.glb` | details, base, walls0, frame0, fine0, window_0, window_1, door0, inside, window_2, window_3, window_4, window_5, window_6, window_7, r0, r0_trim, r0_eaves, walls1, frame1, fine1, window_8, window_9, window_10, window_11, window_12, window_13, window_14, window_15, window_16, r1, r1_trim, r1_eaves, light_f1a, light_f1b, walls2, frame2, fine2, window_17, window_18, window_19, window_20, window_21, window_22, window_23, window_24, r2, r2_trim, r2_eaves, light_f2a, light_f2b, walls3, frame3, fine3, window_25, window_26, window_27, window_28, window_29, window_30, window_31, r3, r3_trim, r3_eaves, r3_gable, light_f3a, light_f3b, porch, porch_trim, porch_eaves, porch_gable, noren_r, frame, light_a, light_b, water, leaf, light_sl, noren_fa | — | 203,670 | 2147 KB |
-| 山谷溫泉旅館・5 級 | `buildings/ryokan-l5-Claude.glb` | details, base, walls0, frame0, fine0, window_0, window_1, door0, inside, window_2, window_3, window_4, window_5, window_6, window_7, r0, r0_trim, r0_eaves, walls1, frame1, fine1, window_8, window_9, window_10, window_11, window_12, window_13, window_14, window_15, window_16, r1, r1_trim, r1_eaves, light_f1a, light_f1b, walls2, frame2, fine2, window_17, window_18, window_19, window_20, window_21, window_22, window_23, window_24, r2, r2_trim, r2_eaves, light_f2a, light_f2b, walls3, frame3, fine3, window_25, window_26, window_27, window_28, window_29, window_30, window_31, r3, r3_trim, r3_eaves, r3_gable, light_f3a, light_f3b, porch, porch_trim, porch_eaves, porch_gable, noren_r, frame, light_a, light_b, water, leaf, light_sl, noren_fa, fine, light_rg, light_r2g, arm | — | 221,978 | 2347 KB |
+| 山谷溫泉旅館・1 級 | `buildings/ryokan-l1-Claude.glb` | details, base, walls0, frame0, fine0, window_0, window_1, door0, inside, window_2, window_3, window_4, window_5, window_6, window_7, r0, r0_trim, r0_eaves, walls1, frame1, fine1, window_8, window_9, window_10, window_11, window_12, window_13, window_14, window_15, window_16, r1, r1_trim, r1_eaves, r1_gable, light_f1a, light_f1b, porch, porch_trim, porch_eaves, porch_gable, noren_r, frame, light_a, light_b, water, leaf | — | 135,944 | 1472 KB |
+| 山谷溫泉旅館・2 級 | `buildings/ryokan-l2-Claude.glb` | details, base, walls0, frame0, fine0, window_0, window_1, door0, inside, window_2, window_3, window_4, window_5, window_6, window_7, r0, r0_trim, r0_eaves, walls1, frame1, fine1, window_8, window_9, window_10, window_11, window_12, window_13, window_14, window_15, window_16, r1, r1_trim, r1_eaves, light_f1a, light_f1b, walls2, frame2, fine2, window_17, window_18, window_19, window_20, window_21, window_22, window_23, window_24, r2, r2_trim, r2_eaves, r2_gable, light_f2a, light_f2b, porch, porch_trim, porch_eaves, porch_gable, noren_r, frame, light_a, light_b, water, leaf, light_sl | — | 168,208 | 1791 KB |
+| 山谷溫泉旅館・3 級 | `buildings/ryokan-l3-Claude.glb` | details, base, walls0, frame0, fine0, window_0, window_1, door0, inside, window_2, window_3, window_4, window_5, window_6, window_7, r0, r0_trim, r0_eaves, walls1, frame1, fine1, window_8, window_9, window_10, window_11, window_12, window_13, window_14, window_15, window_16, r1, r1_trim, r1_eaves, light_f1a, light_f1b, walls2, frame2, fine2, window_17, window_18, window_19, window_20, window_21, window_22, window_23, window_24, r2, r2_trim, r2_eaves, r2_gable, light_f2a, light_f2b, porch, porch_trim, porch_eaves, porch_gable, noren_r, frame, light_a, light_b, water, leaf, light_sl, noren_fa | — | 177,986 | 1886 KB |
+| 山谷溫泉旅館・4 級 | `buildings/ryokan-l4-Claude.glb` | details, base, walls0, frame0, fine0, window_0, window_1, door0, inside, window_2, window_3, window_4, window_5, window_6, window_7, r0, r0_trim, r0_eaves, walls1, frame1, fine1, window_8, window_9, window_10, window_11, window_12, window_13, window_14, window_15, window_16, r1, r1_trim, r1_eaves, light_f1a, light_f1b, walls2, frame2, fine2, window_17, window_18, window_19, window_20, window_21, window_22, window_23, window_24, r2, r2_trim, r2_eaves, light_f2a, light_f2b, walls3, frame3, fine3, window_25, window_26, window_27, window_28, window_29, window_30, window_31, r3, r3_trim, r3_eaves, r3_gable, light_f3a, light_f3b, porch, porch_trim, porch_eaves, porch_gable, noren_r, frame, light_a, light_b, water, leaf, light_sl, noren_fa | — | 203,670 | 2141 KB |
+| 山谷溫泉旅館・5 級 | `buildings/ryokan-l5-Claude.glb` | details, base, walls0, frame0, fine0, window_0, window_1, door0, inside, window_2, window_3, window_4, window_5, window_6, window_7, r0, r0_trim, r0_eaves, walls1, frame1, fine1, window_8, window_9, window_10, window_11, window_12, window_13, window_14, window_15, window_16, r1, r1_trim, r1_eaves, light_f1a, light_f1b, walls2, frame2, fine2, window_17, window_18, window_19, window_20, window_21, window_22, window_23, window_24, r2, r2_trim, r2_eaves, light_f2a, light_f2b, walls3, frame3, fine3, window_25, window_26, window_27, window_28, window_29, window_30, window_31, r3, r3_trim, r3_eaves, r3_gable, light_f3a, light_f3b, porch, porch_trim, porch_eaves, porch_gable, noren_r, frame, light_a, light_b, water, leaf, light_sl, noren_fa, fine, light_rg, light_r2g, arm | — | 221,978 | 2345 KB |
 | 夜市屋台・整地 | `buildings/yatai-s1-Claude.glb` | details, ground, fine | — | 4,530 | 59 KB |
 | 夜市屋台・地基 | `buildings/yatai-s2-Claude.glb` | details, ground, fine, base | — | 6,748 | 75 KB |
 | 夜市屋台・木架 | `buildings/yatai-s3-Claude.glb` | details, ground, fine, base | — | 8,156 | 96 KB |
@@ -328,7 +364,7 @@
 | 玻璃花房・整地 | `buildings/flowershop-s1-Claude.glb` | details, ground, fine | — | 5,090 | 64 KB |
 | 玻璃花房・地基 | `buildings/flowershop-s2-Claude.glb` | details, ground, fine, base | — | 7,660 | 83 KB |
 | 玻璃花房・木架 | `buildings/flowershop-s3-Claude.glb` | details, ground, fine, base | — | 9,168 | 105 KB |
-| 玻璃花房・屋頂與牆面 | `buildings/flowershop-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 18,976 | 224 KB |
+| 玻璃花房・屋頂與牆面 | `buildings/flowershop-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 18,888 | 223 KB |
 | 玻璃花房・1 級 | `buildings/flowershop-l1-Claude.glb` | details, glass, base, door, leaf, fine, sign, light_in | — | 52,718 | 595 KB |
 | 玻璃花房・2 級 | `buildings/flowershop-l2-Claude.glb` | details, glass, base, door, leaf, fine, sign, light_in, awning | — | 63,088 | 706 KB |
 | 玻璃花房・3 級 | `buildings/flowershop-l3-Claude.glb` | details, glass, base, door, leaf, fine, sign, light_in, awning | — | 72,180 | 809 KB |
@@ -338,75 +374,79 @@
 | 星見台・地基 | `buildings/observatory-s2-Claude.glb` | details, ground, fine, base | — | 8,692 | 108 KB |
 | 星見台・木架 | `buildings/observatory-s3-Claude.glb` | details, ground, fine, base | — | 10,352 | 137 KB |
 | 星見台・屋頂與牆面 | `buildings/observatory-s4-Claude.glb` | details, ground, fine, base, roof, roof_eaves, walls, frame, sheet_a | — | 25,804 | 381 KB |
-| 星見台・1 級 | `buildings/observatory-l1-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, skirt, skirt_trim, skirt_eaves, window_d0, window_d1, window_d2, dome, light_slit, sign, noren_o | — | 47,928 | 590 KB |
+| 星見台・1 級 | `buildings/observatory-l1-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, skirt, skirt_trim, skirt_eaves, window_d0, window_d1, window_d2, dome, light_slit, sign, noren_o | — | 47,928 | 589 KB |
 | 星見台・2 級 | `buildings/observatory-l2-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, skirt, skirt_trim, skirt_eaves, window_d0, window_d1, window_d2, dome, light_slit, sign, noren_o, light_a, leaf | — | 53,684 | 666 KB |
-| 星見台・3 級 | `buildings/observatory-l3-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, skirt, skirt_trim, skirt_eaves, window_d0, window_d1, window_d2, dome, light_slit, sign, noren_o, light_a, leaf, light_b, light_r | — | 55,504 | 688 KB |
-| 星見台・4 級 | `buildings/observatory-l4-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, skirt, skirt_trim, skirt_eaves, window_d0, window_d1, window_d2, dome, light_slit, sign, noren_o, light_a, leaf, light_b, light_r, noren_fa | — | 58,430 | 733 KB |
+| 星見台・3 級 | `buildings/observatory-l3-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, skirt, skirt_trim, skirt_eaves, window_d0, window_d1, window_d2, dome, light_slit, sign, noren_o, light_a, leaf, light_b, light_r | — | 55,504 | 687 KB |
+| 星見台・4 級 | `buildings/observatory-l4-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, skirt, skirt_trim, skirt_eaves, window_d0, window_d1, window_d2, dome, light_slit, sign, noren_o, light_a, leaf, light_b, light_r, noren_fa | — | 58,430 | 732 KB |
 | 星見台・5 級 | `buildings/observatory-l5-Claude.glb` | details, base, walls, frame, fine, window_0, window_1, door, inside, window_2, window_3, window_4, window_5, skirt, skirt_trim, skirt_eaves, window_d0, window_d1, window_d2, dome, light_slit, sign, noren_o, light_a, leaf, light_b, light_r, noren_fa, light_og, arm | — | 72,440 | 899 KB |
 
-## 室內（170 個）
+## 室內（192 個）
 
 `room-` 是 18 棟房子的室內（地板、四面牆、門窗、天花板與院子分開，方便鏡頭轉到哪一側就收起哪一面）；`in-` 是家具與擺設。屋裡屋外的招牌、旗子、燈籠、菜單和標籤都是日文。
 
 | 名稱 | 檔案 | 部件 | 動作 | 三角形 | 大小 |
 | --- | --- | --- | --- | ---: | ---: |
-| 小車站室內 | `rooms/room-station-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, glass~S, curtain~S, walls~E, frame~E, board~E, glass~E, curtain~E, walls~W, frame~W, board~W, glass~W, curtain~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T | — | 72,912 | 556 KB |
-| 町家室內 | `rooms/room-machiya-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, fine~F, matx~F, matz~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, glass~S, walls~E, frame~E, fine~E, board~E, pane~Ep, glass~E, walls~W, frame~W, fine~W, board~W, pane~Wp, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T, ceil2~T | — | 58,524 | 470 KB |
-| 鯛魚燒店室內 | `rooms/room-taiyaki-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, walls~E, frame~E, fine~E, board~E, pane~Ep, walls~W, frame~W, fine~W, board~W, pane~Wp, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T, ceil2~T | — | 56,566 | 453 KB |
-| 魚攤室內 | `rooms/room-fishstall-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, walls~E, frame~E, board~E, glass~E, curtain~E, walls~W, frame~W, board~W, glass~W, curtain~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T, ceil2~T | — | 56,268 | 445 KB |
+| 小車站室內 | `rooms/room-station-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, glass~S, curtain~S, walls~E, frame~E, board~E, glass~E, curtain~E, walls~W, frame~W, board~W, glass~W, curtain~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T | — | 72,736 | 554 KB |
+| 町家室內 | `rooms/room-machiya-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, fine~F, matx~F, matz~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, glass~S, walls~E, frame~E, fine~E, board~E, pane~Ep, glass~E, walls~W, frame~W, fine~W, board~W, pane~Wp, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T, ceil2~T | — | 58,480 | 470 KB |
+| 鯛魚燒店室內 | `rooms/room-taiyaki-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, walls~E, frame~E, fine~E, board~E, pane~Ep, walls~W, frame~W, fine~W, board~W, pane~Wp, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T, ceil2~T | — | 56,434 | 452 KB |
+| 魚攤室內 | `rooms/room-fishstall-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, walls~E, frame~E, board~E, glass~E, curtain~E, walls~W, frame~W, board~W, glass~W, curtain~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T, ceil2~T | — | 56,136 | 444 KB |
 | 舊書店室內 | `rooms/room-bookshop-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, glass~S, curtain~S, walls~E, frame~E, fine~E, board~E, pane~Ep, walls~W, frame~W, board~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T, ceil2~T | — | 66,862 | 500 KB |
-| 錢湯室內 | `rooms/room-sento-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, pane~Sp, walls~E, frame~E, board~E, glass~E, curtain~E, walls~W, frame~W, board~W, glass~W, curtain~W, frame~D, noren_d~D, rod~D, leaf~S, frame~T, ceil~T | — | 107,876 | 767 KB |
+| 錢湯室內 | `rooms/room-sento-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, pane~Sp, walls~E, frame~E, board~E, glass~E, curtain~E, walls~W, frame~W, board~W, glass~W, curtain~W, frame~D, noren_d~D, rod~D, leaf~S, frame~T, ceil~T | — | 107,788 | 766 KB |
 | 茶屋室內 | `rooms/room-teahouse-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, fine~F, matx~F, matz~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, pane~Sp, walls~E, frame~E, fine~E, board~E, walls~W, frame~W, fine~W, board~W, pane~Wp, frame~D, noren_d~D, rod~D, leaf~S, frame~T, ceil~T | — | 59,502 | 469 KB |
 | 貓神神社室內 | `rooms/room-shrine-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, glass~S, walls~E, frame~E, fine~E, board~E, glass~E, walls~W, frame~W, fine~W, board~W, glass~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T | — | 80,246 | 586 KB |
-| 飛船碼頭室內 | `rooms/room-pier-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, fine~F, rock~F, walls~N, frame~N, board~N, glass~N, curtain~N, walls~S, frame~S, fine~S, board~S, glass~S, curtain~S, walls~E, frame~E, board~E, glass~E, curtain~E, walls~W, frame~W, board~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T, ceil2~T | — | 72,704 | 572 KB |
+| 稻荷神社室內 | `rooms/room-inari-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, glass~S, walls~E, frame~E, fine~E, board~E, glass~E, walls~W, frame~W, fine~W, board~W, glass~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T | — | 86,400 | 625 KB |
+| 緣結神社室內 | `rooms/room-enmusubi-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, pane~Sp, walls~E, frame~E, fine~E, board~E, walls~W, frame~W, fine~W, board~W, frame~D, noren_d~D, rod~D, leaf~S, frame~T, ceil~T | — | 66,228 | 499 KB |
+| 天滿宮室內 | `rooms/room-tenjin-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, fine~F, matx~F, matz~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, glass~S, walls~E, frame~E, fine~E, board~E, pane~Ep, walls~W, frame~W, fine~W, board~W, pane~Wp, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T | — | 73,906 | 549 KB |
+| 水神社室內 | `rooms/room-suijin-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, fine~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, glass~S, walls~E, frame~E, board~E, walls~W, frame~W, board~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T | — | 68,432 | 520 KB |
+| 飛船碼頭室內 | `rooms/room-pier-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, fine~F, rock~F, walls~N, frame~N, board~N, glass~N, curtain~N, walls~S, frame~S, fine~S, board~S, glass~S, curtain~S, walls~E, frame~E, board~E, glass~E, curtain~E, walls~W, frame~W, board~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T, ceil2~T | — | 72,616 | 571 KB |
 | 燈塔室內 | `rooms/room-lighthouse-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, fine~F, rock~F, walls~R0, frame~R0, board~R0, walls~R1, frame~R1, board~R1, walls~R2, frame~R2, board~R2, walls~R3, frame~R3, board~R3, glass~R3, walls~R4, frame~R4, board~R4, walls~R5, frame~R5, board~R5, walls~R6, frame~R6, board~R6, glass~R6, walls~R7, frame~R7, board~R7, walls~R8, frame~R8, board~R8, walls~R9, frame~R9, board~R9, glass~R9, walls~R10, frame~R10, board~R10, walls~R11, frame~R11, board~R11, frame~T, ceil~T, frame~D, noren_d~D, rod~D | — | 70,442 | 608 KB |
-| 貓咪旅館室內 | `rooms/room-hotel-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, glass~S, curtain~S, walls~E, frame~E, board~E, glass~E, curtain~E, walls~W, frame~W, board~W, glass~W, curtain~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T | — | 71,606 | 547 KB |
+| 貓咪旅館室內 | `rooms/room-hotel-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, glass~S, curtain~S, walls~E, frame~E, board~E, glass~E, curtain~E, walls~W, frame~W, board~W, glass~W, curtain~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T | — | 71,562 | 547 KB |
 | 竹林草庵室內 | `rooms/room-bamboohut-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, fine~F, matx~F, matz~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, glass~S, walls~E, frame~E, fine~E, board~E, walls~W, frame~W, fine~W, board~W, pane~Wp, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T | — | 50,506 | 402 KB |
 | 水車小屋室內 | `rooms/room-watermill-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, fine~F, rock~F, walls~N, frame~N, fine~N, board~N, pane~Np, walls~S, frame~S, fine~S, board~S, glass~S, walls~E, frame~E, fine~E, board~E, pane~Ep, walls~W, frame~W, board~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T, ceil2~T | — | 63,332 | 484 KB |
-| 山谷溫泉旅館室內 | `rooms/room-ryokan-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, fine~F, matx~F, matz~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, pane~Sp, walls~E, frame~E, fine~E, board~E, pane~Ep, walls~W, frame~W, fine~W, board~W, pane~Wp, frame~D, noren_d~D, rod~D, leaf~S, frame~T, ceil~T | — | 83,702 | 601 KB |
+| 山谷溫泉旅館室內 | `rooms/room-ryokan-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, fine~F, matx~F, matz~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, pane~Sp, walls~E, frame~E, fine~E, board~E, pane~Ep, walls~W, frame~W, fine~W, board~W, pane~Wp, frame~D, noren_d~D, rod~D, leaf~S, frame~T, ceil~T | — | 83,658 | 600 KB |
 | 夜市屋台室內 | `rooms/room-yatai-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, walls~S, frame~S, fine~S, board~S, walls~E, frame~E, board~E, walls~W, frame~W, board~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, ceil~T | — | 67,854 | 544 KB |
 | 雪屋暖桌室內 | `rooms/room-kamakura-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, floor~F, fine~F, matz~F, rock~F, walls~R0, shell~R0, walls~R1, shell~R1, walls~R2, shell~R2, walls~R3, shell~R3, walls~R4, shell~R4, walls~R5, shell~R5, walls~R6, shell~R6, walls~R7, shell~R7, walls~R8, shell~R8, walls~R9, shell~R9, walls~R10, shell~R10, walls~R11, shell~R11, frame~D, noren_d~D, rod~D | — | 48,670 | 490 KB |
 | 玻璃花房室內 | `rooms/room-flowershop-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, rock~F, walls~N, frame~N, board~N, glass~N, walls~S, frame~S, fine~S, board~S, glass~S, walls~E, frame~E, board~E, glass~E, walls~W, frame~W, board~W, glass~W, frame~D, noren_d~D, rod~D, leaf~S, pane~Sp, frame~T, glass~T | — | 69,578 | 529 KB |
 | 星見台室內 | `rooms/room-observatory-Claude.glb` | ground~F, turf~F, cliff~F, roots~F, vine~F, floor~F, fine~F, rock~F, walls~R0, frame~R0, fine~R0, board~R0, light~R0, walls~R1, frame~R1, board~R1, light~R1, walls~R2, frame~R2, fine~R2, board~R2, light~R2, walls~R3, frame~R3, board~R3, glass~R3, light~R3, walls~R4, frame~R4, fine~R4, board~R4, light~R4, walls~R5, frame~R5, board~R5, walls~R6, frame~R6, fine~R6, board~R6, light~R6, walls~R7, frame~R7, board~R7, light~R7, walls~R8, frame~R8, fine~R8, board~R8, light~R8, walls~R9, frame~R9, board~R9, glass~R9, light~R9, walls~R10, frame~R10, fine~R10, board~R10, light~R10, walls~R11, frame~R11, board~R11, light~R11, frame~D, noren_d~D, rod~D | — | 79,310 | 724 KB |
 | 座墊 | `rooms/in-zabuton-Claude.glb` | details, fine | — | 332 | 6 KB |
 | 行燈 | `rooms/in-andon-Claude.glb` | details, light_a, fine | — | 396 | 7 KB |
-| 圓茶几 | `rooms/in-chabudai-Claude.glb` | details | — | 3,782 | 26 KB |
+| 圓茶几 | `rooms/in-chabudai-Claude.glb` | details | — | 3,852 | 27 KB |
 | 木凳 | `rooms/in-stool-Claude.glb` | details | — | 840 | 7 KB |
-| 桐木櫃 | `rooms/in-tansu-Claude.glb` | details, fine | — | 6,412 | 51 KB |
+| 桐木櫃 | `rooms/in-tansu-Claude.glb` | details, fine, gold | — | 7,036 | 57 KB |
 | 掛軸 | `rooms/in-scroll-Claude.glb` | details | — | 2,644 | 32 KB |
-| 插花 | `rooms/in-ikebana-Claude.glb` | details, water, leaf, fine | — | 7,832 | 68 KB |
-| 床之間 | `rooms/in-tokonoma-Claude.glb` | details, leaf, light_a | — | 8,950 | 83 KB |
+| 插花 | `rooms/in-ikebana-Claude.glb` | details, water, leaf, fine | — | 7,832 | 69 KB |
+| 床之間 | `rooms/in-tokonoma-Claude.glb` | details, leaf, light_a | — | 8,950 | 84 KB |
 | 屏風 | `rooms/in-byobu-Claude.glb` | details | — | 5,136 | 36 KB |
 | 盆栽 | `rooms/in-plant-Claude.glb` | details, leaf, fine | — | 3,644 | 40 KB |
 | 傘桶 | `rooms/in-umbrella-Claude.glb` | details | — | 2,254 | 18 KB |
 | 鞋櫃 | `rooms/in-getabako-Claude.glb` | details | — | 6,184 | 48 KB |
 | 貓窩 | `rooms/in-cat-bed-Claude.glb` | details, fine | — | 2,800 | 20 KB |
-| 地毯 | `rooms/in-rug-Claude.glb` | details, fine | — | 3,960 | 25 KB |
-| 圓地毯 | `rooms/in-rug-round-Claude.glb` | details, fine | — | 4,492 | 28 KB |
+| 地毯 | `rooms/in-rug-Claude.glb` | details, fine | — | 3,960 | 26 KB |
+| 圓地毯 | `rooms/in-rug-round-Claude.glb` | details, fine | — | 4,492 | 27 KB |
 | 紙燈籠 | `rooms/in-chochin-Claude.glb` | light_a, details | — | 2,178 | 25 KB |
 | 木格吊燈 | `rooms/in-pendant-Claude.glb` | details, light_a, fine | — | 1,358 | 12 KB |
 | 被子 | `rooms/in-quilt-Claude.glb` | details | — | 3,840 | 27 KB |
 | 被窩 | `rooms/in-futon-Claude.glb` | details | — | 4,780 | 39 KB |
 | 柱鐘 | `rooms/in-clock-Claude.glb` | details, gold, fine | — | 1,944 | 15 KB |
-| 吊架 | `rooms/in-shelf-Claude.glb` | details, leaf | — | 5,216 | 38 KB |
+| 吊架 | `rooms/in-shelf-Claude.glb` | details, leaf | — | 5,220 | 38 KB |
 | 書堆 | `rooms/in-books-Claude.glb` | details | — | 1,936 | 14 KB |
 | 售票口 | `rooms/in-ticket-counter-Claude.glb` | details, gold | — | 6,390 | 83 KB |
-| 車票架 | `rooms/in-ticket-rack-Claude.glb` | details, fine | — | 8,264 | 48 KB |
+| 車票架 | `rooms/in-ticket-rack-Claude.glb` | details, fine | — | 8,264 | 49 KB |
 | 時刻表 | `rooms/in-timetable-Claude.glb` | details, fine, gold, light_a | — | 29,236 | 435 KB |
-| 候車椅 | `rooms/in-station-bench-Claude.glb` | details | — | 1,160 | 9 KB |
-| 達摩暖爐 | `rooms/in-stove-Claude.glb` | details, light_fire, fine, gold | — | 3,676 | 29 KB |
+| 候車椅 | `rooms/in-station-bench-Claude.glb` | details | — | 1,292 | 10 KB |
+| 達摩暖爐 | `rooms/in-stove-Claude.glb` | details, light_fire, fine, gold | — | 3,812 | 30 KB |
 | 行李 | `rooms/in-luggage-Claude.glb` | details, fine | — | 2,628 | 27 KB |
 | 剪票口 | `rooms/in-gate-Claude.glb` | details | — | 780 | 7 KB |
 | 旅行海報 | `rooms/in-poster-Claude.glb` | details | — | 10,460 | 116 KB |
 | 紅色電話 | `rooms/in-phone-Claude.glb` | details, fine | — | 3,632 | 29 KB |
 | 地爐 | `rooms/in-irori-Claude.glb` | details, light_fire | — | 4,558 | 37 KB |
 | 自在鉤 | `rooms/in-hook-Claude.glb` | details, fine | — | 2,464 | 18 KB |
-| 爐灶 | `rooms/in-kamado-Claude.glb` | details, light_fire | — | 4,156 | 31 KB |
+| 爐灶 | `rooms/in-kamado-Claude.glb` | details, light_fire | — | 5,328 | 38 KB |
 | 流理台 | `rooms/in-sink-Claude.glb` | details, water, leaf | — | 3,260 | 24 KB |
-| 衣桁與和服 | `rooms/in-kimono-Claude.glb` | details | — | 5,986 | 47 KB |
+| 衣桁與和服 | `rooms/in-kimono-Claude.glb` | details | — | 6,118 | 48 KB |
 | 手鞠球 | `rooms/in-temari-Claude.glb` | details, fine | — | 4,060 | 25 KB |
 | 木屐 | `rooms/in-geta-Claude.glb` | details | — | 584 | 6 KB |
-| 鯛魚燒台 | `rooms/in-taiyaki-counter-Claude.glb` | details, light_fire, glass, fine | — | 15,220 | 120 KB |
+| 鯛魚燒台 | `rooms/in-taiyaki-counter-Claude.glb` | details, light_fire, glass, fine | — | 15,264 | 120 KB |
 | 備料台 | `rooms/in-dough-table-Claude.glb` | details, fine | — | 5,684 | 41 KB |
 | 煮紅豆的爐 | `rooms/in-bean-stove-Claude.glb` | details, light_fire | — | 2,840 | 24 KB |
 | 麵粉袋 | `rooms/in-flour-Claude.glb` | details | — | 6,044 | 73 KB |
@@ -415,26 +455,26 @@
 | 茶罐架 | `rooms/in-tin-shelf-Claude.glb` | details | — | 18,384 | 184 KB |
 | 冰鎮魚台 | `rooms/in-ice-display-Claude.glb` | details, leaf | — | 16,882 | 166 KB |
 | 高凳 | `rooms/in-high-stool-Claude.glb` | details | — | 888 | 7 KB |
-| 大水槽 | `rooms/in-fish-tank-Claude.glb` | details, leaf, water, glass, fine, light_a | — | 5,028 | 46 KB |
+| 大水槽 | `rooms/in-fish-tank-Claude.glb` | details, leaf, water, glass, fine, light_a | — | 5,116 | 47 KB |
 | 處理台 | `rooms/in-cut-table-Claude.glb` | details | — | 3,306 | 23 KB |
 | 魚乾架 | `rooms/in-dry-rack-Claude.glb` | details, fine | — | 5,812 | 49 KB |
 | 漁網與浮球 | `rooms/in-net-Claude.glb` | fine, details, glass | — | 6,036 | 47 KB |
 | 木桶 | `rooms/in-buckets-Claude.glb` | details, water | — | 4,244 | 29 KB |
-| 魚箱 | `rooms/in-fish-crate-Claude.glb` | details | — | 7,560 | 81 KB |
+| 魚箱 | `rooms/in-fish-crate-Claude.glb` | details | — | 7,560 | 84 KB |
 | 書櫃 | `rooms/in-bookcase-Claude.glb` | details, gold | — | 11,560 | 67 KB |
-| 平台書桌 | `rooms/in-book-island-Claude.glb` | details | — | 14,228 | 98 KB |
+| 平台書桌 | `rooms/in-book-island-Claude.glb` | details | — | 14,272 | 97 KB |
 | 結帳桌 | `rooms/in-register-Claude.glb` | details, gold, light_a | — | 3,116 | 22 KB |
 | 閱讀椅 | `rooms/in-armchair-Claude.glb` | details, fine | — | 1,392 | 11 KB |
 | 立燈 | `rooms/in-floor-lamp-Claude.glb` | details, gold, light_a, fine | — | 1,828 | 18 KB |
 | 書桌 | `rooms/in-study-desk-Claude.glb` | details, fine, light_desk | — | 2,224 | 19 KB |
-| 地球儀 | `rooms/in-globe-Claude.glb` | details, gold, fine | — | 5,068 | 40 KB |
+| 地球儀 | `rooms/in-globe-Claude.glb` | details, gold, fine | — | 5,116 | 41 KB |
 | 書梯 | `rooms/in-ladder-Claude.glb` | details | — | 616 | 6 KB |
-| 番台 | `rooms/in-bandai-Claude.glb` | details | — | 2,696 | 30 KB |
+| 番台 | `rooms/in-bandai-Claude.glb` | details | — | 2,696 | 31 KB |
 | 置物櫃 | `rooms/in-lockers-Claude.glb` | details, fine | — | 7,996 | 75 KB |
 | 脫衣籃架 | `rooms/in-baskets-Claude.glb` | details | — | 11,988 | 118 KB |
 | 牛奶冰箱 | `rooms/in-milk-fridge-Claude.glb` | details, light_a, glass | — | 6,476 | 59 KB |
 | 隔牆 | `rooms/in-sento-wall-Claude.glb` | details, glass, fine | — | 3,916 | 26 KB |
-| 湯字暖簾 | `rooms/in-sento-noren-Claude.glb` | noren_y, frame | — | 2,804 | 35 KB |
+| 湯字暖簾 | `rooms/in-sento-noren-Claude.glb` | noren_y, frame | — | 2,804 | 34 KB |
 | 大浴池 | `rooms/in-ofuro-Claude.glb` | details, fine, water | — | 10,028 | 62 KB |
 | 檜木浴桶 | `rooms/in-hinoki-Claude.glb` | details, gold, water | — | 4,000 | 27 KB |
 | 富士山壁畫 | `rooms/in-fuji-Claude.glb` | details, fine | — | 10,572 | 71 KB |
@@ -442,86 +482,104 @@
 | 洗澡椅與木桶 | `rooms/in-wash-stool-Claude.glb` | details, water | — | 1,496 | 12 KB |
 | 疊起的木桶 | `rooms/in-oke-Claude.glb` | details | — | 9,088 | 52 KB |
 | 電風扇 | `rooms/in-fan-Claude.glb` | details, fine, noren_r | — | 2,964 | 26 KB |
-| 長凳 | `rooms/in-long-bench-Claude.glb` | details | — | 484 | 5 KB |
+| 長凳 | `rooms/in-long-bench-Claude.glb` | details | — | 572 | 5 KB |
 | 風爐與茶釜 | `rooms/in-tea-hearth-Claude.glb` | details, light_fire, fine, gold | — | 2,564 | 24 KB |
-| 茶桌 | `rooms/in-tea-table-Claude.glb` | details | — | 2,954 | 22 KB |
-| 和菓子櫃 | `rooms/in-sweets-case-Claude.glb` | details, glass, fine, light_a | — | 10,940 | 105 KB |
-| 茶具棚 | `rooms/in-tea-shelf-Claude.glb` | details, fine | — | 7,400 | 64 KB |
+| 茶桌 | `rooms/in-tea-table-Claude.glb` | details | — | 3,024 | 23 KB |
+| 和菓子櫃 | `rooms/in-sweets-case-Claude.glb` | details, glass, fine, light_a | — | 11,028 | 105 KB |
+| 茶具棚 | `rooms/in-tea-shelf-Claude.glb` | details, fine | — | 7,536 | 65 KB |
 | 茶席座墊 | `rooms/in-tea-cushion-Claude.glb` | details, fine | — | 464 | 7 KB |
-| 神壇 | `rooms/in-altar-Claude.glb` | details, gold, fine, light_in, leaf, light_c1, light_c-1 | — | 9,678 | 70 KB |
-| 賽錢箱 | `rooms/in-saisen-Claude.glb` | details, gold | — | 3,416 | 45 KB |
+| 神壇 | `rooms/in-altar-Claude.glb` | details, gold, fine, light_in, leaf, light_c1, light_c-1 | — | 9,862 | 72 KB |
+| 賽錢箱 | `rooms/in-saisen-Claude.glb` | details, gold | — | 3,416 | 46 KB |
 | 太鼓 | `rooms/in-taiko-Claude.glb` | details, gold | — | 5,412 | 42 KB |
 | 籤筒櫃 | `rooms/in-omikuji-Claude.glb` | details, gold, fine | — | 5,492 | 63 KB |
-| 繪馬架 | `rooms/in-ema-Claude.glb` | details, fine, gold | — | 7,128 | 55 KB |
+| 繪馬架 | `rooms/in-ema-Claude.glb` | details, fine, gold | — | 7,128 | 58 KB |
 | 燭台 | `rooms/in-candle-Claude.glb` | details, gold, light_a | — | 716 | 9 KB |
 | 狛貓 | `rooms/in-komaneko-Claude.glb` | details | — | 3,060 | 23 KB |
 | 鈴緒 | `rooms/in-bell-rope-Claude.glb` | details, gold, noren_r | — | 4,844 | 37 KB |
-| 供桌 | `rooms/in-offering-Claude.glb` | details | — | 2,714 | 21 KB |
+| 供桌 | `rooms/in-offering-Claude.glb` | details | — | 2,714 | 20 KB |
+| 稻荷神壇 | `rooms/in-altar-inari-Claude.glb` | details, gold, fine, light_in, light_c1, light_c-1 | — | 14,714 | 108 KB |
+| 緣結神壇 | `rooms/in-altar-en-Claude.glb` | details, gold, fine, light_in, leaf, light_c1, light_c-1 | — | 11,210 | 82 KB |
+| 天神神壇 | `rooms/in-altar-tenjin-Claude.glb` | details, gold, fine, light_in, leaf, light_c1, light_c-1 | — | 12,276 | 89 KB |
+| 水神神壇 | `rooms/in-altar-suijin-Claude.glb` | details, gold, fine, light_in, leaf, light_c1, light_c-1, water | — | 13,254 | 99 KB |
+| 銜鑰匙的白狐 | `rooms/in-kitsune-Claude.glb` | details | — | 3,234 | 26 KB |
+| 銜寶珠的白狐 | `rooms/in-kitsune-b-Claude.glb` | details | — | 3,258 | 26 KB |
+| 奉納鳥居架 | `rooms/in-torii-shelf-Claude.glb` | details | — | 17,996 | 88 KB |
+| 試重石 | `rooms/in-omokaru-Claude.glb` | details, fine | — | 1,288 | 12 KB |
+| 米俵 | `rooms/in-tawara-Claude.glb` | details | — | 6,752 | 52 KB |
+| 愛心繪馬架 | `rooms/in-heart-ema-Claude.glb` | details, fine, gold | — | 6,268 | 64 KB |
+| 風鈴架 | `rooms/in-furin-Claude.glb` | details, noren_bell0, fine, noren_bell1, noren_bell2, noren_bell3, noren_bell4, noren_bell5, noren_bell6 | — | 5,104 | 49 KB |
+| 牽紅線的貓 | `rooms/in-couple-Claude.glb` | details, fine | — | 4,282 | 36 KB |
+| 撫牛 | `rooms/in-nade-ushi-Claude.glb` | details | — | 5,986 | 62 KB |
+| 梅花盆景 | `rooms/in-ume-Claude.glb` | details, leaf, bloom | — | 14,122 | 163 KB |
+| 筆塚 | `rooms/in-fude-Claude.glb` | details, gold | — | 5,270 | 69 KB |
+| 水籤池 | `rooms/in-mizukuji-Claude.glb` | details, water, leaf | — | 6,016 | 66 KB |
+| 花手水 | `rooms/in-temizu-Claude.glb` | details, water | — | 7,040 | 62 KB |
+| 水琴窟 | `rooms/in-suikin-Claude.glb` | details, water | — | 3,866 | 26 KB |
 | 登船櫃台 | `rooms/in-boarding-counter-Claude.glb` | details, gold, fine | — | 2,432 | 19 KB |
-| 雲海航線圖 | `rooms/in-sky-map-Claude.glb` | details, fine, gold | — | 11,000 | 121 KB |
+| 雲海航線圖 | `rooms/in-sky-map-Claude.glb` | details, fine, gold | — | 11,000 | 123 KB |
 | 飛船模型 | `rooms/in-ship-model-Claude.glb` | details, fine, light_a, propeller | — | 4,156 | 39 KB |
 | 黃銅望遠鏡 | `rooms/in-spyglass-Claude.glb` | details, gold, glass | — | 2,372 | 18 KB |
 | 舵輪 | `rooms/in-helm-Claude.glb` | details, gold | — | 3,512 | 24 KB |
-| 貨物 | `rooms/in-cargo-Claude.glb` | details, fine | — | 7,972 | 76 KB |
+| 貨物 | `rooms/in-cargo-Claude.glb` | details, fine | — | 7,972 | 77 KB |
 | 繩圈 | `rooms/in-rope-Claude.glb` | details, fine | — | 4,170 | 28 KB |
 | 旋轉樓梯 | `rooms/in-spiral-Claude.glb` | details, gold, fine | — | 5,386 | 47 KB |
 | 守燈人的桌子 | `rooms/in-keeper-desk-Claude.glb` | details, fine, light_a, gold | — | 2,818 | 23 KB |
 | 小床 | `rooms/in-bunk-Claude.glb` | details | — | 2,928 | 22 KB |
 | 備用透鏡 | `rooms/in-lens-Claude.glb` | details, gold, glass, light_a | — | 7,324 | 44 KB |
 | 油桶 | `rooms/in-oil-barrel-Claude.glb` | details | — | 3,124 | 29 KB |
-| 旅館櫃台 | `rooms/in-front-desk-Claude.glb` | details | — | 14,432 | 140 KB |
+| 旅館櫃台 | `rooms/in-front-desk-Claude.glb` | details | — | 10,656 | 91 KB |
 | 貓房間 | `rooms/in-cubby-Claude.glb` | details, gold | — | 17,016 | 187 KB |
-| 大貓跳台 | `rooms/in-tower-Claude.glb` | details, fine, noren_t | — | 18,804 | 104 KB |
+| 大貓跳台 | `rooms/in-tower-Claude.glb` | details, fine, noren_t | — | 16,556 | 89 KB |
 | 沙發 | `rooms/in-sofa-Claude.glb` | details | — | 1,160 | 8 KB |
 | 餐碗台 | `rooms/in-food-bar-Claude.glb` | details, water | — | 5,196 | 40 KB |
 | 毛線籃 | `rooms/in-yarn-Claude.glb` | details, fine | — | 6,440 | 40 KB |
 | 貓隧道 | `rooms/in-tunnel-Claude.glb` | details, fine | — | 4,872 | 41 KB |
 | 鑰匙板 | `rooms/in-keys-Claude.glb` | details, gold | — | 6,596 | 61 KB |
-| 寫字桌 | `rooms/in-write-desk-Claude.glb` | details, fine, leaf, light_a | — | 5,438 | 47 KB |
-| 箏 | `rooms/in-koto-Claude.glb` | details, fine | — | 2,174 | 21 KB |
+| 寫字桌 | `rooms/in-write-desk-Claude.glb` | details, fine, leaf, light_a | — | 4,482 | 37 KB |
+| 箏 | `rooms/in-koto-Claude.glb` | details, fine | — | 2,130 | 21 KB |
 | 竹棚 | `rooms/in-bamboo-shelf-Claude.glb` | details, fine, leaf | — | 27,500 | 167 KB |
 | 竹燈 | `rooms/in-bamboo-lamp-Claude.glb` | details, light_x0, light_x1 | — | 3,096 | 23 KB |
 | 竹簍與筍 | `rooms/in-basket-Claude.glb` | details, fine | — | 4,332 | 34 KB |
-| 竹筒飯台 | `rooms/in-hut-counter-Claude.glb` | details, fine | — | 8,998 | 87 KB |
+| 竹筒飯台 | `rooms/in-hut-counter-Claude.glb` | details, fine | — | 7,010 | 63 KB |
 | 木齒輪 | `rooms/in-gear-Claude.glb` | details | — | 4,688 | 29 KB |
 | 石臼 | `rooms/in-millstone-Claude.glb` | details, fine | — | 4,008 | 29 KB |
-| 水車杵 | `rooms/in-pestles-Claude.glb` | details | — | 2,728 | 20 KB |
+| 水車杵 | `rooms/in-pestles-Claude.glb` | details | — | 2,992 | 22 KB |
 | 米袋 | `rooms/in-sacks-Claude.glb` | details, fine | — | 12,216 | 87 KB |
 | 新米台 | `rooms/in-rice-counter-Claude.glb` | details, fine, gold | — | 8,264 | 94 KB |
 | 稻草捆 | `rooms/in-straw-Claude.glb` | details, fine | — | 6,688 | 41 KB |
 | 飯糰桌 | `rooms/in-onigiri-Claude.glb` | details | — | 2,004 | 15 KB |
-| 帳場 | `rooms/in-ryokan-desk-Claude.glb` | details, fine, arm, light_a | — | 14,916 | 142 KB |
+| 帳場 | `rooms/in-ryokan-desk-Claude.glb` | details, fine, arm, light_a | — | 14,916 | 143 KB |
 | 箱階段 | `rooms/in-stairs-Claude.glb` | details, fine | — | 6,808 | 52 KB |
 | 室內鯉魚池 | `rooms/in-pond-Claude.glb` | details, water, leaf | — | 4,720 | 37 KB |
 | 大插花 | `rooms/in-big-ikebana-Claude.glb` | details, fine, leaf | — | 18,764 | 155 KB |
-| 浴衣架 | `rooms/in-yukata-Claude.glb` | details | — | 9,802 | 78 KB |
-| 座桌 | `rooms/in-low-table-Claude.glb` | details | — | 2,406 | 19 KB |
+| 浴衣架 | `rooms/in-yukata-Claude.glb` | details | — | 9,978 | 79 KB |
+| 座桌 | `rooms/in-low-table-Claude.glb` | details | — | 2,476 | 20 KB |
 | 和室椅 | `rooms/in-floor-chair-Claude.glb` | details, fine | — | 408 | 6 KB |
-| 拉麵台 | `rooms/in-ramen-counter-Claude.glb` | details, fine | — | 7,244 | 58 KB |
+| 拉麵台 | `rooms/in-ramen-counter-Claude.glb` | details, fine | — | 5,964 | 42 KB |
 | 湯鍋 | `rooms/in-ramen-pot-Claude.glb` | details, light_f0, light_f1 | — | 4,244 | 28 KB |
 | 碗架 | `rooms/in-bowl-shelf-Claude.glb` | details | — | 11,856 | 82 KB |
 | 老收音機 | `rooms/in-radio-Claude.glb` | details, fine, light_a, gold | — | 1,020 | 12 KB |
 | 彈珠汽水桶 | `rooms/in-ramune-Claude.glb` | details, water | — | 4,776 | 33 KB |
 | 手寫菜單 | `rooms/in-menu-strips-Claude.glb` | details, gold | — | 13,176 | 176 KB |
 | 暖桌 | `rooms/in-kotatsu-Claude.glb` | details | — | 4,888 | 41 KB |
-| 火盆與年糕 | `rooms/in-hibachi-Claude.glb` | details, fine, light_fire | — | 4,096 | 32 KB |
+| 火盆與年糕 | `rooms/in-hibachi-Claude.glb` | details, fine, light_fire | — | 4,124 | 32 KB |
 | 雪壁神龕 | `rooms/in-snow-altar-Claude.glb` | details, light_a | — | 738 | 8 KB |
 | 雪貓 | `rooms/in-snowcat-Claude.glb` | details, fine | — | 1,884 | 16 KB |
-| 橘子箱 | `rooms/in-mikan-Claude.glb` | details | — | 6,100 | 58 KB |
+| 橘子箱 | `rooms/in-mikan-Claude.glb` | details | — | 6,100 | 59 KB |
 | 階梯花架 | `rooms/in-flower-stand-Claude.glb` | details, leaf, fine | — | 46,852 | 332 KB |
-| 包花桌 | `rooms/in-work-table-Claude.glb` | details, fine | — | 11,144 | 91 KB |
+| 包花桌 | `rooms/in-work-table-Claude.glb` | details, fine | — | 10,296 | 82 KB |
 | 花桶 | `rooms/in-flower-buckets-Claude.glb` | details, water, fine, leaf | — | 22,076 | 187 KB |
 | 檸檬樹 | `rooms/in-lemon-tree-Claude.glb` | details, leaf | — | 13,800 | 89 KB |
 | 小噴泉 | `rooms/in-fountain-Claude.glb` | details, water, leaf | — | 5,598 | 47 KB |
-| 鐵花長椅 | `rooms/in-iron-bench-Claude.glb` | details, fine | — | 5,448 | 41 KB |
+| 鐵花長椅 | `rooms/in-iron-bench-Claude.glb` | details, fine | — | 6,048 | 45 KB |
 | 吊盆 | `rooms/in-hang-plant-Claude.glb` | details, fine, leaf | — | 6,904 | 62 KB |
 | 天文望遠鏡 | `rooms/in-telescope-Claude.glb` | details, gold, glass | — | 6,468 | 40 KB |
 | 星圖桌 | `rooms/in-star-table-Claude.glb` | details, gold, light_a | — | 3,710 | 28 KB |
-| 行星儀 | `rooms/in-orrery-Claude.glb` | details, gold, light_a | — | 5,140 | 34 KB |
+| 行星儀 | `rooms/in-orrery-Claude.glb` | details, gold, light_a | — | 5,272 | 35 KB |
 | 矮書櫃 | `rooms/in-low-bookcase-Claude.glb` | details, gold, light_a | — | 5,640 | 37 KB |
 | 天球儀 | `rooms/in-star-globe-Claude.glb` | details, gold | — | 5,636 | 41 KB |
 
-## 裝飾、植物、地形、交通工具、扭蛋機與任務道具（148 個）
+## 裝飾、植物、地形、交通工具、扭蛋機與任務道具（151 個）
 
 | 名稱 | 檔案 | 部件 | 動作 | 三角形 | 大小 |
 | --- | --- | --- | --- | ---: | ---: |
@@ -531,9 +589,9 @@
 | 瓦斯街燈 | `town/gas-lamp-Claude.glb` | details, light_gl, fine | — | 1,096 | 16 KB |
 | 雪燈籠 | `town/snow-lantern-Claude.glb` | details, light_a | — | 1,220 | 17 KB |
 | 長椅 | `town/bench-Claude.glb` | details | — | 660 | 8 KB |
-| 緋毛氈長椅 | `town/red-bench-Claude.glb` | details | — | 1,866 | 21 KB |
-| 野點傘 | `town/parasol-Claude.glb` | details, fine | — | 4,490 | 57 KB |
-| 暖桌 | `town/kotatsu-Claude.glb` | details | — | 3,824 | 44 KB |
+| 緋毛氈長椅 | `town/red-bench-Claude.glb` | details | — | 1,936 | 22 KB |
+| 野點傘 | `town/parasol-Claude.glb` | details, fine | — | 4,560 | 58 KB |
+| 暖桌 | `town/kotatsu-Claude.glb` | details | — | 3,894 | 44 KB |
 | 櫻花樹 | `town/sakura-Claude.glb` | details, crown | — | 43,810 | 767 KB |
 | 楓樹 | `town/maple-Claude.glb` | details, crown | — | 30,290 | 486 KB |
 | 松樹 | `town/pine-Claude.glb` | details, crown | — | 22,014 | 309 KB |
@@ -544,7 +602,7 @@
 | 花盆 | `town/pot-flower-Claude.glb` | details, leaf, fine | — | 7,192 | 95 KB |
 | 松盆景 | `town/bonsai-Claude.glb` | details, leaf | — | 19,374 | 273 KB |
 | 石板路 | `town/path-stone-Claude.glb` | details | — | 300 | 9 KB |
-| 碎石路 | `town/path-gravel-Claude.glb` | details | — | 2,284 | 29 KB |
+| 碎石路 | `town/path-gravel-Claude.glb` | details | — | 2,284 | 31 KB |
 | 木棧道 | `town/path-wood-Claude.glb` | details, fine | — | 696 | 12 KB |
 | 紙箱 | `town/box-Claude.glb` | details | — | 2,648 | 38 KB |
 | 風鈴架 | `town/windbell-Claude.glb` | details, noren_bell0, noren_bell1, noren_bell2, noren_bell3 | — | 2,132 | 33 KB |
@@ -618,7 +676,7 @@
 | 小木槌 | `town/prop-hammer-Claude.glb` | details | — | 392 | 6 KB |
 | 木板 | `town/prop-plank-Claude.glb` | details | — | 132 | 3 KB |
 | 書桌 | `town/prop-focus-desk-Claude.glb` | details, light_desk, fine | — | 2,684 | 33 KB |
-| 賞花墊與便當 | `town/prop-hanami-mat-Claude.glb` | details | — | 4,066 | 44 KB |
+| 賞花墊與便當 | `town/prop-hanami-mat-Claude.glb` | details | — | 4,136 | 44 KB |
 | 賞月糰子台 | `town/prop-tsukimi-Claude.glb` | details | — | 4,780 | 51 KB |
 | 切片西瓜 | `town/prop-watermelon-Claude.glb` | details | — | 1,176 | 15 KB |
 | 烤番薯落葉堆 | `town/prop-imo-fire-Claude.glb` | details, leaf, light_a | — | 3,272 | 62 KB |
@@ -660,6 +718,9 @@
 | 枝垂櫻 | `town/tree-shidare-Claude.glb` | details, crown | — | 52,490 | 820 KB |
 | 銀杏 | `town/tree-ginkgo-Claude.glb` | details, crown | — | 30,760 | 519 KB |
 | 貓咪飛船 | `town/airship-Claude.glb` | details, balloon, fine, light_port, light_bow, propeller | — | 17,684 | 208 KB |
+| 碎石路・彎道 | `town/path-gravel-l-Claude.glb` | details | — | 2,204 | 28 KB |
+| 碎石路・三岔 | `town/path-gravel-t-Claude.glb` | details | — | 2,064 | 29 KB |
+| 碎石路・十字 | `town/path-gravel-x-Claude.glb` | details | — | 1,844 | 27 KB |
 | 石板路・二 | `town/path-stone-b-Claude.glb` | details | — | 300 | 9 KB |
 | 石板路・三 | `town/path-stone-c-Claude.glb` | details | — | 300 | 9 KB |
 | 神社石階 | `town/shrine-steps-Claude.glb` | details | — | 2,288 | 27 KB |

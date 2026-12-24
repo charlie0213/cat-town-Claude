@@ -60,7 +60,9 @@ float bayer(vec2 p){ vec2 q = floor(mod(p, 4.0)); float a = mod(q.x * 2.0 + q.y 
 /** 顏色：四季、積雪與材質細節 */
 const FRAG_COLOR = `
 #ifdef TOWN
+  #ifdef FADE
   if (vI.z > 0.0 && bayer(gl_FragCoord.xy) < vI.z) discard;
+  #endif
   int cls = int(vFx.w * 12.7 + .5); if (cls > 0) diffuseColor.rgb = diffuseColor.rgb / uBases[cls] * uCls[cls];
   #ifdef LIT
     gS = vColor.a > .5 ? 0 : int(vColor.a * 255. + .5); float px = max(length(dFdx(vLP)), length(dFdy(vLP))), near = uDet * (1. - smoothstep(.012, .06, px)), midd = uDet * (1. - smoothstep(.05, .3, px)); vec3 aln = abs(vLN);
@@ -145,14 +147,14 @@ const AFTER = `
     totalEmissiveRadiance += gSpec; }
 `;
 
-function patch(m: THREE.Material, town: boolean) {
-  m.defines = { ...(m as any).defines, LIT: 1, ...(town ? { TOWN: 1 } : {}) };
+function patch(m: THREE.Material, town: boolean, fade = false) {
+  m.defines = { ...(m as any).defines, LIT: 1, ...(town ? { TOWN: 1 } : {}), ...(fade ? { FADE: 1 } : {}) };
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U, { uBases: { value: BASES } });
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;\n' + (town ? VERT_HEAD : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (town ? VERT_BODY.replace('OBJN', 'objectNormal') : '')).replace('#include <project_vertex>', '#include <project_vertex>\n' + VERT_WP);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uFaceA;\n' + FRAG_COMMON + (town ? FRAG_HEAD : '')).replace('#include <opaque_fragment>', '#include <opaque_fragment>\n#ifdef FACE\n gl_FragColor.a = uFaceA;\n#endif').replace('#include <color_fragment>', '#include <color_fragment>\n' + FRAG_COLOR).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + FRAG_NORMAL).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + FRAG_EMIS).replace('#include <lights_toon_pars_fragment>', LIGHTS).replace('#include <aomap_fragment>', '#include <aomap_fragment>\n' + AFTER);
   };
-  m.customProgramCacheKey = () => 'lit' + (town ? 'T' : 'C'); return m;
+  m.customProgramCacheKey = () => 'lit' + (town ? 'T' : 'C') + (fade ? 'f' : ''); return m;
 }
 const mats = new Map<string, THREE.Material>();
 /** 人物貼圖：臉、身體、五官、髮絲。皮膚與頭髮是中性色，實際顏色由頂點顏色決定 */
@@ -168,13 +170,13 @@ export function charMat(kind = 'cat'): THREE.Material {
   m = kind === 'glow' ? new THREE.MeshBasicMaterial({ vertexColors: true }) : patch(new THREE.MeshToonMaterial(o), false); if (kind === 'skinf') m.defines!.FACE = 1; mats.set(k, m); return m;
 }
 /** 小鎮物件用材質（含四季換色、積雪、夜燈、布簾擺動） */
-export function townMat(kind: 'solid' | 'water' | 'glass' = 'solid'): THREE.Material {
-  const k = 't:' + kind; let m = mats.get(k); if (m) return m; const o: THREE.MeshToonMaterialParameters = { vertexColors: true }; if (kind !== 'solid') Object.assign(o, { transparent: true, opacity: kind === 'water' ? .84 : .5, depthWrite: kind === 'water' });
-  m = patch(new THREE.MeshToonMaterial(o), true); mats.set(k, m); return m;
+export function townMat(kind: 'solid' | 'water' | 'glass' = 'solid', fade = false): THREE.Material {
+  const k = 't:' + kind + (fade ? 'f' : ''); let m = mats.get(k); if (m) return m; const o: THREE.MeshToonMaterialParameters = { vertexColors: true }; if (kind !== 'solid') Object.assign(o, { transparent: true, opacity: kind === 'water' ? .84 : .5, depthWrite: kind === 'water' });
+  m = patch(new THREE.MeshToonMaterial(o), true, fade); mats.set(k, m); return m;
 }
 /** 反向外殼描線：顏色為原色加深，寬度隨距離保持細緻 */
-export function lineMat(town = false): THREE.Material {
-  const k = 'line' + town; let m = mats.get(k); if (m) return m; const b = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }); if (town) b.defines = { TOWN: 1 } as any;
+export function lineMat(town = false, fade = false): THREE.Material {
+  const k = 'line' + town + fade; let m = mats.get(k); if (m) return m; const b = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }); if (town) b.defines = { TOWN: 1, ...(fade ? { FADE: 1 } : {}) } as any;
   b.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U, { uBases: { value: BASES } });
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uLine;\n' + (town ? VERT_HEAD : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (town ? VERT_BODY.replace('OBJN', 'normal') : '')).replace('#include <project_vertex>', `
@@ -188,6 +190,6 @@ export function lineMat(town = false): THREE.Material {
       mvPosition = modelViewMatrix * mvPosition; vec3 vn = normalize((modelViewMatrix * vec4(nn, 0.0)).xyz); mvPosition.xyz += vn * uLine * clamp(-mvPosition.z * projectionMatrix[1][1] * .0009 / max(projectionMatrix[1][1], .001) * 1.05, .0007, .016); gl_Position = projectionMatrix * mvPosition;`);
     if (!sh.vertexShader.includes('#include <skinbase_vertex>')) sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <skinbase_vertex>\n#include <begin_vertex>');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uNight, uSnow, uDet;\n' + (town ? FRAG_HEAD : '')).replace('#include <color_fragment>', '#include <color_fragment>\n' + FRAG_COLOR + '\ndiffuseColor.rgb = (diffuseColor.rgb * diffuseColor.rgb * .36 + diffuseColor.rgb * vec3(.17, .1, .11)) * mix(1., .5, uNight);');
-  }; b.customProgramCacheKey = () => 'line' + town; mats.set(k, b); return b;
+  }; b.customProgramCacheKey = () => k; mats.set(k, b); return b;
 }
 export function setLeafColors(c: { leaf: string; grass: string; sakura: string; maple: string; water: string; ginkgo: string }, t = 1) { const v = U.uCls.value; ([c.leaf, c.grass, c.sakura, c.maple, c.water, c.ginkgo]).forEach((h, i) => v[i + 1].lerp(new THREE.Color(h), t)); }

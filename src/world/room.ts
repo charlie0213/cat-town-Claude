@@ -84,5 +84,5 @@ export class RoomView {
   /** 可以互動的家具 */
   acts() { return this.nav.solids.filter(o => o.f.act); }
   /** 讓整個房間剛好放進畫面 */
-  frame(aspect: number) { const d = this.def, yaw = d.door.x > .3 ? -.42 : .42, pitch = .66, s = Math.sin(.42), c = Math.cos(.42), W = d.w * c + d.d * s + .5, H = (d.w * s + d.d * c) * Math.sin(pitch) + d.h * Math.cos(pitch) + .5, k = 2 * Math.tan(15 * Math.PI / 180); return { x: OX, y: 0, z: OZ, yaw, pitch, dist: Math.max(H / k * 1.12, W / k / aspect / (aspect < .8 ? 1.35 : 1)), fov: 30 }; }
+  frame(aspect: number, pitch = .66) { const d = this.def, yaw = d.door.x > .3 ? -.42 : .42, s = Math.sin(.42), c = Math.cos(.42), W = d.w * c + d.d * s + .5, H = (d.w * s + d.d * c) * Math.sin(pitch) + d.h * Math.cos(pitch) + .5, k = 2 * Math.tan(15 * Math.PI / 180); return { x: OX, y: 0, z: OZ, yaw, pitch, dist: Math.max(H / k * 1.12, W / k / aspect / (aspect < .8 ? 1.35 : 1)), fov: 30 }; }
 }

@@ -1,9 +1,10 @@
-// Made by Claude — 18 種建築，每種 5 個等級外觀與 4 個施工階段
+// Made by Claude — 22 種建築（四座參拜神社在 shrines.ts），每種 5 個等級外觀與 4 個施工階段
 import { BUILDING } from '../../src/data/buildings';
 import { Model, V3, mixHex } from './lib/geo';
 import { C, Open, RoofO, base, beam, catFinial, chochin, fishShape, nobori, noren, resetIds, rng, roof, room, sheet, sign, text, vary } from './lib/kit';
 import { TAU, aframe, andon, barrel, bench, bicycle, books, bucket, bush, catStatue, crate, dango, fence, flowerBloom, garland, gasLamp, hotspring, leaves, maneki, postLantern, postbox, pot, put, rocks, shimenawa, stoneLantern, taiyakiProp, teaSet, torii, trunk, wagasa, windbell, zabuton } from './lib/props';
 
+import { SHRINES, SHRINE_MASS } from './shrines';
 type Fn = (m: Model, L: number) => void; const D = (m: Model) => m.part('details'), FN = (m: Model) => m.part('fine', 'fine');
 /** 貓咪專用小門 */
 function catDoor(m: Model, x: number, z: number, ry: number, y = .12) { put(m, { x, z, ry, y }, t => { const p = D(t); p.ext([[-.1, 0], [-.1, .15], [-.07, .22], [0, .25], [.07, .22], [.1, .15], [.1, 0]], .03, 0, 0, .05, C.woodD); p.ext([[-.075, .01], [-.075, .14], [-.05, .195], [0, .215], [.05, .195], [.075, .14], [.075, .01]], .02, 0, 0, .062, '#4a3630'); t.part('noren_cat', 'noren', [0, .2, .07]).ext([[-.07, .02], [-.07, .14], [-.045, .19], [0, .208], [.045, .19], [.07, .14], [.07, .02]], .008, 0, 0, .078, C.red); for (const [a, b, r] of [[0, .09, .022], [-.026, .118, .009], [0, .128, .009], [.026, .118, .009]]) p.ball(r, r * .85, .004, a, b, .086, C.cream, { seg: 8 }); }); }
@@ -16,6 +17,7 @@ function clock(m: Model, x: number, y: number, z: number, r: number, ry = 0) { p
 const win = (x: number, w = .6, y = .42, h = .52, t: Open['t'] = 'lattice'): Open => ({ x, w, y, h, t }); const door = (x: number, w = .8, h = .96): Open => ({ x, w, h, t: 'door' });
 const PY = .12;
 const B: Record<string, Fn> = {
+  ...SHRINES,
   station(m, L) {
     const p = D(m), R = rng('st'); // 軌道與月台
     for (let i = 0; i < 17; i++) p.box(.1, .035, .46, -1.9 + i * .2375, 0, -1.2, vary(C.wood, R, .12), { r: .008 }); for (const s of [1, -1]) { p.box(3.96, .035, .03, 0, .035, -1.2 + s * .15, '#8d8f9c', { r: .006 }); } for (let i = 0; i < 46; i++) p.ico(.03 + R() * .02, -1.95 + R() * 3.9, .01, -1.2 + (R() - .5) * .54, vary(C.stone, R, .15), { det: 0 }); for (const s of [1, -1]) p.box(.14, .16, .5, s * 1.93, .02, -1.2, s > 0 ? '#c9543f' : C.gold, { r: .02 });
@@ -156,7 +158,7 @@ const B: Record<string, Fn> = {
   },
 };
 interface Mass { x?: number; z?: number; w: number; d: number; h: number; rise: number; kind?: RoofO['kind']; round?: boolean }
-const MASS: Record<string, Mass[]> = { station: [{ x: -.55, z: .42, w: 2.35, d: 1.2, h: 1.27, rise: .72, kind: 'hip' }], machiya: [{ z: -.15, w: 1.58, d: 2.05, h: 1.24, rise: .82 }], taiyaki: [{ z: -.2, w: 1.55, d: 1.3, h: 1.22, rise: .66 }], fishstall: [{ z: -.4, w: 1.6, d: .85, h: 1.24, rise: .58 }], bookshop: [{ z: -.15, w: 1.58, d: 2.05, h: 1.28, rise: .78 }], sento: [{ z: -.85, w: 3.4, d: 1.9, h: 1.32, rise: 1, kind: 'irimoya' }], teahouse: [{ x: -.15, z: -.5, w: 2.15, d: 1.5, h: 1.22, rise: .86, kind: 'irimoya' }], shrine: [{ z: -.8, w: 1.9, d: 1.9, h: 1.5, rise: 1.02, kind: 'irimoya' }], pier: [{ x: -.9, z: .1, w: 1.4, d: 1.3, h: 1.26, rise: .62 }], lighthouse: [{ w: 1.0, d: 1.0, h: 2.6, rise: .5, kind: 'hip' }], hotel: [{ z: -.25, w: 2.4, d: 1.9, h: 2.1, rise: .8, kind: 'irimoya' }], bamboohut: [{ z: -.2, w: 1.45, d: 1.3, h: 1.14, rise: .95, kind: 'hip' }], watermill: [{ x: -.45, z: -.05, w: 1.7, d: 1.4, h: 1.18, rise: 1 }], ryokan: [{ z: -.25, w: 3.35, d: 2, h: 2.05, rise: .8, kind: 'irimoya' }], yatai: [{ z: -.06, w: 1.36, d: .8, h: 1.5, rise: .36 }], kamakura: [{ z: -.12, w: 1.3, d: 1.3, h: .8, rise: .5, kind: 'hip' }], flowershop: [{ z: -.15, w: 1.6, d: 2, h: 1.17, rise: .62 }], observatory: [{ w: 2, d: 2, h: 1.4, rise: .7, kind: 'hip' }] };
+const MASS: Record<string, Mass[]> = { ...SHRINE_MASS, station: [{ x: -.55, z: .42, w: 2.35, d: 1.2, h: 1.27, rise: .72, kind: 'hip' }], machiya: [{ z: -.15, w: 1.58, d: 2.05, h: 1.24, rise: .82 }], taiyaki: [{ z: -.2, w: 1.55, d: 1.3, h: 1.22, rise: .66 }], fishstall: [{ z: -.4, w: 1.6, d: .85, h: 1.24, rise: .58 }], bookshop: [{ z: -.15, w: 1.58, d: 2.05, h: 1.28, rise: .78 }], sento: [{ z: -.85, w: 3.4, d: 1.9, h: 1.32, rise: 1, kind: 'irimoya' }], teahouse: [{ x: -.15, z: -.5, w: 2.15, d: 1.5, h: 1.22, rise: .86, kind: 'irimoya' }], shrine: [{ z: -.8, w: 1.9, d: 1.9, h: 1.5, rise: 1.02, kind: 'irimoya' }], pier: [{ x: -.9, z: .1, w: 1.4, d: 1.3, h: 1.26, rise: .62 }], lighthouse: [{ w: 1.0, d: 1.0, h: 2.6, rise: .5, kind: 'hip' }], hotel: [{ z: -.25, w: 2.4, d: 1.9, h: 2.1, rise: .8, kind: 'irimoya' }], bamboohut: [{ z: -.2, w: 1.45, d: 1.3, h: 1.14, rise: .95, kind: 'hip' }], watermill: [{ x: -.45, z: -.05, w: 1.7, d: 1.4, h: 1.18, rise: 1 }], ryokan: [{ z: -.25, w: 3.35, d: 2, h: 2.05, rise: .8, kind: 'irimoya' }], yatai: [{ z: -.06, w: 1.36, d: .8, h: 1.5, rise: .36 }], kamakura: [{ z: -.12, w: 1.3, d: 1.3, h: .8, rise: .5, kind: 'hip' }], flowershop: [{ z: -.15, w: 1.6, d: 2, h: 1.17, rise: .62 }], observatory: [{ w: 2, d: 2, h: 1.4, rise: .7, kind: 'hip' }] };
 /** 施工階段：1 整地、2 地基、3 木架、4 屋頂與牆面 */
 export function stage(m: Model, id: string, n: number) {
   const b = BUILDING[id], W = b.w - .16, H = b.d - .16, p = D(m), R = rng(id + n), g = m.part('ground', 'fine'); g.box(W, .035, H, 0, 0, 0, '#c9a988', { r: .012 }); for (let i = 0; i < b.w * b.d * 5; i++) g.ball(.05 + R() * .06, .014, .04 + R() * .05, (R() - .5) * (W - .2), .035, (R() - .5) * (H - .2), vary('#bd9a78', R, .12), { seg: 7 }); for (let i = 0; i < b.w * 3; i++) p.ico(.03 + R() * .03, (R() - .5) * W, .04, (R() - .5) * H, vary(C.stone, R, .15), { det: 0 });

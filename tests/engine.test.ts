@@ -1,6 +1,7 @@
 // Made by Claude — 規則引擎測試：主線不卡關、專注計時、扭蛋機率與保底、無限浮島
 import { describe, expect, it } from 'vitest';
-import { BUILDING, BUILDINGS } from '../src/data/buildings';
+import { BUILDING, BUILDINGS, buildMinutes } from '../src/data/buildings';
+import { SHRINES, lockedShrines } from '../src/data/shrines';
 import { CATS, POOL } from '../src/data/cats';
 import { DECORS } from '../src/data/decor';
 import { MAIN, SIDES } from '../src/data/quests';
@@ -62,9 +63,17 @@ describe('無限建設', () => {
   it('每種主題的景觀都保留中央空地', () => { for (const t of THEMES) for (let s = 1; s < 60; s++) { const c = scenery(t.id, s * 9973); expect(isleSpec(t.id, s * 9973).quests).toHaveLength(4); for (const x of c) for (let a = 0; a < x.w; a++) for (let b = 0; b < x.d; b++) { const X = x.x + a, Z = x.z + b; expect(X >= 2 && X < 10 && Z >= 2 && Z < 10).toBe(false); } } });
 });
 
+describe('神社與建造時間', () => {
+  it('四座神社依序送來藍圖，每座只送一次，蓋好要靠專注', () => {
+    const g = new Game(31), has = () => SHRINES.filter(d => g.s.bp[d.id]).map(d => d.id); expect(has()).toEqual([]); expect(lockedShrines(g.s)).toHaveLength(4); g.chapter(); expect(has()).toEqual(['inari', 'enmusubi']); g.isle(); expect(has()).toEqual(['inari', 'enmusubi', 'tenjin']); g.isle(); expect(has()).toEqual(['inari', 'enmusubi', 'tenjin', 'suijin']); expect(lockedShrines(g.s)).toHaveLength(0); expect(SHRINES.every(d => g.s.bp[d.id] === 1)).toBe(true);
+    g.s.mats = 9999; const p = autoSpot(g.s, 1, 'b', 'inari')!; expect(p).toBeTruthy(); g.do({ t: 'build', id: 'inari', isle: 1, ...p }); const b = g.s.bld.find(x => x.id === 'inari')!; expect(b.lv).toBe(0); expect(b.need).toBe(BUILDING.inari.minutes); expect(g.s.bp.inari).toBeUndefined(); g.focus(b.k, 60); expect(g.s.bld.find(x => x.k === b.k)!.lv).toBe(0); g.focus(b.k, 60); expect(g.s.bld.find(x => x.k === b.k)!.lv).toBe(1); g.do({ t: 'collect', k: 'all' }); expect(g.s.bp.inari).toBeUndefined();
+  });
+  it('以前就點亮過浮島的存檔，下一個動作就會補上藍圖', () => { const g = new Game(32); g.chapter(); g.isle(); for (const d of SHRINES) delete g.s.bp[d.id]; g.do({ t: 'collect', k: 'all' }); expect(['inari', 'enmusubi', 'tenjin'].every(id => g.s.bp[id] === 1)).toBe(true); });
+  it('越後期的建築蓋越久', () => { const line = ['station', 'machiya', 'taiyaki', 'fishstall', 'bookshop', 'sento', 'teahouse', 'shrine', 'pier', 'lighthouse', 'hotel'].map(id => BUILDING[id].minutes); for (let i = 1; i < line.length; i++) expect(line[i]).toBeGreaterThan(line[i - 1]); const S = SHRINES.map(d => BUILDING[d.id].minutes); expect(S).toEqual([...S].sort((a, b) => a - b)); for (const b of BUILDINGS.filter(b => b.theme)) { expect(b.minutes).toBeGreaterThan(BUILDING.lighthouse.minutes); expect(buildMinutes(b.id, 2)).toBe(b.minutes + 15); expect(buildMinutes(b.id, 40)).toBe(b.minutes + 90); } });
+});
 describe('資料與隱私', () => {
   it('參觀資料不含金幣、科目、專注紀錄', () => { const g = new Game(6); g.main(); g.do({ t: 'accept' }); g.focus(null, 25); const v = JSON.stringify(visitView(g.s)); for (const w of ['coins', 'stats', 'subject', '數學', 'focus', 'report', 'recent', 'exp"']) expect(v.includes(w), w).toBe(false); });
   it('匯入進度時，未來的開始時間會被修正', () => { const s = newSave(T0, 1); s.focus = { id: 'a', start: T0 + 1e9, dur: 25, target: null, subject: '', cat: null }; expect(importSave(s, T0).focus!.start).toBe(T0); expect(() => importSave({ v: 9 }, T0)).toThrow(); });
   it('裝飾價格跟專注賺的金幣平衡：湊齊一輪要三十小時左右，道路與小物仍買得起', () => { const min = (p: number) => p / 2.2, sum = DECORS.reduce((a, d) => a + d.price, 0); expect(min(sum) / 60).toBeGreaterThan(28); expect(min(sum) / 60).toBeLessThan(45); expect(Math.max(...DECORS.filter(d => d.cat === 'path').map(d => d.price))).toBeLessThanOrEqual(5); expect(Math.max(...DECORS.map(d => min(d.price)))).toBeLessThan(240); expect(DECORS.filter(d => min(d.price) <= 25).length).toBeGreaterThanOrEqual(12); });
-  it('所有建築、裝飾、配件資料齊全', () => { expect(BUILDINGS.length).toBe(18); expect(DECORS.length).toBeGreaterThan(30); expect(WEARS.filter(w => !w.festival).length).toBeGreaterThanOrEqual(10); expect(MAIN).toHaveLength(25); });
+  it('所有建築、裝飾、配件資料齊全', () => { expect(BUILDINGS.length).toBe(22); expect(DECORS.length).toBeGreaterThan(30); expect(WEARS.filter(w => !w.festival).length).toBeGreaterThanOrEqual(10); expect(MAIN).toHaveLength(25); });
 });
