@@ -4,7 +4,7 @@ import { MeshBVH } from 'three-mesh-bvh';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 export type V3 = [number, number, number];
-export interface G { p: number[]; n: number[]; c: number[]; i: number[]; j?: number[]; w?: number[] }
+export interface G { p: number[]; n: number[]; c: number[]; i: number[]; j?: number[]; w?: number[]; /** 貼圖座標 */ uv?: number[]; /** 表情變形 */ m?: { name: string; d: number[] }[]; /** 這個頂點要不要描線 */ ln?: number[] }
 export interface Xf { x?: number; y?: number; z?: number; rx?: number; ry?: number; rz?: number; s?: number; sx?: number; sy?: number; sz?: number }
 
 const D = Math.PI / 180;

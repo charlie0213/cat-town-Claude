@@ -51,7 +51,7 @@
 | `src/game/`、`src/ui/` | 畫面、互動與介面 |
 | `backend/`、`supabase/` | 雲端存檔、權限規則與後端函式 |
 | `tools/models/` | 產生全部 3D 模型的程式 |
-| `public/models/` | 433 個獨立 GLB 模型 |
+| `public/models/` | 430 個獨立 GLB 模型 |
 | `tests/` | 規則、十萬次抽獎機率、後端與權限測試 |
 
 新增一隻貓時，要同時新增牠的模型、小任務和專屬配件。

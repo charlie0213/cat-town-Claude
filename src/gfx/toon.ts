@@ -3,7 +3,7 @@ import * as THREE from 'three';
 
 const black = (() => { const t = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1); t.needsUpdate = true; return t; })();
 export const U = {
-  uTime: { value: 0 }, uNight: { value: 0 }, uSnow: { value: 0 }, uWind: { value: 1 }, uLine: { value: 1 },
+  uTime: { value: 0 }, /** 臉部寫進 alpha 的值：後製用來避開環境遮蔽，直接輸出圖片時設 1 */ uFaceA: { value: .1 }, uNight: { value: 0 }, uSnow: { value: 0 }, uWind: { value: 1 }, uLine: { value: 1 },
   /** 立體雜訊與細節強度（未產生雜訊時為 0，外觀退回單色） */
   uN3: { value: null as THREE.Texture | null }, uDet: { value: 0 },
   /** 日光方向、天頂與地平線顏色、地面反光：供反射與輪廓光使用 */
@@ -74,7 +74,7 @@ const FRAG_COLOR = `
     if (snow > .3) { gS = 0; gGloss = .12; gPow = 40.; gTrans = 0.; }
   #endif
 #elif defined(LIT)
-  gS = vColor.a > .5 ? 0 : int(vColor.a * 255. + .5);
+  gS = vColor.a > .5 ? 0 : int(vColor.a * 255. + .5); if (gS > 0) diffuseColor.a /= vColor.a;
   if (gS == 8) { gGloss = .1; gPow = 22.; gFres = .05; } else if (gS == 9) { gGloss = .5; gPow = 46.; } else if (gS == 10) { float f = texture(uN3, vWP * 9.).a; diffuseColor.rgb *= 1. + (f - .5) * .1 * uDet; } else if (gS == 11) { gGloss = .16; gPow = 12.; gFres = .06; } else if (gS == 6) { gGloss = 1.; gPow = 36.; gFres = .6; gF0 = diffuseColor.rgb; }
 #endif
 `;
@@ -101,10 +101,10 @@ void RE_Direct_Toon(const in IncidentLight directLight, const in vec3 geometryPo
   reflectedLight.directDiffuse += r * C * BRDF_Lambert(material.diffuseColor);
   if (gTrans > 0.) reflectedLight.directDiffuse += C * BRDF_Lambert(material.diffuseColor) * vec3(1.15, 1.05, .62) * gTrans * (max(-nl, 0.) * .55 + pow(max(dot(-V, L), 0.), 3.) * .8);
   vec3 H = normalize(L + V);
-  if (gS == 9) { vec3 dn = (viewMatrix * vec4(0., -1., 0., 0.)).xyz, T = normalize(dn - geometryNormal * dot(dn, geometryNormal) + 1e-4); float th = dot(T, normalize(H + geometryNormal * .25)), a = pow(sqrt(max(0., 1. - th * th)), 70.), b = pow(sqrt(max(0., 1. - pow(th + .12, 2.))), 24.); gSpec += C * (a * .2 + b * .07 * material.diffuseColor * 3.) * smoothstep(-.1, .4, nl); }
+  if (gS == 9) { vec3 dn = (viewMatrix * vec4(0., -1., 0., 0.)).xyz, T = normalize(dn - geometryNormal * dot(dn, geometryNormal) + 1e-4); float th = dot(T, normalize(H + geometryNormal * .25)), a = pow(sqrt(max(0., 1. - th * th)), 70.), b = pow(sqrt(max(0., 1. - pow(th + .12, 2.))), 24.); vec3 hc = material.diffuseColor; gSpec += C * (a * .1 * (hc * 2.6 + .12) + b * .09 * hc * 2.2) * smoothstep(-.1, .4, nl); }
   else if (gGloss > 0.) gSpec += C * pow(max(dot(geometryNormal, H), 0.), gPow) * (gPow + 8.) * .0133 * gGloss * smoothstep(0., .2, nl) * mix(vec3(1.), gF0 * 3., step(.3, gF0.r));
 }
-void RE_IndirectDiffuse_Toon(const in vec3 irradiance, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in ToonMaterial material, inout ReflectedLight reflectedLight) { reflectedLight.indirectDiffuse += irradiance * BRDF_Lambert(material.diffuseColor); }
+void RE_IndirectDiffuse_Toon(const in vec3 irradiance, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in ToonMaterial material, inout ReflectedLight reflectedLight) { reflectedLight.indirectDiffuse += irradiance * (gS == 8 ? vec3(1.2, 1.03, .96) : vec3(1.)) * BRDF_Lambert(material.diffuseColor); }
 #define RE_Direct RE_Direct_Toon
 #define RE_IndirectDiffuse RE_IndirectDiffuse_Toon
 `;
@@ -128,16 +128,22 @@ function patch(m: THREE.Material, town: boolean) {
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U, { uBases: { value: BASES } });
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;\n' + (town ? VERT_HEAD : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (town ? VERT_BODY.replace('OBJN', 'objectNormal') : '')).replace('#include <project_vertex>', '#include <project_vertex>\n' + VERT_WP);
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG_COMMON + (town ? FRAG_HEAD : '')).replace('#include <color_fragment>', '#include <color_fragment>\n' + FRAG_COLOR).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + FRAG_NORMAL).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + FRAG_EMIS).replace('#include <lights_toon_pars_fragment>', LIGHTS).replace('#include <aomap_fragment>', '#include <aomap_fragment>\n' + AFTER);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uFaceA;\n' + FRAG_COMMON + (town ? FRAG_HEAD : '')).replace('#include <opaque_fragment>', '#include <opaque_fragment>\n#ifdef FACE\n gl_FragColor.a = uFaceA;\n#endif').replace('#include <color_fragment>', '#include <color_fragment>\n' + FRAG_COLOR).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + FRAG_NORMAL).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + FRAG_EMIS).replace('#include <lights_toon_pars_fragment>', LIGHTS).replace('#include <aomap_fragment>', '#include <aomap_fragment>\n' + AFTER);
   };
   m.customProgramCacheKey = () => 'lit' + (town ? 'T' : 'C'); return m;
 }
 const mats = new Map<string, THREE.Material>();
+/** 人物貼圖：臉、身體、五官、髮絲。皮膚與頭髮是中性色，實際顏色由頂點顏色決定 */
+const TEX = ['face', 'body', 'feat', 'hair'] as const; const tex = new Map<string, THREE.Texture>(); let texP: Promise<void> | null = null;
+export const charTex = () => texP ??= Promise.all(TEX.map(async n => { const go = (k: number): Promise<THREE.Texture> => new THREE.TextureLoader().loadAsync(`${(import.meta as any).env?.BASE_URL ?? '/'}models/humans/tex-${n}-Claude.webp`).catch(e => k ? new Promise<void>(r => setTimeout(r, 900)).then(() => go(k - 1)) : Promise.reject(e)); const t = await go(3); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; tex.set(n, t); })).then(() => { }, e => { texP = null; throw e; });
+/** 貼圖本身的平均亮度，染色時除回去 */
+const HAIR_K = .62, SKIN_K = .84;
 /** 角色用材質 */
 export function charMat(kind = 'cat'): THREE.Material {
   const k = 'c:' + kind; let m = mats.get(k); if (m) return m; const o: THREE.MeshToonMaterialParameters = { vertexColors: true };
+  if (kind === 'skinb' || kind === 'skinf') Object.assign(o, { map: tex.get(kind === 'skinf' ? 'face' : 'body'), color: new THREE.Color().setScalar(1 / SKIN_K) }); if (kind === 'hair') Object.assign(o, { map: tex.get('hair'), color: new THREE.Color().setScalar(1 / HAIR_K), alphaTest: .42, side: THREE.FrontSide }); if (kind === 'feat') Object.assign(o, { map: tex.get('feat'), transparent: true, alphaTest: .03 });
   if (kind === 'glass') Object.assign(o, { transparent: true, opacity: .62, depthWrite: true, emissive: new THREE.Color('#6d8fb0'), emissiveIntensity: .35 }); if (kind === 'glow') Object.assign(o, { emissive: new THREE.Color('#ffffff'), emissiveIntensity: .0 }); if (kind === 'gold') Object.assign(o, { emissive: new THREE.Color('#a8660c'), emissiveIntensity: .22 });
-  m = kind === 'glow' ? new THREE.MeshBasicMaterial({ vertexColors: true }) : patch(new THREE.MeshToonMaterial(o), false); mats.set(k, m); return m;
+  m = kind === 'glow' ? new THREE.MeshBasicMaterial({ vertexColors: true }) : patch(new THREE.MeshToonMaterial(o), false); if (kind === 'skinf') m.defines!.FACE = 1; mats.set(k, m); return m;
 }
 /** 小鎮物件用材質（含四季換色、積雪、夜燈、布簾擺動） */
 export function townMat(kind: 'solid' | 'water' | 'glass' = 'solid'): THREE.Material {

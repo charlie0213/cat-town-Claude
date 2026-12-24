@@ -23,7 +23,7 @@ export const rotF = (f: F, c: V3, rx: number, ry: number, rz: number): F => {
 };
 
 export interface Prim { bone: string; f: F; k: number }
-export interface Surf { p: number[]; n: number[]; t: number[]; tc: number[] }
+export interface Surf { p: number[]; n: number[]; t: number[]; tc: number[]; /** 模擬後的位置與法線；花色仍依攤平時的位置上色 */ dp?: number[]; dn?: number[] }
 
 export const grad = (f: F, x: number, y: number, z: number, e = .01): V3 => { const a = f(x + e, y, z) - f(x - e, y, z), b = f(x, y + e, z) - f(x, y - e, z), c = f(x, y, z + e) - f(x, y, z - e), l = hypot(a, b, c) || 1; return [a / l, b / l, c / l]; };
 
@@ -57,7 +57,7 @@ export function paint(s: Surf, base: string, layers: Paint[]): { s: Surf; cols: 
   for (const L of layers) {
     const ci = cols.length; cols.push(L.c); const val: number[] = []; for (let k = 0; k < s.p.length; k += 3) { let q = L.f(s.p[k], s.p[k + 1], s.p[k + 2]); if (abs(q) < .012) q = q < 0 ? -.012 : .012; val.push(q); }
     const t: number[] = [], tc: number[] = []; const cut = new Map<string, number>();
-    const mid = (a: number, b: number) => { const k = a < b ? a + '_' + b : b + '_' + a; let v = cut.get(k); if (v === undefined) { const u = val[a] / (val[a] - val[b]); v = s.p.length / 3; cut.set(k, v); const n = [0, 1, 2].map(i => s.n[a * 3 + i] * (1 - u) + s.n[b * 3 + i] * u), l = hypot(n[0], n[1], n[2]) || 1; for (let i = 0; i < 3; i++) { s.p.push(s.p[a * 3 + i] * (1 - u) + s.p[b * 3 + i] * u); s.n.push(n[i] / l); } val.push(0); } return v; };
+    const mid = (a: number, b: number) => { const k = a < b ? a + '_' + b : b + '_' + a; let v = cut.get(k); if (v === undefined) { const u = val[a] / (val[a] - val[b]); v = s.p.length / 3; cut.set(k, v); const n = [0, 1, 2].map(i => s.n[a * 3 + i] * (1 - u) + s.n[b * 3 + i] * u), l = hypot(n[0], n[1], n[2]) || 1; for (let i = 0; i < 3; i++) { s.p.push(s.p[a * 3 + i] * (1 - u) + s.p[b * 3 + i] * u); s.n.push(n[i] / l); } if (s.dp) { const m = [0, 1, 2].map(i => s.dn![a * 3 + i] * (1 - u) + s.dn![b * 3 + i] * u), q = hypot(m[0], m[1], m[2]) || 1; for (let i = 0; i < 3; i++) { s.dp.push(s.dp[a * 3 + i] * (1 - u) + s.dp[b * 3 + i] * u); s.dn!.push(m[i] / q); } } val.push(0); } return v; };
     for (let q = 0; q < s.t.length; q += 3) {
       const tri = [s.t[q], s.t[q + 1], s.t[q + 2]], c0 = s.tc[q / 3], inn = tri.map(v => val[v] < 0), n = +inn[0] + +inn[1] + +inn[2];
       if (n === 0) { t.push(...tri); tc.push(c0); continue; } if (n === 3) { t.push(...tri); tc.push(ci); continue; }
@@ -77,7 +77,7 @@ export function toG(s: Surf, cols: string[], soft: Soft[] = [], keep?: (tri: num
     if (keep && !keep([s.t[q], s.t[q + 1], s.t[q + 2]])) continue; const ci = s.tc[q / 3];
     for (let k = 0; k < 3; k++) {
       const v = s.t[q + k], key = v * 64 + ci; let id = map.get(key);
-      if (id === undefined) { id = g.p.length / 3; map.set(key, id); const x = s.p[v * 3], y = s.p[v * 3 + 1], z = s.p[v * 3 + 2]; g.p.push(x, y, z); g.n.push(s.n[v * 3], s.n[v * 3 + 1], s.n[v * 3 + 2]); const c = [...lc[ci]]; soft.forEach((q2, i) => { const a = max(0, min(1, q2.a(x, y, z))); for (let u = 0; u < 3; u++) c[u] += (sc[i][u] - c[u]) * a; }); g.c.push(c[0], c[1], c[2]); }
+      if (id === undefined) { id = g.p.length / 3; map.set(key, id); const x = s.p[v * 3], y = s.p[v * 3 + 1], z = s.p[v * 3 + 2]; const P = s.dp ?? s.p, N = s.dn ?? s.n; g.p.push(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]); g.n.push(N[v * 3], N[v * 3 + 1], N[v * 3 + 2]); const c = [...lc[ci]]; soft.forEach((q2, i) => { const a = max(0, min(1, q2.a(x, y, z))); for (let u = 0; u < 3; u++) c[u] += (sc[i][u] - c[u]) * a; }); g.c.push(c[0], c[1], c[2]); }
       g.i.push(id);
     }
   }

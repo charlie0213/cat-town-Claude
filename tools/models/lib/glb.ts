@@ -12,7 +12,7 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 export interface Entry { id: string; file: string; label: string; kind: string; parts: string[]; clips: string[]; tris: number; kb: number; extras?: Record<string, unknown> }
 
 export interface MatDef { rough?: number; metal?: number; emis?: V3; alpha?: number }
-export const MATS: Record<string, MatDef> = { body: { rough: .85 }, foliage: { rough: .9 }, grass: { rough: .95 }, water: { rough: .15, alpha: .82 }, light: { rough: .6, emis: [1, .72, .36] }, window: { rough: .5, emis: [1, .78, .45] }, noren: { rough: .95 }, gold: { rough: .28, metal: .75 }, glass: { rough: .08, alpha: .45 }, glow: { rough: .6, emis: [1, 1, 1] }, cat: { rough: .82 }, fine: { rough: .9 }, skin: { rough: .85 }, hair: { rough: .7 }, eye: { rough: .18 } };
+export const MATS: Record<string, MatDef> = { body: { rough: .85 }, foliage: { rough: .9 }, grass: { rough: .95 }, water: { rough: .15, alpha: .82 }, light: { rough: .6, emis: [1, .72, .36] }, window: { rough: .5, emis: [1, .78, .45] }, noren: { rough: .95 }, gold: { rough: .28, metal: .75 }, glass: { rough: .08, alpha: .45 }, glow: { rough: .6, emis: [1, 1, 1] }, cat: { rough: .82 }, fine: { rough: .9 }, skin: { rough: .85 }, skinb: { rough: .85 }, skinf: { rough: .85 }, feat: { rough: .6 }, hair: { rough: .7 }, eye: { rough: .18 } };
 
 function material(doc: Document, name: string) {
   const f = doc.getRoot().listMaterials().find(m => m.getName() === name); if (f) return f; const d = MATS[name] ?? MATS.body; const m = doc.createMaterial(name).setRoughnessFactor(d.rough ?? .85).setMetallicFactor(d.metal ?? 0);
@@ -24,10 +24,12 @@ function trimBits(a: Float32Array, bits: number) { const u = new Uint32Array(a.b
 export const Q = 2048;
 function prim(doc: Document, g: G, mat: string, pivot: V3 = [0, 0, 0], quant = false) {
   const buf = doc.getRoot().listBuffers()[0] ?? doc.createBuffer(); const n = g.p.length / 3; const skinned = !!g.j; const pos = new Float32Array(n * 3); for (let k = 0; k < n * 3; k++) pos[k] = g.p[k] - pivot[k % 3]; trimBits(pos, skinned ? 10 : 11);
-  const nor = new Int8Array(n * 4), col = new Uint8Array(n * 4); for (let k = 0; k < n; k++) { for (let a = 0; a < 3; a++) { nor[k * 4 + a] = Math.round(Math.max(-1, Math.min(1, g.n[k * 3 + a])) * 127); col[k * 4 + a] = Math.round(Math.max(0, Math.min(1, g.c[k * 3 + a])) * 255); } col[k * 4 + 3] = 255; }
+  const nor = new Int8Array(n * 4), col = new Uint8Array(n * 4); for (let k = 0; k < n; k++) { for (let a = 0; a < 3; a++) { nor[k * 4 + a] = Math.round(Math.max(-1, Math.min(1, g.n[k * 3 + a])) * 127); col[k * 4 + a] = Math.round(Math.max(0, Math.min(1, g.c[k * 3 + a])) * 255); } col[k * 4 + 3] = g.ln && !g.ln[k] ? 0 : 255; }
   const nor3 = new Int8Array(n * 3); for (let k = 0; k < n; k++) for (let a = 0; a < 3; a++) nor3[k * 3 + a] = nor[k * 4 + a];
   const p = doc.createPrimitive().setMaterial(material(doc, mat)).setIndices(doc.createAccessor().setType('SCALAR').setArray(n > 65535 ? new Uint32Array(g.i) : new Uint16Array(g.i)).setBuffer(buf)).setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(quant ? new Int16Array(Array.from(pos, v => Math.round(v * Q))) : pos).setBuffer(buf)).setAttribute('NORMAL', doc.createAccessor().setType('VEC3').setArray(nor3).setNormalized(true).setBuffer(buf)).setAttribute('COLOR_0', doc.createAccessor().setType('VEC4').setArray(col).setNormalized(true).setBuffer(buf));
   if (skinned) { const w = new Uint8Array(n * 4); for (let k = 0; k < n; k++) { let s = 0; for (let a = 1; a < 4; a++) { w[k * 4 + a] = Math.round(g.w![k * 4 + a] * 255); s += w[k * 4 + a]; } w[k * 4] = 255 - s; } p.setAttribute('JOINTS_0', doc.createAccessor().setType('VEC4').setArray(new Uint8Array(g.j!)).setBuffer(buf)).setAttribute('WEIGHTS_0', doc.createAccessor().setType('VEC4').setArray(w).setNormalized(true).setBuffer(buf)); }
+  if (g.uv) p.setAttribute('TEXCOORD_0', doc.createAccessor().setType('VEC2').setArray(new Uint16Array(g.uv.map(v => Math.round(Math.max(0, Math.min(1, v)) * 65535)))).setNormalized(true).setBuffer(buf));
+  if (g.m) { for (const t of g.m) p.addTarget(doc.createPrimitiveTarget(t.name).setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(trimBits(new Float32Array(t.d), 10)).setBuffer(buf))); p.setExtras({ morphs: g.m.map(t => t.name) }); }
   return p;
 }
 
@@ -36,6 +38,11 @@ export function simplify(g: G, ratio: number, err = .04): G {
   const target = Math.max(36, Math.floor(g.i.length * ratio / 3) * 3); if (g.i.length <= target) return g; const pos = new Float32Array(g.p), att = new Float32Array(g.p.length * 2); for (let k = 0; k < g.p.length / 3; k++) for (let a = 0; a < 3; a++) { att[k * 6 + a] = g.c[k * 3 + a]; att[k * 6 + 3 + a] = g.n[k * 3 + a]; }
   let [idx] = MeshoptSimplifier.simplifyWithAttributes(new Uint32Array(g.i), pos, 3, att, 6, [.6, .6, .6, .15, .15, .15], null, target, err, ['Permissive' as any]); if (idx.length > target * 1.7 && !g.j) { const r = MeshoptSimplifier.simplifySloppy(new Uint32Array(g.i), pos, 3, null, target, err * 2.5); if (r[0].length > 30) idx = r[0]; }
   const o = emptyG(); if (g.j) { o.j = []; o.w = []; } const map = new Map<number, number>(); for (const v of idx) { let id = map.get(v); if (id === undefined) { id = o.p.length / 3; map.set(v, id); for (let a = 0; a < 3; a++) { o.p.push(g.p[v * 3 + a]); o.n.push(g.n[v * 3 + a]); o.c.push(g.c[v * 3 + a]); } if (g.j) for (let a = 0; a < 4; a++) { o.j!.push(g.j[v * 4 + a]); o.w!.push(g.w![v * 4 + a]); } } o.i.push(id); } return o;
+}
+/** 保留顏色交界與輪廓的減面：先做細、再把平坦處合併 */
+export function slim(g: G, ratio: number, err: number): G {
+  const n = g.p.length / 3, at = new Float32Array(n * 6); for (let k = 0; k < n; k++) for (let a = 0; a < 3; a++) { at[k * 6 + a] = g.c[k * 3 + a]; at[k * 6 + 3 + a] = g.n[k * 3 + a]; } const [ix] = MeshoptSimplifier.simplifyWithAttributes(new Uint32Array(g.i), new Float32Array(g.p), 3, at, 6, [1.2, 1.2, 1.2, .22, .22, .22], null, Math.floor(g.i.length * ratio / 3) * 3, err, ['ErrorAbsolute']);
+  const o: G = { ...emptyG(), j: g.j && [], w: g.w && [] }, map = new Map<number, number>(); for (const v of ix) { let d = map.get(v); if (d === undefined) { d = o.p.length / 3; map.set(v, d); for (let a = 0; a < 3; a++) { o.p.push(g.p[v * 3 + a]); o.n.push(g.n[v * 3 + a]); o.c.push(g.c[v * 3 + a]); } if (g.j) for (let a = 0; a < 4; a++) { o.j!.push(g.j[v * 4 + a]); o.w!.push(g.w![v * 4 + a]); } } o.i.push(d); } return o;
 }
 /** 樹葉的遠景：不壓成球，而是留下部分葉片並放大，內層團塊另外簡化 */
 export function thinLeaves(g: G, ratio: number): G {
@@ -77,13 +84,13 @@ export function addClips(doc: Document, nodes: Map<string, Node>, clips: ClipDef
   }
 }
 /** 有骨架的角色或合身配件 */
-export async function writeSkinned(id: string, label: string, kind: string, dir: string, bones: Bone[], parts: SkinPart[], o: { scale: number; clips?: ClipDef[]; extras?: Record<string, unknown>; lod?: number; /** 逐部件的遠景模型（換裝時才能分開組合） */ lodParts?: number; ao?: number; aoDist?: number; ground?: boolean }): Promise<Entry> {
+export async function writeSkinned(id: string, label: string, kind: string, dir: string, bones: Bone[], parts: SkinPart[], o: { scale: number; clips?: ClipDef[]; extras?: Record<string, unknown>; lod?: number; /** 逐部件的遠景模型（換裝時才能分開組合） */ lodParts?: number; ao?: number; aoDist?: number; ground?: boolean; /** 遠景改用頂點顏色：把貼圖顏色抄到頂點上 */ bake?: (p: SkinPart) => { g: G; mat: string } }): Promise<Entry> {
   const live = parts.filter(p => p.g.i.length); bakeAO(live.filter(p => p.mat !== 'glow' && p.name !== 'skin-head' && p.name !== 'face').map(p => p.g), { dist: o.aoDist ?? 1.6, power: o.ao ?? .5, ground: o.ground ?? false, tint: [.62, .5, .56] }); const doc = new Document(); const buf = doc.createBuffer(); const top = doc.createNode(id); const sc = doc.createScene(id).addChild(top); doc.getRoot().setDefaultScene(sc); if (o.extras) top.setExtras(o.extras);
   const { nodes, root } = addSkeleton(doc, bones, o.scale); top.addChild(root); const ibm = new Float32Array(bones.length * 16); bones.forEach((b, i) => { new THREE.Matrix4().makeTranslation(-b.pos[0] * o.scale, -b.pos[1] * o.scale, -b.pos[2] * o.scale).toArray(ibm, i * 16); });
-  const skinN = doc.createSkin(id).setSkeleton(root).setInverseBindMatrices(doc.createAccessor().setType('MAT4').setArray(ibm).setBuffer(buf)); for (const b of bones) skinN.addJoint(nodes.get(b.name)!); let tris = 0; const sg = (g: G): G => ({ ...g, p: g.p.map(v => v * o.scale) });
-  for (const p of live) { top.addChild(doc.createNode(p.name).setMesh(doc.createMesh(p.name).addPrimitive(prim(doc, sg(p.g), p.mat))).setSkin(skinN)); tris += p.g.i.length / 3; }
+  const skinN = doc.createSkin(id).setSkeleton(root).setInverseBindMatrices(doc.createAccessor().setType('MAT4').setArray(ibm).setBuffer(buf)); for (const b of bones) skinN.addJoint(nodes.get(b.name)!); let tris = 0; const sg = (g: G): G => ({ ...g, p: g.p.map(v => v * o.scale), m: g.m?.map(t => ({ name: t.name, d: t.d.map(v => v * o.scale) })) });
+  for (const p of live) { const me = doc.createMesh(p.name).addPrimitive(prim(doc, sg(p.g), p.mat)); if (p.g.m) me.setExtras({ targetNames: p.g.m.map(t => t.name) }).setWeights(p.g.m.map(() => 0)); top.addChild(doc.createNode(p.name).setMesh(me).setSkin(skinN)); tris += p.g.i.length / 3; }
   if (o.lod) { const opaque = live.filter(p => p.mat !== 'glass'); if (opaque.length) { const l = simplify(mergeG(opaque.map(p => sg(p.g))), o.lod, .06); top.addChild(doc.createNode('LOD1').setMesh(doc.createMesh('LOD1').addPrimitive(prim(doc, l, 'cat'))).setSkin(skinN)); } }
-  if (o.lodParts) for (const p of live) { const n = p.g.i.length / 3, l = n < 90 ? sg(p.g) : simplify(sg(p.g), Math.max(o.lodParts, 70 / n), .05); top.addChild(doc.createNode('LOD~' + p.name).setMesh(doc.createMesh('LOD~' + p.name).addPrimitive(prim(doc, l, p.mat))).setSkin(skinN)); }
+  if (o.lodParts) for (const q of live) { const p = o.bake ? { ...q, ...o.bake(q) } : q; if (!p.g.i.length) continue; const n = p.g.i.length / 3, l = n < 90 ? sg(p.g) : simplify(sg(p.g), Math.max(o.lodParts, 70 / n), .05); top.addChild(doc.createNode('LOD~' + p.name).setMesh(doc.createMesh('LOD~' + p.name).addPrimitive(prim(doc, l, p.mat))).setSkin(skinN)); }
   if (o.clips) addClips(doc, nodes, o.clips, o.scale); const file = `${dir}/${id}-Claude.glb`; const kb = await save(doc, file); return { id, file, label, kind, parts: live.map(p => p.name), clips: (o.clips ?? []).map(c => c.name), tris, kb: Math.round(kb * 10) / 10, extras: o.extras };
 }
 /** 只有骨架與動作的檔案（共用動作庫） */
