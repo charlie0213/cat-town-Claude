@@ -11,7 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="貓咪小鎮">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- 狀態列透明，畫面延伸到時間後面；iOS 只在加入主畫面時讀取，改動後要重新加入。底部少算的高度由下面的 100vh 與 src/ui/fit.ts 補上 -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- iPhone 從主畫面開啟時，只有在第一次排版前就把根元素設成 100vh，iOS 才會把視窗撐滿整個螢幕（太晚設定無效） -->
 <style>html, body { height: 100%; } @media (display-mode: standalone), (display-mode: fullscreen) { html, body { height: 100vh; } } html.app, html.app body { height: 100vh; }</style>
 <script>if (navigator.standalone) document.documentElement.className = 'app';</script>
