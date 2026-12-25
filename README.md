@@ -56,7 +56,7 @@
 | `src/game/`、`src/ui/` | 畫面、互動與介面 |
 | `backend/`、`cloudflare/` | 登入、雲端存檔、權限規則與後端部署設定 |
 | `tools/models/` | 產生全部 3D 模型的程式 |
-| `public/models/` | 719 個獨立 GLB 模型 |
+| `public/models/` | 720 個獨立 GLB 模型 |
 | `tests/` | 規則、十萬次抽獎機率、室內碰撞、後端與權限測試 |
 
 新增一隻貓時，要同時新增牠的模型、小任務和專屬配件。
