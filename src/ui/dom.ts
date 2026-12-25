@@ -9,6 +9,7 @@ export const $ = (s: string, r: ParentNode = document) => r.querySelector(s) as 
 
 /** 自製圖示：圓潤線條，貓掌、魚、鈴鐺等主題 */
 const I: Record<string, string> = {
+  train: '<path d="M7.4 3.200h9.200a3.200 3.200 0 0 1 3.200 3.200v8.400a3 3 0 0 1-3 3H7.200a3 3 0 0 1-3-3V6.400a3.200 3.200 0 0 1 3.200-3.200z"/><path class="l" d="M4.600 11.200h14.800M12 5.800v5"/><circle class="k" cx="8" cy="14.500" r="1.200"/><circle class="k" cx="16" cy="14.500" r="1.200"/><path class="t" d="M8 18.200 6 21M16 18.200 18 21"/>',
   paw: '<ellipse cx="12" cy="15.4" rx="5" ry="4.2"/><ellipse cx="5.6" cy="10.6" rx="1.9" ry="2.5"/><ellipse cx="9.6" cy="7.2" rx="1.9" ry="2.7"/><ellipse cx="14.4" cy="7.2" rx="1.9" ry="2.7"/><ellipse cx="18.4" cy="10.6" rx="1.9" ry="2.5"/>',
   bell: '<path d="M12 3.2a6.6 6.6 0 0 1 6.6 6.6c0 4 1.6 5.4 1.9 6.3.2.6-.2 1.2-.9 1.2H4.4c-.7 0-1.1-.6-.9-1.2.3-.9 1.9-2.3 1.9-6.3A6.6 6.6 0 0 1 12 3.2z"/><circle cx="12" cy="20" r="1.8"/>',
   fish: '<path d="M3 12c3-5 9-6.4 13.2-2.6L21 6.4c-.9 3.6-.9 7.6 0 11.2l-4.8-3C12 18.4 6 17 3 12z"/><circle class="k" cx="8" cy="11" r="1.1"/>',

@@ -31,10 +31,11 @@ function bedsOf(s: Save, isle: number): Bed[] {
   else { const I = s.isles[isle], [k, n] = KIND[I.theme] ?? [['sakura'], 2], sc = scenery(I.theme as ThemeId, I.seed), A = { x: 0, z: 0, w: THEME_SIZE, d: THEME_SIZE }, bad: Bad = (x, z) => (z > THEME_SIZE - 2.4 && Math.abs(x - THEME_SIZE / 2) < 2) || sc.some(c => x > c.x - .5 && x < c.x + c.w + .5 && z > c.z - .5 && z < c.z + c.d + .5); beds.push({ A, bad, l: plan('i' + isle, I.theme, A, n, k, I.seed + 3, bad) }); }
   return beds;
 }
-const born = (s: Save, key: string) => { const i = treeIsle(s, key); return i === null ? undefined : bedsOf(s, i).flatMap(b => b.l).find(t => t.k === key); };
+export const born = (s: Save, key: string) => { const i = treeIsle(s, key); return i === null ? undefined : bedsOf(s, i).flatMap(b => b.l).find(t => t.k === key); };
 /** 收在倉庫裡的樹 */
-export const stored = (s: Save): Wild[] => Object.entries(s.trees ?? {}).flatMap(([k, p]) => { const t = p === 0 ? born(s, k) : undefined; return t ? [{ ...t, x: -99, z: -99, off: true }] : []; });
+export const stored = (s: Save): Wild[] => (s.rv ?? 1) >= 2 ? [] : Object.entries(s.trees ?? {}).flatMap(([k, p]) => { const t = p === 0 ? born(s, k) : undefined; return t ? [{ ...t, x: -99, z: -99, off: true }] : []; });
 export function wild(s: Save, isle: number): Wild[] {
+  /* 新規則：樹都是玩家自己買來種的 */ if ((s.rv ?? 1) >= 2) return [];
   const beds = bedsOf(s, isle);
   const B = s.bld.filter(b => b.isle === isle && !b.st).map(b => { const [w, d] = sizeOf('b', b.id, b.r), [cx, cz] = center(b, 'b'); return { x: b.x, z: b.z, w, d, cx, cz, ry: b.r * Math.PI / 2 }; });
   const D = s.dec.filter(e => e.isle === isle).map(e => { const [x, z] = center(e, 'd'); return { x, z, id: e.id, ry: e.r * Math.PI / 2, r: e.id.startsWith('path-') ? .72 : e.id === 'pond' || e.id === 'torii' || e.id === 'gacha' ? 1.5 : 1 }; });

@@ -1,6 +1,7 @@
 // Made by Claude — 產生開發用示範進度（只在 MAKE_SAVES=1 時執行）
 import { it } from 'vitest'; import fs from 'node:fs';
-import { CATS } from '../src/data/cats'; import { BUILDINGS } from '../src/data/buildings'; import { DECORS } from '../src/data/decor'; import { autoSpot, canPlace } from '../src/engine/state'; import { Game } from './sim';
+import { CATS } from '../src/data/cats'; import { BUILDINGS } from '../src/data/buildings'; import { DECORS as ALL } from '../src/data/decor'; import { autoSpot, canPlace } from '../src/engine/state'; import { Game } from './sim';
+/** 示範進度不放列車限定品 */ const DECORS = ALL.filter(d => !d.train);
 it.runIf(process.env.MAKE_SAVES)('示範進度', () => {
   const out = (n: string, g: Game) => { fs.mkdirSync('public/models/dev', { recursive: true }); g.s.intro = true; g.s.name = '小夏'; for (const k of ['f1', ...(g.s.gacha.on ? ['gacha'] : [])]) g.s.tut.push(k); fs.writeFileSync('public/models/dev/save-' + n + '.json', JSON.stringify(g.s)); };
   const PAST = Date.UTC(2026, 10, 1, 2); for (const n of [5, 10, 15, 19, 20]) { const g = new Game(6, PAST); for (let i = 0; i < n; i++) g.main(); out('ch' + n, g); } // 各街區開頭，給章節測試用

@@ -19,7 +19,7 @@ export async function handle(e: Env, uid: string, body: any): Promise<any> {
     case 'act': {
       const items = body.items as { a: string; t: Act }[]; if (!Array.isArray(items) || !items.length || items.length > 30 || items.some(i => typeof i?.a !== 'string' || i.a.length > 64 || typeof i.t !== 'object' || typeof i.t?.t !== 'string')) throw new Reject(400, '動作格式不正確');
       for (let tries = 0; tries < 6; tries++) {
-        const row = await own(), now = e.now(); let s = row.data, dirty = false; const results = items.map(i => { try { const o = applyOnce(s, i.a, i.t, { now, rng: e.rng }); if (!o.dup) { s = o.s; dirty = true; } return { r: o.r }; } catch (x) { if (!(x instanceof RuleError)) e.log?.(x); return { err: x instanceof RuleError ? x.message : '這個動作沒有成功' }; } });
+        const row = await own(), now = e.now(); let s = row.data, dirty = false; const results = items.map(i => { try { const o = applyOnce(s, i.a, i.t, { now, rng: e.rng, up: true }); if (!o.dup) { s = o.s; dirty = true; } return { r: o.r }; } catch (x) { if (!(x instanceof RuleError)) e.log?.(x); return { err: x instanceof RuleError ? x.message : '這個動作沒有成功' }; } });
         const ver = dirty ? await commit(row.ver, s) : row.ver; if (ver !== null) return { save: s, ver, now, results };
       } throw new Reject(409, '另一台裝置正在存檔，請再試一次');
     }

@@ -4,7 +4,9 @@ import { hides, stored, wild } from '../src/world/wild';
 import { Save, center, newSave } from '../src/engine/state';
 import { applyAction, importSave, visitView } from '../src/engine/rules';
 import { gravel } from '../src/world/road';
-const T0 = 1793498460000, base = newSave(T0, 1);
+/** 還沒換成新規則的舊存檔：空地會自己長樹 */
+const old = (s: Save): Save => { const o = { ...s, dec: [{ k: 1, id: 'sakura', isle: 0, x: 0, z: 0, r: 0, p: 0 }, ...s.dec, { k: 3, id: 'pine', isle: 0, x: 7, z: 0, r: 1, p: 0 }] }; delete o.rv; return o; };
+const T0 = 1793498460000, base = old(newSave(T0, 1));
 const bld = (k: number, id: string, x: number, z: number) => ({ k, id, isle: 0, x, z, r: 0, lv: 1, need: 0, got: 0, t: T0 });
 describe('碎石路', () => {
   it('開口一定對著相鄰的路，封住的邊沒有路；單獨一塊照玩家的方向', () => {

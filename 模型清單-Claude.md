@@ -15,8 +15,8 @@
 | 人物 | 21 | 7.7 MB |
 | 建築 | 198 | 103.9 MB |
 | 室內 | 192 | 20.5 MB |
-| 裝飾、植物、地形、交通工具、扭蛋機與任務道具 | 151 | 24.1 MB |
-| 合計 | 675 | 181.4 MB |
+| 裝飾、植物、地形、交通工具、扭蛋機與任務道具 | 182 | 33.8 MB |
+| 合計 | 706 | 191.1 MB |
 
 ## 貓咪（52 個）
 
@@ -579,7 +579,7 @@
 | 矮書櫃 | `rooms/in-low-bookcase-Claude.glb` | details, gold, light_a | — | 5,640 | 37 KB |
 | 天球儀 | `rooms/in-star-globe-Claude.glb` | details, gold | — | 5,636 | 41 KB |
 
-## 裝飾、植物、地形、交通工具、扭蛋機與任務道具（151 個）
+## 裝飾、植物、地形、交通工具、扭蛋機與任務道具（182 個）
 
 | 名稱 | 檔案 | 部件 | 動作 | 三角形 | 大小 |
 | --- | --- | --- | --- | ---: | ---: |
@@ -596,6 +596,10 @@
 | 楓樹 | `town/maple-Claude.glb` | details, crown | — | 30,290 | 486 KB |
 | 松樹 | `town/pine-Claude.glb` | details, crown | — | 22,014 | 309 KB |
 | 竹叢 | `town/bamboo-Claude.glb` | details, fine, crown | — | 19,088 | 217 KB |
+| 櫻花樹・二 | `town/tree-sakura-b-Claude.glb` | details, crown | — | 44,460 | 779 KB |
+| 楓樹・二 | `town/tree-maple-b-Claude.glb` | details, crown | — | 29,630 | 474 KB |
+| 銀杏 | `town/tree-ginkgo-Claude.glb` | details, crown | — | 30,760 | 519 KB |
+| 枝垂櫻 | `town/tree-shidare-Claude.glb` | details, crown | — | 52,490 | 820 KB |
 | 杜鵑花叢 | `town/bush-Claude.glb` | leaf, details | — | 16,352 | 210 KB |
 | 小花圃 | `town/flowerbed-Claude.glb` | details, crown, fine | — | 12,892 | 156 KB |
 | 盆栽 | `town/pot-Claude.glb` | details, leaf | — | 2,230 | 37 KB |
@@ -619,6 +623,11 @@
 | 腳踏車 | `town/bicycle-Claude.glb` | details, fine | — | 1,938 | 21 KB |
 | 竹籬 | `town/fence-Claude.glb` | details, fine | — | 2,296 | 35 KB |
 | 鯉魚旗 | `town/koinobori-Claude.glb` | details, noren_k0, noren_k1, noren_k2 | — | 4,854 | 56 KB |
+| 月兔燈 | `town/moon-lamp-Claude.glb` | details, gold, light_a, fine | — | 2,590 | 34 KB |
+| 藤花棚 | `town/wisteria-Claude.glb` | details, bloom, leaf | — | 29,566 | 378 KB |
+| 貓耳號誌燈 | `town/neko-signal-Claude.glb` | details, light_a, fine, light_b | — | 3,118 | 37 KB |
+| 星星燈柱 | `town/star-post-Claude.glb` | details, gold, light_b, light_c, light_a | — | 2,182 | 38 KB |
+| 旅行箱 | `town/luggage-Claude.glb` | details, gold | — | 3,560 | 41 KB |
 | 扭蛋機機身 | `town/gacha-body-Claude.glb` | details, dome, noren_a, frame, light_l, light_r | — | 24,702 | 218 KB |
 | 扭蛋機的招財貓 | `town/gacha-maneki-Claude.glb` | details, fine, arm | — | 3,716 | 51 KB |
 | 貓掌旋鈕 | `town/gacha-knob-Claude.glb` | details | — | 812 | 10 KB |
@@ -713,10 +722,6 @@
 | 地景・雪嶺冰瀑 | `town/scene-snow-Claude.glb` | ground0, turf0, cliff, ground1, turf1, ground2, turf2, details, ice | — | 47,572 | 882 KB |
 | 地景・花之丘 | `town/scene-flower-Claude.glb` | ground0, turf0, cliff, vine, ground1, turf1, flowers, leafrow, ground2, turf2, ground3, turf3 | — | 65,782 | 953 KB |
 | 地景・星見之岩 | `town/scene-star-Claude.glb` | ground0, turf0, cliff, ground1, turf1, ground2, turf2, ground3, turf3, details, water, foam, spark | — | 35,138 | 608 KB |
-| 櫻花樹・二 | `town/tree-sakura-b-Claude.glb` | details, crown | — | 44,460 | 779 KB |
-| 楓樹・二 | `town/tree-maple-b-Claude.glb` | details, crown | — | 29,630 | 474 KB |
-| 枝垂櫻 | `town/tree-shidare-Claude.glb` | details, crown | — | 52,490 | 820 KB |
-| 銀杏 | `town/tree-ginkgo-Claude.glb` | details, crown | — | 30,760 | 519 KB |
 | 貓咪飛船 | `town/airship-Claude.glb` | details, balloon, fine, light_port, light_bow, propeller | — | 17,684 | 208 KB |
 | 碎石路・彎道 | `town/path-gravel-l-Claude.glb` | details | — | 2,204 | 28 KB |
 | 碎石路・三岔 | `town/path-gravel-t-Claude.glb` | details | — | 2,064 | 29 KB |
@@ -734,3 +739,29 @@
 | 星光石 | `town/star-stone-Claude.glb` | details, light_a | — | 220 | 9 KB |
 | 花田 | `town/flower-field-Claude.glb` | fine, details | — | 18,792 | 228 KB |
 | 小鐵軌 | `town/track-Claude.glb` | details | — | 996 | 12 KB |
+| 月見號・蒸汽機車 | `town/train-sl-engine-Claude.glb` | details, gold, boiler, light_head, light_low, ears, fine, wheel1, wheel2, wheel3, wheel4, wheel5, roda, rodb, window_a, cabtop, light_cab | — | 33,410 | 332 KB |
+| 月見號・煤水車 | `town/train-sl-tender-Claude.glb` | details, gold, wheel1, wheel2, wheel3, wheel4, fine | — | 26,584 | 338 KB |
+| 月見號・客車 | `town/train-sl-car-Claude.glb` | gold, details, window_a, top, fine, light_cb, light_ca, wheel1, wheel2, wheel3, wheel4 | — | 44,644 | 465 KB |
+| 若葉號・車頭 | `town/train-leaf-head-Claude.glb` | details, gold, window_a, fine, top, nose, light_hd, sprout, leaf, wheel1, wheel2, wheel3, wheel4 | — | 93,682 | 985 KB |
+| 若葉號・溫室車 | `town/train-leaf-garden-Claude.glb` | details, pane, leaf, bloom, fine, light_g, wheel1, wheel2, wheel3, wheel4 | — | 75,338 | 936 KB |
+| 喵喵特急・車頭 | `town/train-neko-head-Claude.glb` | details, window_a, fine, top, nose, light_eye, gold, ears, wheel1, wheel2, wheel3, wheel4 | — | 52,034 | 532 KB |
+| 喵喵特急・貓咪咖啡車 | `town/train-neko-car-Claude.glb` | details, window_a, fine, top, wheel1, wheel2, wheel3, wheel4 | — | 27,872 | 283 KB |
+| 喵喵特急・車尾 | `town/train-neko-tail-Claude.glb` | details, window_a, fine, top, nose, light_eye, gold, ears, wheel1, wheel2, wheel3, wheel4, tail | — | 52,934 | 541 KB |
+| 銀河夜行・車頭 | `town/train-night-head-Claude.glb` | details, gold, window_a, fine, top, nose, light_moon, light_side, wheel1, wheel2, wheel3, wheel4 | — | 38,726 | 398 KB |
+| 銀河夜行・客車 | `town/train-night-car-Claude.glb` | details, window_a, fine, top, wheel1, wheel2, wheel3, wheel4 | — | 26,866 | 268 KB |
+| 銀河夜行・觀星車 | `town/train-night-dome-Claude.glb` | details, gold, window_a, fine, top, pane, light_t1, light_t-1, wheel1, wheel2, wheel3, wheel4 | — | 31,012 | 340 KB |
+| 大福丸・機車 | `town/train-cargo-head-Claude.glb` | details, gold, fine, window_a, top, light_f, light_fl, arm, wheel1, wheel2, wheel3, wheel4 | — | 26,754 | 274 KB |
+| 大福丸・貨車 | `town/train-cargo-barrel-Claude.glb` | details, wheel1, wheel2, wheel3, wheel4, fine | — | 30,266 | 308 KB |
+| 大福丸・樹苗車 | `town/train-cargo-tree-Claude.glb` | details, wheel1, wheel2, wheel3, wheel4, fine, crownsakura, crownmaple, light_cl, leaf | — | 64,592 | 800 KB |
+| 大福丸・車長車 | `town/train-cargo-cab-Claude.glb` | details, window_a, gold, light_k1, light_k-1, top, wheel1, wheel2, wheel3, wheel4, fine | — | 22,414 | 218 KB |
+| 雲上鐵橋 | `town/rail-bridge-Claude.glb` | details, rail, leaf | — | 7,628 | 83 KB |
+| 軌道盡頭 | `town/rail-end-Claude.glb` | details, leaf, rail, light_e | — | 6,332 | 84 KB |
+| 貓町月台 | `town/rail-platform-Claude.glb` | details, gold, leaf, roof, roof_trim, roof_eaves, roof_gable, light_pfb, light_pfa, light_pc, fine | — | 61,778 | 710 KB |
+| 月見糰子攤 | `town/fest-stall-dango-Claude.glb` | details, noren_top, light_s1, light_s-1 | — | 14,644 | 160 KB |
+| 花市攤 | `town/fest-stall-flower-Claude.glb` | details, noren_top, light_s1, light_s-1, leaf, fine | — | 33,428 | 305 KB |
+| 貓咪鯛魚燒攤 | `town/fest-stall-fish-Claude.glb` | details, noren_top, light_s1, light_s-1 | — | 15,128 | 165 KB |
+| 星星糖攤 | `town/fest-stall-star-Claude.glb` | details, noren_top, light_s1, light_s-1, jar | — | 12,148 | 139 KB |
+| 古道具攤 | `town/fest-stall-antique-Claude.glb` | details, noren_top, light_s1, light_s-1, fine, arm, light_aq | — | 17,614 | 194 KB |
+| 天燈 | `town/fest-lantern-Claude.glb` | details, light_a, light_f | — | 2,386 | 18 KB |
+| 祭典拱門 | `town/fest-arch-Claude.glb` | details, gold, fine, light_gag | — | 9,094 | 116 KB |
+| 太鼓台 | `town/fest-drum-Claude.glb` | details, roof, roof_trim, roof_eaves, light_d11, light_d1-1, light_d-11, light_d-1-1 | — | 27,614 | 404 KB |

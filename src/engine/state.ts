@@ -5,6 +5,7 @@ import { AREA, AREAS, AreaId, THEME_SIZE, ThemeId } from '../data/land';
 import { Goal, MAIN, SIDES, Season } from '../data/quests';
 import { IsleQuest, isleSpec, scenery } from '../data/islands';
 import type { FindKind } from '../data/quests';
+import type { Rail } from '../data/trains';
 
 export interface Look { hair: string; hairColor: string; skin: string; outfit: string }
 export interface Bld { k: number; id: string; isle: number; x: number; z: number; r: number; /** 已完工等級，0 為第一次施工中 */ lv: number; /** 本次施工需要與已累積的分鐘 */ need: number; got: number; /** 收入計算起點 */ t: number; st?: boolean; x0?: boolean }
@@ -29,14 +30,15 @@ export interface Save {
   day: { d: number; shop: number; side: number }; days: number; seas: Record<string, { n: number; t: number; f: number }>;
   opt: Opt; recent: { a: string; r: unknown }[];
   /** 玩家安排過的自然樹：編號 → 0 收在倉庫、[x, z] 搬過、[x, z, 島] 搬到別座島。沒動過的不記 */ trees?: Record<string, 0 | [number, number] | [number, number, number]>;
+  /** 規則版本：2 起裝飾用新價格、樹要自己買、列車會來 */ rv?: number; rail?: Rail;
 }
 /** 自然樹的編號：主島用街區（front:0），浮島用島（i2:0） */
 export const treeIsle = (s: Save, key: string): number | null => { const m = /^(?:(front|shop|onsen|shrine|port)|i([1-9]\d{0,2})):\d$/.exec(key); if (!m) return null; if (m[1]) return s.areas.includes(m[1] as AreaId) ? 0 : null; return s.isles[+m[2]] ? +m[2] : null; };
 export const newSave = (now: number, seed: number, tz = 480): Save => ({
   v: 1, uid: 10, seed, created: now, name: '', look: { hair: 'short', hairColor: '#5a4038', skin: '#f0c9a8', outfit: 'yukata' }, intro: false, tut: [], coins: 0, mats: 0, exp: 0, snack: 2, tix: 0,
-  areas: ['front'], lit: [], isles: [{ theme: 'main', seed: 0, name: '貓咪小鎮', q: 0, acc: false, ev: [], lit: false, at: now }], bld: [], dec: [{ k: 1, id: 'sakura', isle: 0, x: 0, z: 0, r: 0, p: 0 }, { k: 2, id: 'bush', isle: 0, x: 7, z: 7, r: 0, p: 0 }, { k: 3, id: 'pine', isle: 0, x: 7, z: 0, r: 1, p: 0 }], inv: {}, bp: {}, known: [],
+  areas: ['front'], lit: [], isles: [{ theme: 'main', seed: 0, name: '貓咪小鎮', q: 0, acc: false, ev: [], lit: false, at: now }], bld: [], dec: [{ k: 2, id: 'bush', isle: 0, x: 7, z: 7, r: 0, p: 0 }], inv: {}, bp: {}, known: [],
   main: { i: 0, acc: false, ev: [] }, chapter: false, side: [], sideLast: [], sideNo: 0, finds: [], findT: now, cats: {}, wears: [], walk: null, gacha: { on: false, n: 0, sp: 0, hi: 0 }, pend: [], focus: null, report: null, stats: {}, plays: 0,
-  day: { d: 0, shop: 0, side: 0 }, days: 0, seas: {}, opt: { season: 'auto', music: .5, sfx: .7, amb: .5, reduce: false, notify: false, quality: 'auto', subjects: ['國文', '英文', '數學', '自然', '社會'], tz, visit: false }, recent: [],
+  day: { d: 0, shop: 0, side: 0 }, days: 0, seas: {}, opt: { season: 'auto', music: .5, sfx: .7, amb: .5, reduce: false, notify: false, quality: 'auto', subjects: ['國文', '英文', '數學', '自然', '社會'], tz, visit: false }, recent: [], rv: 2,
 });
 export const dayOf = (now: number, tz: number) => Math.floor((now + tz * 60000) / 86400000);
 export const dayKey = (d: number) => new Date(d * 86400000).toISOString().slice(0, 10);

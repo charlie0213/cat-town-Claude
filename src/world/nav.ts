@@ -9,6 +9,7 @@ const SC: Record<string, number> = { 'bamboo-grove': .85, 'rock-a': .42, 'rock-b
 export type Pt = [number, number];
 export class Nav {
   x0 = 0; z0 = 0; w = 0; h = 0; block = new Uint8Array(0); cost = new Float32Array(0); comp = new Int32Array(0); main = 0; isle = 0; free: number[] = []; private g = new Float32Array(0); private from = new Int32Array(0); private mark = new Int32Array(0); private run = 0; /** 每格切成幾份、看直線時左右各留多少 */ res = RES; side = .1;
+  /** 臨時擺在路上的東西（祭典攤位）：x、z、半徑 */ extra: [number, number, number][] = [];
   height(x: number, z: number) { return this.isle === 0 ? mainHeight(x, z) : 0; }
   protected i(x: number, z: number) { const a = Math.floor((x - this.x0) * this.res), b = Math.floor((z - this.z0) * this.res); return a < 0 || b < 0 || a >= this.w || b >= this.h ? -1 : b * this.w + a; }
   protected at(i: number): Pt { return [this.x0 + (i % this.w + .5) / this.res, this.z0 + (Math.floor(i / this.w) + .5) / this.res]; }
@@ -22,7 +23,7 @@ export class Nav {
     for (const b of s.bld) if (b.isle === isle && !b.st) { const [w, d] = sizeOf('b', b.id, b.r); rect(b.x - .06, b.z - .06, b.x + w + .06, b.z + d + .06); }
     for (const e of s.dec) { if (e.isle !== isle) continue; const D = DECOR[e.id], [cx, cz] = center(e, 'd'); if (e.id === 'gacha') { circ(cx, cz, .45); continue; } if (e.id.startsWith('path-')) { for (let a = 0; a < RES; a++) for (let b = 0; b < RES; b++) { const k = this.i(e.x + (a + .5) / RES, e.z + (b + .5) / RES); if (k >= 0) C[k] = .55; } continue; } if (e.id === 'torii') { const c = e.r % 2 === 0; circ(cx + (c ? .74 : 0), cz + (c ? 0 : .74), .17); circ(cx - (c ? .74 : 0), cz - (c ? 0 : .74), .17); continue; } if (D.blocks === -1) { const c = e.r % 2 === 0; for (let t = -.45; t <= .45; t += .15) circ(cx + (c ? t : 0), cz + (c ? 0 : t), .15); continue; } if (D.blocks) circ(cx, cz, D.blocks + .11); }
     if (isle > 0) for (const c of scenery(s.isles[isle].theme as ThemeId, s.isles[isle].seed)) { if (c.id === 'flower-field') continue; if (c.id === 'paddy') { rect(c.x + .05, c.z + .05, c.x + c.w - .05, c.z + c.d - .05); continue; } if (c.id === 'lantern-string') { const h = c.r % 2 === 0; circ(c.x + c.w / 2 + (h ? 1.4 : 0), c.z + c.d / 2 + (h ? 0 : 1.4), .2); circ(c.x + c.w / 2 - (h ? 1.4 : 0), c.z + c.d / 2 - (h ? 0 : 1.4), .2); continue; } circ(c.x + c.w / 2, c.z + c.d / 2, SC[c.id] ?? .3); }
-    for (const t of wild(s, isle)) circ(t.x, t.z, .2 * t.s);
+    for (const t of wild(s, isle)) circ(t.x, t.z, .2 * t.s); if (isle === 0) for (const [x, z, r] of this.extra) circ(x, z, r);
     this.link();
   }
   ok(x: number, z: number) { const i = this.i(x, z); return i >= 0 && !this.block[i]; } walk(x: number, z: number) { const i = this.i(x, z); return i >= 0 && this.comp[i] === this.main; }
