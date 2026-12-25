@@ -33,7 +33,7 @@ export class Rail {
   /** 祭典攤位讓位給玩家後來擺的東西 */
   private fit(s: Save) { if (!this.spots.length) return; const o = occupy(s, 0); for (const p of [...this.spots]) if (p.cells.some(([x, z]) => o.solid.has(x * 1000 + z) || o.over.has(x * 1000 + z))) { this.w.town.remove(p.t); this.spots.splice(this.spots.indexOf(p), 1); } this.w.nav.extra = this.spots.filter(p => p.t.id !== 'fest-arch').map(p => [p.t.p.x, p.t.p.z, p.cells.length > 1 ? .62 : .5]); }
   // ── 列車 ──
-  private build(id: TrainId) { const D = this.def = TRAIN[id]; let off = 0; this.cars = D.cars.map(([m, len, back]) => { const c: Car = { t: this.w.town.add(m, 0, -90, 0, { tag: 'scene', roll: 0, q: new THREE.Quaternion(), hide: true }), off: off + len / 2, len, back: !!back }; off += len; return c; }); this.len = off; }
+  private build(id: TrainId) { const D = this.def = TRAIN[id]; let off = 0; this.cars = D.cars.map(([m, len, back]) => { const c: Car = { t: this.w.town.add(m, 0, -90, 0, { tag: 'scene', roll: 0, /* 整列車同時亮燈 */ v: 0, q: new THREE.Quaternion(), hide: true }), off: off + len / 2, len, back: !!back }; off += len; return c; }); this.len = off; }
   private drop() { for (const c of this.cars) this.w.town.remove(c.t); this.cars = []; }
   /** 立刻撤掉列車（重播進站時） */ clearTrain() { this.drop(); this.def = null; this.state = ''; this.s = 0; }
   private get home() { return arcAt(PZ + this.len / 2); }
