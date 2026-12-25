@@ -15,7 +15,10 @@ function update(g: Game) {
   for (const e of [root, document.body]) e.style.height = gap > 0 && fit.top === 0 ? '100%' : ''; g.w.resize();
 }
 const PAPER = '#fffaf2'; let last = '', want = false, n = 0; const c2 = document.createElement('canvas'); c2.width = 4; c2.height = 1; const cx = c2.getContext('2d', { willReadFrequently: true });
-const paint = (c: string) => { if (c === last) return; last = c; root.style.setProperty('--edge', c); document.querySelector('meta[name=theme-color]')?.setAttribute('content', c); };
+/** iOS 26 起狀態列不看 theme-color，只在載入時或固定元素增減時，取網頁頂端的顏色；所以顏色變了就短暫放一條同色的，讓它重新取色 */
+let shown = [-99, -99, -99];
+const nudge = (c: string) => { const v = c[0] === '#' ? [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)) : (c.match(/\d+/g) ?? []).map(Number); if (!fit.app || fit.top > 0 || Math.max(...v.map((x, i) => Math.abs(x - shown[i]))) < 5) return; shown = v; const e = document.createElement('div'); e.className = 'barhue'; e.style.cssText = `position:fixed;left:0;right:0;top:0;height:16px;z-index:99;pointer-events:none;background-color:${c}`; document.body.append(e); setTimeout(() => e.remove(), 80); };
+const paint = (c: string) => { if (c === last) return; last = c; root.style.setProperty('--edge', c); document.querySelector('meta[name=theme-color]')?.setAttribute('content', c); nudge(c); };
 /** 畫不到的地方，顏色跟著相鄰的畫面走 */
 function tick() {
   if (document.hidden || document.querySelector('.load')) return; const tall = innerHeight > innerWidth, low = fit.top > 0;
