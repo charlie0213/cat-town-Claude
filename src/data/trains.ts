@@ -17,15 +17,15 @@ export const TRAINS: TrainDef[] = [
   { id: 'cargo', name: '大福丸', kind: '貨物列車', hot: ['path', 'rest'], hotName: '道路與休息', gift: 'luggage', cars: [['train-cargo-head', 2.75], ['train-cargo-barrel', 2.75], ['train-cargo-tree', 2.95], ['train-cargo-cab', 2.45]], steam: [1.1, -.92], color: '#d8a03f', fest: '古道具市', festText: '每一件舊東西，都在等新的家', stall: 'fest-stall-antique', hello: '大福丸到！石板、長椅、樹苗，通通算你便宜。', talk: ['越舊的東西越會認人，它喜歡你。', '車頂那隻招財貓，是我們的引擎。真的。', '石板路要一塊一塊鋪，跟念書一樣。'], play: { title: '幫忙卸四箱貨', label: '搬貨', n: 4, from: 'prop-gift', to: 'prop-chest', icon: 'box', act: 'crouch', snd: 'thud', ask: '貨太多了，可以幫忙搬四箱嗎？', done: '搬完了！力氣不小嘛，鎮長。' } },
 ];
 export const TRAIN = Object.fromEntries(TRAINS.map(t => [t.id, t])) as Record<TrainId, TrainDef>;
-/** 每天的到站時間（當地時間），停 45 分鐘 */
-export const HOURS = [7, 10, 13, 16, 19, 22], STAY = 45 * 60000, /** 專注結束後，列車多等這麼久 */ WAIT = 15 * 60000;
-const DAY = 86400000;
+/** 每週兩班（當地時間）：週三晚上 7 點、週六下午 3 點，各停 2 小時。[從週一算起第幾天, 幾點] */
+export const RUNS: [number, number][] = [[2, 19], [5, 15]], STAY = 120 * 60000, /** 專注結束後，列車多等這麼久 */ WAIT = 15 * 60000;
+const DAY = 86400000, /** 1970-01-05 是週一 */ MON = 4, R = RUNS.length;
 export interface Stop { /** 班次編號，每班不同 */ n: number; id: TrainId; at: number; end: number }
 interface S { days?: number; bld: Pick<Bld, 'id' | 'lv'>[]; opt: { tz: number }; rail?: Rail }
 export interface Rail { /** 為了等你專心而延後開走的班次 */ hold?: { n: number; end: number }; /** 正在參加的班次與做完的活動 */ n: number; ev: string[]; /** 每款列車的車票張數 */ tix: Record<string, number> }
-const stop = (n: number, tz: number): Stop => { const d = Math.floor(n / 6), at = d * DAY + HOURS[n - d * 6] * 3600000 - tz * 60000; return { n, id: TRAINS[n % TRAINS.length].id, at, end: at + STAY }; };
+const stop = (n: number, tz: number): Stop => { const w = Math.floor(n / R), [d, h] = RUNS[n - w * R], at = (MON + w * 7 + d) * DAY + h * 3600000 - tz * 60000; return { n, id: TRAINS[n % TRAINS.length].id, at, end: at + STAY }; };
 /** 從這個時間點往後的 k 班車（含正停著的） */
-export function timetable(now: number, tz: number, k = 6): Stop[] { const o: Stop[] = []; for (let n = Math.floor((now + tz * 60000) / DAY) * 6 - 1; o.length < k; n++) { const s = stop(n, tz); if (s.end > now) o.push(s); } return o; }
+export function timetable(now: number, tz: number, k = 6): Stop[] { const o: Stop[] = []; for (let n = Math.floor(((now + tz * 60000) / DAY - MON) / 7) * R - 1; o.length < k; n++) { const s = stop(n, tz); if (s.end > now) o.push(s); } return o; }
 export const hasStation = (s: S) => s.bld.some(b => b.id === 'station' && b.lv > 0);
 /** 現在停在月台的列車 */
 export function trainNow(s: S, now: number): Stop | null { if (!hasStation(s)) return null; const t = timetable(now, s.opt.tz, 1)[0]; if (t.at <= now) return t; const h = s.rail?.hold; return h && h.end > now ? { ...stop(h.n, s.opt.tz), end: h.end } : null; }

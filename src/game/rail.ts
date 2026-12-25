@@ -14,6 +14,8 @@ const live = (g: Game) => (g.st.s.rv ?? 1) >= 2;
 const done = (g: Game, T: Stop | null) => { const R = g.st.s.rail; return T && R?.n === T.n ? R.ev : []; };
 const mins = (ms: number) => Math.max(1, Math.ceil(ms / 60000));
 const clock = (at: number, tz: number) => { const d = new Date(at + tz * 60000); return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); };
+/** 哪一天到站：今天、明天，或日期加星期 */
+const day = (at: number, now: number, tz: number) => { const f = (t: number) => Math.floor((t + tz * 60000) / 864e5), k = f(at) - f(now), d = new Date(at + tz * 60000); return k === 0 ? '今天' : k === 1 ? '明天' : `${d.getUTCMonth() + 1}/${d.getUTCDate()}（${'日一二三四五六'[d.getUTCDay()]}）`; };
 /** 列車按鈕上的提示數字：還有幾個活動 */
 export const left = (g: Game) => { const T = here(g); return T && live(g) ? EVENTS.length - done(g, T).length : 0; };
 export const saleText = (T: Stop) => `${TRAIN[T.id].hotName}半價，其他八折`;
@@ -21,7 +23,7 @@ export const saleText = (T: Stop) => `${TRAIN[T.id].hotName}半價，其他八�
 /** 每半秒看一次：該進站、停著、還是該開走 */
 export function tick(g: Game) {
   const w = g.w, R = w.rail; if (g.mode !== 'town' || g.visiting || w.isle || !R.on) return; const T = here(g);
-  if (!T) { if (R.state === 'here' || R.state === 'in') { endPlay(g); g.ui.toast(`${R.def!.name}開走了，下一班 ${clock(timetable(g.now, g.st.s.opt.tz, 1)[0].at, g.st.s.opt.tz)}`, 'train'); R.depart(); g.changedHud(); } return; }
+  if (!T) { if (R.state === 'here' || R.state === 'in') { endPlay(g); g.ui.toast(`${R.def!.name}開走了。下一班：${nextText(g)}`, 'train'); R.depart(); g.changedHud(); } return; }
   if (R.n === T.n && R.state) return; if (R.state === 'out') return; if (R.state) { R.depart(); return; }
   if (seen.has(T.n)) { R.park(T.id, T.n); return; } if (g.lock || g.ui.busy || g.edit.on || g.mini) return; /* 等玩家忙完再進站，才看得到動畫 */ seen.add(T.n); arrival(g, T);
 }
@@ -39,12 +41,12 @@ export function openTrain(g: Game) {
   g.ui.open('train', '雲上鐵道', () => {
     const s = g.st.s, tz = s.opt.tz, T = here(g), D = T ? TRAIN[T.id] : null, ev = done(g, T), tix = s.rail?.tix ?? {}, ok = live(g); const sec = (i: string, t: string, r?: Kid) => h('div.sec', null, ico(i), t, r ? h('small', null, r) : null);
     const step = (k: number, title: string, text: string, act: string, on: () => void) => { const fin = ev.length > k, now = ev.length === k; return h('div.box', { class: fin ? 'fin' : now ? '' : 'wait' }, h('h4', null, ico(fin ? 'check' : ['cat', D!.play.icon, 'firework'][k]), title), h('p.mut', null, text), now ? h('div.row', null, btn(act, on, { c: 'main sm', i: 'paw' })) : null); };
-    const next = timetable(g.now, tz, 7).filter(t => t.n !== T?.n).slice(0, 5), d0 = Math.floor((g.now + tz * 60000) / 864e5);
+    const next = timetable(g.now, tz, 7).filter(t => t.n !== T?.n).slice(0, 5);
     return [
       T && D ? [h('div.tcard', { style: { background: D.color } }, thumb(D.cars[0][0]), h('div', null, h('b', null, D.name), h('small', null, `${D.kind}・${D.fest}`), h('span', null, `停靠中，還有 ${mins(T.end - g.now)} 分鐘`))),
         ok ? h('div.box.sale', null, h('h4', null, ico('coin'), saleText(T)), h('p.mut', null, `限定品「${DECOR[D.gift].name}」也只有現在買得到。`), h('div.row', null, btn('去逛逛', () => panels.openBuild(g, D.hot[0]), { c: 'main sm', i: 'plus' }))) : h('p.mut', { style: { margin: '10px 2px' } }, '雲端還在更新，折扣和活動要等更新完成才會開始。'),
-        ok ? [sec('firework', D.fest, `${ev.length}／3`), step(0, '迎接旅客', '下車的旅客想和鎮長打聲招呼。', '去打招呼', () => greet(g, T)), step(1, D.play.title, D.play.ask, g.railPlay ? '繼續幫忙' : '交給我', () => play(g, T)), step(2, D.fest, `${D.festText}。參加就能拿到今天的車票。`, '開始祭典', () => festival(g, T))] : null] : hasStation(s) ? h('p.mut', { style: { margin: '2px 2px 10px', lineHeight: '1.7' } }, `現在月台很安靜。下一班是 ${clock(next[0].at, tz)} 的${TRAIN[next[0].id].name}。列車停靠時，裝飾會打折，還有祭典。`) : h('p.mut', null, '先把車站蓋好，列車才有地方停。'),
-      sec('clock', '時刻表', '每班停 45 分鐘'), h('div.tt', null, next.map(t => h('div', null, h('b', null, clock(t.at, tz)), h('span', null, TRAIN[t.id].name, h('small', null, Math.floor((t.at + tz * 60000) / 864e5) > d0 ? '明天・' : '', TRAIN[t.id].hotName + '半價'))))), h('p.mut', { style: { margin: '8px 2px 0' } }, '專注時列車剛好來了也不用急，結束後它會再等你 15 分鐘。'),
+        ok ? [sec('firework', D.fest, `${ev.length}／3`), step(0, '迎接旅客', '下車的旅客想和鎮長打聲招呼。', '去打招呼', () => greet(g, T)), step(1, D.play.title, D.play.ask, g.railPlay ? '繼續幫忙' : '交給我', () => play(g, T)), step(2, D.fest, `${D.festText}。參加就能拿到今天的車票。`, '開始祭典', () => festival(g, T))] : null] : hasStation(s) ? h('p.mut', { style: { margin: '2px 2px 10px', lineHeight: '1.7' } }, `現在月台很安靜。下一班是${nextText(g)}。列車停靠時，裝飾會打折，還有祭典。`) : h('p.mut', null, '先把車站蓋好，列車才有地方停。'),
+      sec('clock', '時刻表', '每週兩班，各停 2 小時'), h('div.tt', null, next.map(t => h('div', null, h('b', null, day(t.at, g.now, tz), h('small', null, clock(t.at, tz))), h('span', null, TRAIN[t.id].name, h('small', null, TRAIN[t.id].hotName + '半價'))))), h('p.mut', { style: { margin: '8px 2px 0' } }, '專注時列車剛好來了也不用急，結束後它會再等你 15 分鐘。'),
       ok ? [sec('quest', '車票', `共 ${Object.values(tix).reduce((a, b) => a + b, 0)} 張・每 5 張送扭蛋券`), h('div.grid', null, TRAINS.map(t => h('div.cell.tk', { style: tix[t.id] ? { borderColor: t.color } : {} }, thumb(t.cars[0][0], tix[t.id] ? '' : 'sil'), t.name, h('small', null, tix[t.id] ? '第一張送過紀念品' : `送${DECOR[t.gift].name}`), tix[t.id] ? h('span.n', null, '×' + tix[t.id]) : null)))] : null,
       T && g.w.isle === 0 && g.w.rail.on && g.w.rail.state === 'here' ? h('div.row', { style: { marginTop: '14px' } }, btn('再看一次進站', () => { g.ui.close(true); endPlay(g); g.w.rail.depart(); g.w.rail.clearTrain(); arrival(g, T); }, { i: 'eye', c: 'wide' })) : null];
   }, { c: 'tall' });
@@ -79,5 +81,5 @@ export async function festival(g: Game, T: Stop) {
       if (T.id === 'night') { if (i % 2 === 0) R.lantern(cx - 3 + Math.random() * 6, cz - 1.5 + Math.random() * 3, .7); if (i % 9 === 3) boom(); } else if (T.id === 'sl') { if (i % 3 === 1) boom(); } else { if (i % 5 === 2) boom(); w.fx.emit(parade ? 'paw' : 'petal', cx + (Math.random() - .5) * 6, 2.8, cz + (Math.random() - .5) * 4, { n: parade ? 3 : 8, c: C, v: .4, up: -.15, life: 3.2 }); if (T.id === 'cargo' && i % 6 === 0) w.fx.confetti(at instanceof Object && 'clone' in at ? (at as any).clone().setY(1.5) : w.mayor.pos.clone().setY(1.2), 30); }
       if (w.rig.cine) w.rig.cine.yaw += .009; await sleep(540); }
     stop = true; bt.remove(); g.festival = false; for (const c of L) { c.stop(); if (c.id === 'stationmaster') { const p = w.masterSpot(); c.place(p[0], p[1], .3); c.mood = 'script'; c.a.play('sit'); } else c.release(); } w.mayor.cancel(); g.timeHold = keep; w.env.hold = keep; }); r = await claim(g, T, 'fest'); }); w.rig.release(); if (r && !r.again) { await g.ui.reward(`${D.name}的車票`, r, r.decor ? `第 1 張車票！附上紀念品「${DECOR[D.gift].name}」。` : `第 ${r.n} 張車票，收好了。`); } g.changedHud(); }
-export const nextText = (g: Game) => { const t = timetable(g.now, g.st.s.opt.tz, 1)[0]; return `${clock(t.at, g.st.s.opt.tz)} ${TRAIN[t.id].name}`; };
+export const nextText = (g: Game) => { const t = timetable(g.now, g.st.s.opt.tz, 1)[0]; const tz = g.st.s.opt.tz; return `${day(t.at, g.now, tz)} ${clock(t.at, tz)} 的${TRAIN[t.id].name}`; };
 export const priceOf = (g: Game, id: string) => costOf(g.st.s, id, g.now);
