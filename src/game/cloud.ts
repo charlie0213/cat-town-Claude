@@ -16,9 +16,10 @@ class Cloud {
   /** 其他分頁登入或登出時，跟著更新 */
   init() { addEventListener('storage', e => { if (e.key !== KEY) return; const was = this.me?.id; this.me = Cloud.read(); if (was !== this.me?.id) this.tell(); }); }
   private async post(path: string, body: unknown, token = ''): Promise<any> {
-    let r: Response; try { r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body) }); } catch { throw new Error('連不上雲端，請確認網路後再試一次'); }
-    const j = await r.json().catch(() => ({})); if (r.ok) return j;
-    if (r.status === 401 && token && token === this.me?.token) { this.set(null); this.expired = true; this.tell(); } throw new Error(j.error ?? '雲端暫時沒有回應');
+    /* 讀進度最多等 15 秒，連線卡住時才能先開啟上次的小鎮 */ const stop = (body as any)?.op === 'load' ? new AbortController() : null, late = stop && setTimeout(() => stop.abort(), 15000);
+    let r: Response; try { r = await fetch(base + path, { method: 'POST', signal: stop?.signal, headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body) }); } catch { if (late) clearTimeout(late); throw new Error('連不上雲端，請確認網路後再試一次'); }
+    const j = await r.json().catch(() => null); if (late) clearTimeout(late); if (r.ok) { if (j) return j; throw new Error('連不上雲端，請確認網路後再試一次'); }
+    if (r.status === 401 && token && token === this.me?.token) { this.set(null); this.expired = true; this.tell(); } throw new Error(j?.error ?? '雲端暫時沒有回應');
   }
   private async enter(path: string, name: string, pass: string) { const m = await this.post(path, { name, pass }); this.expired = false; this.set({ token: m.token, id: m.id, name: m.name }); this.tell(); }
   login(name: string, pass: string) { return this.enter('/auth/login', name, pass); }

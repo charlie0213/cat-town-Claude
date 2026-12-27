@@ -15,7 +15,26 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- iPhone 從主畫面開啟時，只有在第一次排版前就把根元素設成 100vh，iOS 才會把視窗撐滿整個螢幕（太晚設定無效） -->
 <style>html, body { height: 100%; } @media (display-mode: standalone), (display-mode: fullscreen) { html, body { height: 100vh; } } html.app, html.app body { height: 100vh; }</style>
+<!-- 樣式檔沒下載到時，載入畫面仍有基本的樣子；:where 不會蓋過正式樣式 -->
+<style>:where(body) { margin: 0; background: #cfc3e0; } :where(.load) { position: fixed; inset: 0; display: grid; place-items: center; background: #cfc3e0; color: #4a3a35; font-family: sans-serif; text-align: center; } :where(.load .ico) { width: 56px; height: 56px; fill: #fffaf2; }</style>
 <script>if (navigator.standalone) document.documentElement.className = 'app';</script>
+<!-- 開不起來時的保險：舊網頁要的檔案已經不在就抓新版重開一次；載入太久會說明，並給重新整理的按鈕 -->
+<script>
+(function () {
+  var K = 'cat-town-claude/fresh', shown = 0, box = function () { var l = document.querySelector('.load'); return l && !/\bout\b/.test(l.className) && l.querySelector('.pbar') ? l.querySelector('.in') : null; };
+  function fresh() { var go = function () { location.reload(); }; try { fetch(location.pathname, { cache: 'reload' }).then(go, go); } catch (e) { go(); } }
+  function tell(text, button) {
+    var b = box(); if (!b) return; var p = document.getElementById('slow'); if (!p) { p = document.createElement('div'); p.id = 'slow'; p.style.cssText = 'margin:14px auto 0;padding:0 24px;max-width:22em;text-align:center;line-height:1.7;font-size:15px;color:#4a3a35'; b.appendChild(p); } p.textContent = text;
+    if (button) { var a = document.createElement('button'); a.textContent = '重新整理'; a.style.cssText = 'display:block;margin:12px auto 0;padding:10px 26px;border:2px solid #cbb3a1;border-radius:99px;background:#fffaf2;color:#4a3a35;font:inherit'; a.onclick = function () { try { sessionStorage.removeItem(K); } catch (e) { } fresh(); }; p.appendChild(a); }
+  }
+  addEventListener('error', function (e) {
+    var t = e.target; if (!t || !/^(SCRIPT|LINK)$/.test(t.tagName || '') || !/\/assets\//.test(t.src || t.href || '') || shown || (document.readyState !== 'loading' && !box())) return; shown = 1; var last = 0; try { last = +sessionStorage.getItem(K) || 0; sessionStorage.setItem(K, Date.now()); } catch (x) { last = Date.now(); }
+    if (navigator.onLine !== false && Date.now() - last > 60000) return fresh(); var say = function () { tell('小鎮的檔案沒有下載完整，請確認網路後再試一次。', true); }; if (box()) say(); else addEventListener('DOMContentLoaded', say);
+  }, true);
+  setTimeout(function () { if (!shown) tell('正在下載小鎮，第一次打開或剛更新時會比較久，請再等一下。'); }, 12000);
+  setTimeout(function () { if (!shown) tell('下載得有點慢。可以繼續等，或重新整理；已經下載好的不用重來。', true); }, 45000);
+})();
+</script>
 <link rel="icon" href="%BASE_URL%icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png">
 </head>
