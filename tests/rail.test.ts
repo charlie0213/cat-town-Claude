@@ -44,6 +44,10 @@ describe('換成新規則', () => {
     const twice = applyAction(o, { t: 'tut', id: 'y' }, { now: at(12), rng, up: true }).s; expect(twice.dec).toEqual(o.dec); expect(twice.inv).toEqual(o.inv);
   });
   it('後端還沒更新時，網頁照舊價格走，也不會自己換規則', () => { const s = old(), o = act(s, { t: 'tut', id: 'x' }, S0 + 5 * M).s; expect(o.rv).toBeUndefined(); expect(costOf(o, 'sakura', S0 + 5 * M)).toBe(220); expect(costOf(o, 'tree-ginkgo', S0 + 5 * M)).toBeNull(); expect(() => act(o, { t: 'rail', n: trainNow(o, S0 + 5 * M)!.n, e: 'hello' }, S0 + 5 * M)).toThrow('開走'); });
+  it('舊存檔一打開遊戲就換好：看到的價格就是要付的價格；撞到別台存檔時先照舊', async () => {
+    let row: any = { data: old(), ver: 1 }, busy = false; const env: any = { now: () => at(12), rng, remove: async () => { }, rpc: async (f: string, a: any) => f === 'game_load' ? row : busy ? null : (row = { data: a.p_data, ver: row.ver + 1 }).ver };
+    busy = true; const x = await handle(env, 'u', { op: 'load' }); expect(x.save.rv).toBeUndefined(); expect(x.ver).toBe(1); busy = false; const r = await handle(env, 'u', { op: 'load' }); expect([r.save.rv, r.ver]).toEqual([2, 2]); expect(costOf(r.save, 'sakura', at(12))).toBe(DECOR.sakura.price); expect((await handle(env, 'u', { op: 'load' })).ver).toBe(2);
+  });
   it('雲端會自動把舊存檔換成新規則', async () => { let row: any = { data: old(), ver: 1 }; const env: any = { now: () => at(12), rng, remove: async () => { }, rpc: async (f: string, a: any) => f === 'game_load' ? row : (row = { data: a.p_data, ver: row.ver + 1 }).ver }; const r = await handle(env, 'u', { op: 'act', items: [{ a: '1', t: { t: 'play' } }] }); expect(r.save.rv).toBe(2); expect(r.save.trees).toBeUndefined(); });
   it('匯入時不接受把列車留到很久以後', () => { const s = town(); s.rail = { n: 0, ev: [], tix: {}, hold: { n: 1, end: at(12) + 9e9 } }; expect(importSave(s, at(12)).rail!.hold).toBeUndefined(); });
 });

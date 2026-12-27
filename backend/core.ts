@@ -1,5 +1,5 @@
 // Made by Claude — 雲端後端核心：以伺服器時間執行與前端相同的規則，並處理好友與參觀
-import { Act, RuleError, applyOnce, importSave, visitView } from '../src/engine/rules';
+import { Act, RuleError, applyOnce, importSave, upgrade, visitView } from '../src/engine/rules';
 import { Save, levelOf, newSave } from '../src/engine/state';
 
 /** 呼叫資料庫函式；正式環境是 Cloudflare D1，測試環境是 SQLite */
@@ -15,7 +15,8 @@ export async function handle(e: Env, uid: string, body: any): Promise<any> {
   const commit = (ver: number, s: Save): Promise<number | null> => e.rpc('game_commit', { p_user: uid, p_ver: ver, p_data: s, p_name: s.name || '鎮長', p_level: levelOf(s.exp), p_visit: s.opt.visit === true });
   const said = (m: string | null) => { if (m) throw new Reject(409, m); return { ok: true }; };
   switch (body?.op) {
-    case 'load': { const r = await own(body.tz); return { save: r.data, ver: r.ver, now: e.now() }; }
+    /* 舊存檔一打開就換成新規則，商店看到的價格才會和實際扣的一樣；剛好有別的裝置在存檔時，留給下一次 */
+    case 'load': { const r = await own(body.tz); if ((r.data.rv ?? 1) < 2) { const s = upgrade(structuredClone(r.data)), v = await commit(r.ver, s); if (v !== null) return { save: s, ver: v, now: e.now() }; } return { save: r.data, ver: r.ver, now: e.now() }; }
     case 'act': {
       const items = body.items as { a: string; t: Act }[]; if (!Array.isArray(items) || !items.length || items.length > 30 || items.some(i => typeof i?.a !== 'string' || i.a.length > 64 || typeof i.t !== 'object' || typeof i.t?.t !== 'string')) throw new Reject(400, '動作格式不正確');
       for (let tries = 0; tries < 6; tries++) {
