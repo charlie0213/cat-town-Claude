@@ -1,4 +1,4 @@
-// Made by Claude — 裝飾品：立即完成、拆除退回當初付的金額。價格以專注時間估算（每分鐘約 2.2 枚）：小物 35～90 分鐘、中件 2～4 小時、樹約 5 小時、大件 6～12 小時；列車停靠時打折（見 trains.ts）
+// Made by Claude — 裝飾品：立即完成；收起會進倉庫，之後免費再放，只有「復原」剛買的才退錢。價格以專注時間估算（每分鐘約 2.2 枚）：小物 35～90 分鐘、中件 2～4 小時、樹約 5 小時、大件 6～12 小時；列車停靠時打折（見 trains.ts）
 export type DecorCat = 'light' | 'path' | 'plant' | 'rest' | 'fun';
 export type Tag = 'lantern' | 'light' | 'bench' | 'tree' | 'sakura' | 'pot' | 'path' | 'box' | 'torii' | 'bell' | 'flower' | 'cat';
 export interface DecorDef { id: string; name: string; cat: DecorCat; price: number; w: number; d: number; tags: Tag[]; /** 可以走過去 */ walk?: boolean; /** 貓咪或鎮長可坐的位置 x,z,高度,朝向 */ sit?: [number, number, number, number][]; blocks?: number; desc: string; hill?: boolean; /** 只有這班列車停靠時才買得到 */ train?: string }

@@ -23,7 +23,7 @@ describe('列車', () => {
   it('主打與限定品半價、其他八折；開走後恢復原價，限定品買不到', () => {
     const s = town(); for (const t0 of RUN) { const now = t0 + 5 * M, T = TRAINS.find(t => t.id === trainNow(s, now)!.id)!; for (const d of DECORS) { const c = costOf(s, d.id, now); if (d.train && d.train !== T.id) expect(c).toBeNull(); else expect(c).toBe(Math.round(d.price * (d.train || T.hot.includes(d.cat) ? .5 : .8))); } }
     expect(costOf(s, 'sakura', at(12))).toBe(DECOR.sakura.price); expect(costOf(s, 'wisteria', at(12))).toBeNull();
-    const now = S0 + 5 * M, c = costOf(s, 'sakura', now)!, a = act(s, { t: 'decor', id: 'sakura', isle: 0, x: 0, z: 3, r: 0 }, now); expect(a.s.coins).toBe(9999 - c); /* 打折買的，只退打折後的錢 */ expect(act(a.s, { t: 'undecor', k: a.r.k }, S0 + 5 * 36e5).s.coins).toBe(9999);
+    const now = S0 + 5 * M, c = costOf(s, 'sakura', now)!, a = act(s, { t: 'decor', id: 'sakura', isle: 0, x: 0, z: 3, r: 0 }, now); expect(a.s.coins).toBe(9999 - c); /* 打折買的，復原只退打折後的錢；收起則進倉庫，列車走了也能免費再放 */ expect(act(a.s, { t: 'undecor', k: a.r.k, undo: true }, S0 + 5 * 36e5).s.coins).toBe(9999); const w = act(a.s, { t: 'undecor', k: a.r.k }, S0 + 5 * 36e5).s; expect([w.coins, w.inv.sakura]).toEqual([9999 - c, 1]); expect(act(w, { t: 'decor', id: 'sakura', isle: 0, x: 0, z: 3, r: 0 }, S0 + 5 * 36e5).s.coins).toBe(9999 - c);
     expect(act(s, { t: 'decor', id: 'sakura', isle: 0, x: 0, z: 3, r: 0 }, S0 + STAY + M).s.coins).toBe(9999 - c); expect(act(s, { t: 'decor', id: 'sakura', isle: 0, x: 0, z: 3, r: 0 }, S0 + STAY + 2 * M).s.coins).toBe(9999 - DECOR.sakura.price); expect(() => act(s, { t: 'decor', id: 'wisteria', isle: 0, x: 0, z: 3, r: 0 }, at(12))).toThrow('限定');
   });
   it('專心時錯過的列車會多等 15 分鐘；太短的專注不算', () => {
