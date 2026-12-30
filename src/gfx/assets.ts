@@ -26,7 +26,7 @@ const METAL = /^in-(ramen-pot|sink|washer|fan|stove|flower-buckets|buckets|lens|
 
 /** 依部件名稱與顏色判斷表面種類，讓木頭有木紋、石頭有斑點、瓦片有光澤 */
 function surf(s: Src, r: number, g: number, b: number, ny: number): number {
-  const m = s.mat; if (m === 'light' || m === 'window' || m === 'glass' || m === 'water' || CLASS_OF[m]) return 255; if (m === 'noren') return SURF.cloth; if (m === 'gold') return SURF.gold; const n = s.name, hi = Math.max(r, g, b), lo = Math.min(r, g, b), sat = (hi - lo) / Math.max(hi, .004);
+  const m = s.mat; if (m === 'light' || m === 'window' || m === 'glass' || m === 'water' || CLASS_OF[m]) return 255; if (m === 'noren') return SURF.cloth; if (m === 'gold') return SURF.gold; if (m === 'rock') return SURF.rock; const n = s.name, hi = Math.max(r, g, b), lo = Math.min(r, g, b), sat = (hi - lo) / Math.max(hi, .004);
   if (n.startsWith('matx')) return SURF.matx; if (n.startsWith('matz')) return SURF.matz; if (n === 'cliff') return SURF.stone; if (n === 'ground' || n === 'turf') return SURF.ground; if (/^roof/.test(n) && !/eaves|gable/.test(n) && b > r * .8) return SURF.roof; if (hi === r && r > .25 && g > r * .55 && b < g * .38 && sat > .72) return SURF.gold; if (n.startsWith('LOD') && b > r * 1.04 && sat > .16 && hi < .5 && ny > .2) return SURF.roof;
   if (hi === r && g >= b && sat > .42 && sat < .88 && g > r * .3 && g < r * .82) return SURF.wood; if (sat < .2 && hi < .62) return s.grey === undefined ? SURF.stone : s.grey === SURF.metal && hi < .06 ? 255 : s.grey; if (hi > .62 && sat < .36 && /wall|gable|LOD/.test(n) && !(n.startsWith('LOD') && (!s.house || b > r * 1.05))) return SURF.plaster; return 255;
 }

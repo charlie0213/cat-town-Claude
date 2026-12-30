@@ -4,20 +4,30 @@ import { ThemeId, mainHeight } from '../data/land';
 import { scenery } from '../data/islands';
 import { wild } from './wild';
 import { Save, bounds, center, landAt, sizeOf } from '../engine/state';
+/** 地板與道路表面離地多高（量自模型）：上面的東西與走過的貓都站在這個高度 */
+export const FLOOR: Record<string, number> = { 'path-wood': .047, 'path-stone': .054, 'path-gravel': .027 };
+/** 腳還沒踩上去前先慢慢抬高的距離 */ const RAMP = .17;
 const RES = 4;
 const SC: Record<string, number> = { 'bamboo-grove': .85, 'rock-a': .42, 'rock-b': .42, susuki: .2, 'star-stone': .34, 'snow-pile': .42, 'prop-steam-hole': .3, pine: .2, sakura: .18 };
 export type Pt = [number, number];
 export class Nav {
   x0 = 0; z0 = 0; w = 0; h = 0; block = new Uint8Array(0); cost = new Float32Array(0); comp = new Int32Array(0); main = 0; isle = 0; free: number[] = []; private g = new Float32Array(0); private from = new Int32Array(0); private mark = new Int32Array(0); private run = 0; /** 每格切成幾份、看直線時左右各留多少 */ res = RES; side = .1;
   /** 臨時擺在路上的東西（祭典攤位）：x、z、半徑 */ extra: [number, number, number][] = []; /** 鐵軌與月台的格子：盡量不走上去 */ soft: [number, number][] = [];
-  height(x: number, z: number) { return this.isle === 0 ? mainHeight(x, z) : 0; }
+  /** 每格地板的厚度；跨好幾格的東西以最高的那格為準，整個墊平 */ private tops = new Map<number, number>(); private bare = new Map<number, number>();
+  /** 地面本身，不含地板 */ ground(x: number, z: number) { return this.isle === 0 ? mainHeight(x, z) : 0; }
+  /** 站在這裡時腳底的高度：含地板，邊緣是緩坡，走上去不會一跳一跳 */
+  height(x: number, z: number) { const g = this.ground(x, z), T = this.tops; if (!T.size) return g; const X = Math.floor(x), Z = Math.floor(z), u = x - X, v = z - Z; let h = T.get(X * 1000 + Z) ?? 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { if (!a && !b) continue; const t = T.get((X + a) * 1000 + Z + b); if (!t || t <= h) continue; const d = Math.hypot(a < 0 ? u : a ? 1 - u : 0, b < 0 ? v : b ? 1 - v : 0); if (d < RAMP) { const k = 1 - d / RAMP; h = Math.max(h, t * k * k * (3 - 2 * k)); } } return g + h; }
+  /** 這塊範圍的地板有多厚；low 時取最薄的（鳥居的柱子要踩到地） */
+  floor(x: number, z: number, w = 1, d = 1, low = false) { let h = low ? 9 : 0; for (let a = 0; a < w; a++) for (let b = 0; b < d; b++) { const t = this.bare.get((x + a) * 1000 + z + b) ?? 0; h = low ? Math.min(h, t) : Math.max(h, t); } return h; }
+  /** 重新記下每格地板；要在擺放東西之前呼叫 */
+  floors(s: Save, isle: number) { this.isle = isle; const B = this.bare = new Map<number, number>(); for (const e of s.dec) if (e.isle === isle && FLOOR[e.id]) B.set(e.x * 1000 + e.z, FLOOR[e.id]); const T = this.tops = new Map(B); if (!B.size) return; const lay = (x: number, z: number, w: number, d: number) => { if (w * d < 2) return; const h = this.floor(x, z, w, d); if (h) for (let a = 0; a < w; a++) for (let b = 0; b < d; b++) T.set((x + a) * 1000 + z + b, h); }; for (const b of s.bld) if (b.isle === isle && !b.st) lay(b.x, b.z, ...sizeOf('b', b.id, b.r)); for (const e of s.dec) if (e.isle === isle && !FLOOR[e.id] && !DECOR[e.id]?.walk) lay(e.x, e.z, ...sizeOf('d', e.id, e.r)); }
   protected i(x: number, z: number) { const a = Math.floor((x - this.x0) * this.res), b = Math.floor((z - this.z0) * this.res); return a < 0 || b < 0 || a >= this.w || b >= this.h ? -1 : b * this.w + a; }
   protected at(i: number): Pt { return [this.x0 + (i % this.w + .5) / this.res, this.z0 + (Math.floor(i / this.w) + .5) / this.res]; }
   protected alloc() { const n = this.w * this.h; this.block = new Uint8Array(n); this.cost = new Float32Array(n).fill(1); this.g = new Float32Array(n); this.from = new Int32Array(n); this.mark = new Int32Array(n); this.run = 0; }
   /** 找出連在一起的區域；指定位置時以那一點所在的區域為主 */
   protected link(sx?: number, sz?: number) { const n = this.w * this.h, B = this.block; this.comp = new Int32Array(n); let id = 0, best = 0; const st: number[] = []; for (let i = 0; i < n; i++) { if (B[i] || this.comp[i]) continue; id++; let c = 0; st.push(i); this.comp[i] = id; while (st.length) { const k = st.pop()!; c++; const a = k % this.w; for (const [d, ok] of [[1, a < this.w - 1], [-1, a > 0], [this.w, k + this.w < n], [-this.w, k >= this.w]] as [number, boolean][]) if (ok && !B[k + d] && !this.comp[k + d]) { this.comp[k + d] = id; st.push(k + d); } } if (c > best) { best = c; this.main = id; } } if (sx !== undefined) { const k = this.i(sx, sz!); if (k >= 0 && this.comp[k]) this.main = this.comp[k]; } this.free = []; for (let i = 0; i < n; i++) if (this.comp[i] === this.main) this.free.push(i); }
   build(s: Save, isle: number) {
-    this.isle = isle; const [x0, z0, x1, z1] = bounds(isle); this.x0 = x0; this.z0 = z0; this.w = (x1 - x0) * RES; this.h = (z1 - z0) * RES; this.alloc(); const n = this.w * this.h, B = this.block, C = this.cost; const land = (x: number, z: number) => landAt(s, isle, Math.floor(x), Math.floor(z));
+    this.floors(s, isle); const [x0, z0, x1, z1] = bounds(isle); this.x0 = x0; this.z0 = z0; this.w = (x1 - x0) * RES; this.h = (z1 - z0) * RES; this.alloc(); const n = this.w * this.h, B = this.block, C = this.cost; const land = (x: number, z: number) => landAt(s, isle, Math.floor(x), Math.floor(z));
     for (let i = 0; i < n; i++) { const [x, z] = this.at(i), e = .3; if (!land(x, z) || !land(x - e, z) || !land(x + e, z) || !land(x, z - e) || !land(x, z + e)) B[i] = 1; else if (isle === 0 && z < -.5 && Math.abs(x - 8) < .32) B[i] = 1; }
     const rect = (a: number, b: number, c: number, d: number, v = 1) => { for (let i = 0; i < n; i++) { const [x, z] = this.at(i); if (x > a && x < c && z > b && z < d) B[i] = v; } }; const circ = (cx: number, cz: number, r: number) => { const a0 = Math.max(0, Math.floor((cx - r - x0) * RES)), a1 = Math.min(this.w - 1, Math.floor((cx + r - x0) * RES)), b0 = Math.max(0, Math.floor((cz - r - z0) * RES)), b1 = Math.min(this.h - 1, Math.floor((cz + r - z0) * RES)); for (let b = b0; b <= b1; b++) for (let a = a0; a <= a1; a++) { const x = x0 + (a + .5) / RES, z = z0 + (b + .5) / RES; if (Math.hypot(x - cx, z - cz) < r) B[b * this.w + a] = 1; } };
     for (const b of s.bld) if (b.isle === isle && !b.st) { const [w, d] = sizeOf('b', b.id, b.r); rect(b.x - .06, b.z - .06, b.x + w + .06, b.z + d + .06); }

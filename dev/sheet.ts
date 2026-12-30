@@ -22,6 +22,6 @@ for (let k = 0; k < items.length; k++) {
   const bb = new THREE.Box3(); root.traverse((m: any) => { if (m.isMesh && m.visible) { if (m.isSkinnedMesh) { m.computeBoundingBox(); bb.union(m.boundingBox.clone().applyMatrix4(m.matrixWorld)); } else bb.expandByObject(m); } }); const c = bb.getCenter(new THREE.Vector3()), size = bb.getSize(new THREE.Vector3()); if (it.look) c.set(...it.look); const R = it.d ?? Math.max(size.y, Math.hypot(size.x, size.z) * .8) * 1.28;
   const fl = new THREE.Mesh(new THREE.CircleGeometry(size.length() * 3, 40).rotateX(-Math.PI / 2), new THREE.MeshToonMaterial({ color: q.get('floor') ?? '#c6bbda' })); fl.position.y = it.look ? -.001 : Math.min(0, bb.min.y) - .001; fl.receiveShadow = true; sc.add(fl); d.position.set(c.x + R, c.y + R * 2, c.z + R * 1.3); d.target.position.copy(c); sc.add(d.target); const S = R * 1.1; Object.assign(d.shadow.camera, { left: -S, right: S, top: S, bottom: -S, near: .01, far: R * 6 }); d.shadow.bias = -.0006; d.shadow.normalBias = R * .006;
   const cam = new THREE.PerspectiveCamera(it.fov ?? 24, cell / ch, .01, 200); cam.position.set(c.x, c.y + R * .55, c.z + R * 2.35); cam.lookAt(c); post.look.sat = .97; post.look.con = .2; post.look.bloom = .3; post.look.th = 1.02; post.render(sc, cam, { ao: .8, vig: 0 }); cx.drawImage(r.domElement, (k % cols) * cell, Math.floor(k / cols) * ch, cell, ch);
-  root.removeFromParent(); if (skins.length || it.acc) cache.clear();
+  root.removeFromParent(); cache.clear(); // 同一個模型可能要看不同精細度
 }
 (window as any).__done = true;

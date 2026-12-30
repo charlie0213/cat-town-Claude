@@ -20,7 +20,7 @@ export const U = {
 export const BASES = ['#ffffff', '#93a96b', '#a9b87c', '#f0b9c0', '#c9713f', '#9cc7cf', '#e8c14a'].map(c => new THREE.Color(c));
 export const CLASS_OF: Record<string, number> = { foliage: 1, grass: 2, sakura: 3, maple: 4, water: 5, ginkgo: 6 };
 /** 表面種類，寫在頂點顏色的透明值裡（255 代表一般表面） */
-export const SURF = { wood: 1, plaster: 2, stone: 3, roof: 4, ground: 5, gold: 6, cloth: 7, skin: 8, hair: 9, fur: 10, silk: 11, /** 榻榻米：草紋沿 x 或沿 z */ matx: 12, matz: 13, /** 鐵鍋、水槽等金屬 */ metal: 14 } as const;
+export const SURF = { wood: 1, plaster: 2, stone: 3, roof: 4, ground: 5, gold: 6, cloth: 7, skin: 8, hair: 9, fur: 10, silk: 11, /** 榻榻米：草紋沿 x 或沿 z */ matx: 12, matz: 13, /** 鐵鍋、水槽等金屬 */ metal: 14, /** 浮島與岩山：遠看也有岩紋與石縫 */ rock: 15 } as const;
 
 const VERT_HEAD = `
 attribute vec4 aFx; attribute vec4 iFx; varying vec4 vFx; varying vec4 vI; varying vec3 vLP; varying vec3 vLN; uniform float uTime; uniform float uWind;
@@ -50,6 +50,8 @@ float gGloss = 0., gPow = 24., gTrans = 0., gCloud = 1.; int gS = 0; vec3 gB = v
 const FRAG_HEAD = `
 varying vec4 vFx; varying vec4 vI; varying vec3 vLP; varying vec3 vLN; uniform vec3 uCls[7]; uniform vec3 uBases[7]; uniform vec3 uPane;
 #ifdef LIT
+/* 自己指定模糊層級，顯示卡才能真的跳過不是岩石的像素 */ vec4 t3(vec3 p, float w){ return textureLod(uN3, p, max(0., log2(max(w, 1e-6) * float(textureSize(uN3, 0).x)))); }
+vec3 grdL(vec3 s, int ch, float amp, float w){ vec3 p = vWP * s; const float e = .012; vec4 o = t3(p, w), a = t3(p + vec3(e, 0., 0.), w), b = t3(p + vec3(0., e, 0.), w), c = t3(p + vec3(0., 0., e), w); return ((ch == 3 ? vec3(a.a, b.a, c.a) : vec3(a.g, b.g, c.g)) - (ch == 3 ? o.a : o.g)) / e * s * amp; }
 vec3 grd(vec3 s, float f0, int ch, float amp){ vec3 p = vWP * s; const float e = .012; vec4 a = texture(uN3, p + vec3(e, 0., 0.)), b = texture(uN3, p + vec3(0., e, 0.)), c = texture(uN3, p + vec3(0., 0., e)); vec3 v = ch == 3 ? vec3(a.a, b.a, c.a) : vec3(a.g, b.g, c.g); return (v - f0) / e * s * amp; }
 #endif
 float hs(vec2 p){ p = fract(p * vec2(.1031, .1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
@@ -69,6 +71,7 @@ const FRAG_COLOR = `
     if (gS == 1) { vec3 q = aln.y > .7 ? vec3(vLP.x * .9, vLP.y * 5., vLP.z * 7.) : vec3(vLP.x * 6., vLP.y * .8, vLP.z * 6.); vec4 a = texture(uN3, q * .42), b = texture(uN3, q * 1.7 + .3); float g = a.b * .65 + b.a * .35; diffuseColor.rgb *= 1. + (g - .5) * .55 * midd; if (near > .02) { vec3 s = aln.y > .7 ? vec3(1.1, 1., 9.) : vec3(8., .9, 8.); gB = grd(s, texture(uN3, vWP * s).a, 3, .0045 * near); } gGloss = .06; gPow = 18.; }
     else if (gS == 2) { vec4 a = texture(uN3, vLP * .55), b = texture(uN3, vLP * 3.1); diffuseColor.rgb *= 1. + ((a.b - .5) * .16 + (b.a - .5) * .06) * midd; diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(.86, .8, .74), smoothstep(.35, .0, vLP.y) * .35 * uDet); if (near > .02) gB = grd(vec3(2.7), texture(uN3, vWP * 2.7).a, 3, .006 * near * (1. - .7 * vI.w)); }
     else if (gS == 3) { vec4 a = texture(uN3, vLP * 1.1), b = texture(uN3, vLP * 4.7 + .2); float m = a.b * .6 + a.g * .4; diffuseColor.rgb *= 1. + ((m - .5) * .4 + (b.a - .5) * .2) * midd; float moss = smoothstep(.55, .8, a.b) * smoothstep(.2, .8, vLN.y) * .4 * midd; diffuseColor.rgb = mix(diffuseColor.rgb, uCls[1] * .55, moss); if (near > .02) gB = grd(vec3(2.1), texture(uN3, vWP * 2.1).g, 1, .018 * near) + grd(vec3(5.3), texture(uN3, vWP * 5.3).a, 3, .004 * near); gGloss = .05; }
+    else if (gS == 15 && px < .5 && uDet > .01) { float fr = uDet * (1. - smoothstep(.14, .5, px)); vec4 a = t3(vLP * vec3(.34, .15, .34), px * .34), b = t3(vLP * vec3(1.25, .5, 1.25) + .37, px * 1.25); float st = t3(vec3(vLP.x * .13, vLP.y * .9 + a.b * .4, vLP.z * .13), px * .9).b, cr = (1. - smoothstep(0., .03 + px * .4, abs(a.g - .56))) * smoothstep(.35, .6, b.b); diffuseColor.rgb *= 1. + ((b.b - .5) * .42 + (st - .5) * .34 + (b.a - .5) * .2) * fr - cr * .3 * fr; if (px < .1) gB = grdL(vec3(1.1, .75, 1.1), 1, .03 * (1. - smoothstep(.04, .1, px)) * uDet, px * 1.1); if (near > .02) gB += grdL(vec3(5.3), 3, .004 * near, px * 5.3); gGloss = .04; }
     else if (gS == 4) { vec4 a = texture(uN3, vLP * 1.6), b = texture(uN3, vLP * vec3(2.2, 6., 2.2) + .4); diffuseColor.rgb *= 1. + ((a.b - .5) * .26 + (b.a - .5) * .14) * midd; diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.02, 1.06, .9), smoothstep(.56, .78, a.b) * .35); gGloss = .26 * (.6 + a.g * .6); gPow = 30.; gFres = .26; }
     else if (gS == 5) { } // 地面沒有細紋，只有下面的大片深淺
     else if (gS == 6) { gGloss = 1.1; gPow = 34.; gFres = .7; gF0 = diffuseColor.rgb; }

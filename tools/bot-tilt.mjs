@@ -1,9 +1,9 @@
 // Made by Claude — 開發用：鏡頭平視／斜看／俯視，小鎮、散步、室內、布置各試一次；兩指手勢、記住設定。node tools/bot-tilt.mjs [寬x高[t]] [截圖資料夾]
-import { chromium } from 'playwright-core'; import fs from 'node:fs';
+import { calm } from './calm.mjs'; import { chromium } from 'playwright-core'; import fs from 'node:fs';
 const [size = '820x1180t', dir] = process.argv.slice(2), touch = size.endsWith('t'), [W, H] = size.replace('t', '').split('x').map(Number); if (dir) fs.mkdirSync(dir, { recursive: true });
 const s = JSON.parse(fs.readFileSync('public/models/dev/save-late.json', 'utf8')); Object.assign(s, { report: null, pend: [], focus: null }); s.opt.quality = 'mid';
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio'] }), c = await b.newContext({ viewport: { width: W, height: H }, hasTouch: touch }), p = await c.newPage(); let bad = 0, n = 0; const check = (t, ok, x = '') => { n++; if (!ok) bad++; if (!ok || process.env.ALL) console.log(ok ? '通過' : '失敗', t, x); }; p.on('pageerror', e => check('沒有錯誤', false, e.message));
-await p.addInitScript(v => { if (!localStorage.getItem('cat-town-claude/guest')) localStorage.setItem('cat-town-claude/guest', v); }, JSON.stringify(s));
+await p.addInitScript(calm); await p.addInitScript(v => { if (!localStorage.getItem('cat-town-claude/guest')) localStorage.setItem('cat-town-claude/guest', v); }, JSON.stringify(s));
 const open = async () => { await p.goto('http://localhost:5199/'); await p.waitForSelector('.title .btn', { timeout: 40000 }); await p.click('.title .btn'); await p.waitForFunction("G.mode==='town'&&!G.lock", null, { timeout: 40000 }); await p.evaluate('G.timeHold=.4;G.w.env.hold=.4'); await p.waitForTimeout(1500); }; await open();
 const shot = async t => { if (dir) await p.screenshot({ path: `${dir}/${t}.jpg`, type: 'jpeg', quality: 82 }); }, pitch = () => p.evaluate(() => { const r = G.w.rig; return r.mode === 'walk' ? r.walk.pitch : r.god.pitch; }), level = () => p.evaluate(() => G.w.rig.level);
 /** 鏡頭要在地面上方，而且沒有卡進牆裡 */ const sane = async t => { const v = await p.evaluate(() => { const c = G.w.cam.position; return { y: c.y, f: [c.x, c.y, c.z].every(Number.isFinite) }; }); check(t + ' 鏡頭在地面上方', v.f && v.y > .1, JSON.stringify(v)); };

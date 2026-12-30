@@ -1,32 +1,43 @@
 // Made by Claude — 壯觀地景的建模：一層層台地、岩壁、會流動的瀑布、梯田、花丘、石垣、五重塔
-import { SCENIC, Tier, falling, flare, rim, wob } from '../../src/data/scenic';
+import { SCENIC, Tier, depth, falling, flare, rim, wob } from '../../src/data/scenic';
 import { G, Model, Part, V3, emptyG, lin, mixHex, smoothNormals } from './lib/geo';
 import { C, rng, roof, sheet, vary } from './lib/kit';
-import { TAU, torii } from './lib/props';
+import { TAU, leaves, torii } from './lib/props';
+import { Look, boulder, pillar, rockGrid, soft, step } from './lib/rock';
+import * as THREE from 'three';
 type P2 = { x: number; z: number; nx: number; nz: number };
 const GRASS = '#a9b87c', SNOW = ['#e6edf7', '#d3deee'];
-const ROCK: Record<string, string[]> = { rock: ['#c0a48c', '#cbb8ac', '#b5a8aa', '#c2b6b6', '#a99da8', '#b4a8b0'], castle: ['#b4aaa2', '#a89e9a', '#bcb2a8', '#a39a99'], snow: ['#c3cddd', '#a9b5cb', '#b7c3d6', '#98a5be'], star: ['#8a86b8', '#7772a8', '#9a95c6', '#6c6aa0'] };
+/** 各種岩石的樣子：底色、平緩處的苔或雪、石縫 */
+const ROCK: Record<string, Look> = {
+  rock: { pal: ['#a58b84', '#c0a592', '#b1978f', '#cdb7a5', '#9c878e', '#bda79f'], cap: '#93a865', capAt: .5, dark: '#584653' },
+  castle: { pal: ['#a29a98', '#bdb3a9', '#aea49e', '#c6bcb0', '#958f94'], dark: '#453d4a', tone: .4, crack: .85 },
+  snow: { pal: ['#a3b0c8', '#bfcadc', '#b0bdd2', '#cdd6e4', '#96a4bf'], cap: '#f4f7fc', capAt: .34, dark: '#71809f' },
+  star: { pal: ['#7d79ae', '#9a95c6', '#8a86b8', '#aaa5d2', '#706ca2'], cap: '#b4b3e0', capAt: .55, dark: '#474374' },
+};
 function outline(t: Tier): P2[] {
   const n = Math.max(26, Math.round((t.rx + t.rz) * Math.PI / .34)), q = Array.from({ length: n }, (_, i) => rim(t, i / n * TAU));
   return q.map((p, i) => { const a = q[(i + 1) % n], b = q[(i + n - 1) % n]; let nx = a[1] - b[1], nz = -(a[0] - b[0]); const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; return { x: p[0], z: p[1], nx, nz }; });
 }
 const hash = (v: number) => { const h = Math.sin(v) * 43758.5453; return h - Math.floor(h); };
 const FLOWER = ['#e8a0b4', '#f3d06a', '#b79ad8', '#fbf0e4', '#e98a6a', '#93b1e2'];
-function tier(m: Model, t: Tier, k: number, R: () => number, wet: [number, number, number][]) {
-  const P = outline(t), N = P.length, grass = (t.mat ?? 'grass') === 'grass', base = t.col ?? GRASS, pal = ROCK[t.wall ?? 'rock'];
+function tier(m: Model, t: Tier, k: number, R: () => number, wet: [number, number, number][], under: Tier[]) {
+  const P = outline(t), N = P.length, grass = (t.mat ?? 'grass') === 'grass', base = t.col ?? GRASS, LK = ROCK[t.wall ?? 'rock'], pal = LK.pal, sd = Math.round(t.s * 97) + k * 13;
   const ring = (part: Part, rows: ((i: number) => { p: V3; c: string | V3 })[], crease: number) => {
     const q = emptyG(); rows.forEach(f => { for (let i = 0; i < N; i++) { const v = f(i); q.p.push(...v.p); q.n.push(0, 1, 0); q.c.push(...lin(v.c)); } });
     for (let j = 0; j < rows.length - 1; j++) for (let i = 0; i < N; i++) { const a = j * N + i, b = j * N + (i + 1) % N, c = a + N, e = b + N; q.i.push(a, b, c, b, e, c); } part.add(smoothNormals(q, crease), null);
   };
   // 頂面：微微隆起
-  const K = Math.max(4, Math.ceil(Math.min(t.rx, t.rz) / (t.rows ? .4 : .55))), g: G = emptyG(), H = (e: number, a = 0) => t.y + (t.peak ? .35 : t.dome ?? 0) * (t.peak ? Math.pow(1 - e, 1.15) * (1 + (e > .02 ? .34 : 0) * Math.abs(Math.sin(a * 2.5 + t.s)) * e) : 1 - e * e);
-  const put = (x: number, z: number, e: number) => { const a = Math.atan2(z - t.z, x - t.x); g.p.push(x, H(e, a), z); g.n.push(0, 1, 0); let c = mixHex(base, '#8fa268', grass ? .12 : 0); if (t.peak) c = mixHex(pal[Math.floor(e * 6 + Math.sin(a * 3)) % pal.length < 0 ? 0 : Math.floor(e * 6 + Math.abs(Math.sin(a * 3))) % pal.length], '#6a5f70', .08); g.c.push(...lin(c)); };
+  const K = Math.max(4, Math.ceil(Math.min(t.rx, t.rz) / (t.rows ? .4 : .55))), g: G = emptyG(), H = (e: number, _a = 0) => t.y + (t.peak ? .22 : t.dome ?? 0) * (1 - e * e);
+  const put = (x: number, z: number, e: number) => { const a = Math.atan2(z - t.z, x - t.x); g.p.push(x, H(e, a), z); g.n.push(0, 1, 0); let c = mixHex(base, '#8fa268', grass ? .12 : 0); g.c.push(...lin(c)); };
   put(t.x, t.z, 0); for (let j = 1; j <= K; j++) for (let i = 0; i < N; i++) { const e = j / K; put(t.x + (P[i].x - t.x) * e, t.z + (P[i].z - t.z) * e, e); }
   for (let i = 0; i < N; i++) g.i.push(0, 1 + (i + 1) % N, 1 + i); for (let j = 1; j < K; j++) for (let i = 0; i < N; i++) { const a = 1 + (j - 1) * N + i, b = 1 + (j - 1) * N + (i + 1) % N, c = a + N, e = b + N; g.i.push(a, b, c, b, e, c); }
-  if (t.peak) { const D = t.dome ?? 2, snow = t.wall === 'snow', c2 = m.part('cliff'), nn = 15; for (let i = 0; i < nn; i++) { const e = i ? Math.sqrt(i / nn) * .8 : 0, a = i * 2.4 + t.s, x = t.x + Math.cos(a) * t.rx * e, z = t.z + Math.sin(a) * t.rz * e, hh = D * (1 - e * .86) * (i ? .72 + R() * .34 : 1), r = Math.min(t.rx, t.rz) * (.36 - e * .1) * (.85 + R() * .35), lean: [number, number] = [(R() - .5) * .12 * hh, (R() - .5) * .12 * hh]; let y = t.y - .15, q = r * 1.25; const n = Math.max(3, Math.round(hh / .55)); for (let j = 0; j < n; j++) { const v = (j + 1) / n, r2 = r * (1.25 - .95 * Math.pow(v, 1.3)) * (.92 + R() * .16), l = hh / n; c2.cyl(r2, q * 1.02, l + .04, x + lean[0] * v, y, z + lean[1] * v, vary(snow && j > n * .3 ? SNOW[j % 2] : pal[(j + i) % pal.length], R, .09), { seg: 7, r: Math.min(.05, r2 * .2), ry: i * 40 + j * 13, crease: 22 } as any); if (grass && j < n - 1 && R() < .5) m.part('moss', 'foliage').ball(q * .62, .09, q * .5, x + lean[0] * v + (R() - .5) * q * .5, y + l + .02, z + lean[1] * v + q * .45, vary('#9db67c', R, .1), { seg: 9 }); y += l; q = r2 * .86; } c2.ico(1, x + lean[0], y + .02, z + lean[1], snow ? '#f3f7fc' : vary(pal[1], R, .08), { det: 1, sx: q * .95, sy: q * 1.1, sz: q * .95, ry: R() * 90 }); } }
-  const top = t.peak ? m.part('cliff') : m.part('ground' + k, grass ? 'grass' : 'body'); top.add(smoothNormals(g, t.peak ? 24 : 80), null); if (!t.peak) { (top as any).lodG = top.g; (top as any).lodK = true; }
+  if (t.peak) {
+    const D = t.dome ?? 2, snow = t.wall === 'snow', c2 = m.part('cliff', 'rock'), w = Math.min(t.rx, t.rz), put2 = (x: number, z: number, r: number, h: number, q: number) => { const lean: [number, number] = [(R() - .5) * .14 * h, (R() - .5) * .14 * h]; pillar(c2, x, t.y - .2, z, r, h + .2, sd * 7 + q, LK, { d: .13, sharp: snow ? .86 : .56 + R() * .16, lean }); if (grass) { const n = Math.round(12 + r * 34); leaves(m.part('moss', 'foliage'), [x + lean[0], t.y + h - .04, z + lean[1]], [r * .5, .1 + r * .08, r * .46], n, .13, ['#8fa86f', '#a4bf7e', '#7d9a68'], 'pk' + sd + q); if (h > 1.4) leaves(m.part('moss', 'foliage'), [x + lean[0] * .3 + r * .55 * Math.cos(q * 2.1), t.y + h * .5, z + lean[1] * .3 + r * .55 * Math.sin(q * 2.1)], [r * .3, .1, r * .3], 14, .11, ['#8fa86f', '#a4bf7e'], 'pm' + sd + q); } };
+    put2(t.x, t.z, w * .56, D, 0); const n = 6; for (let i = 0; i < n; i++) { const a = i / n * TAU + t.s + (R() - .5) * .5, e = .5 + R() * .16; put2(t.x + Math.cos(a) * t.rx * e, t.z + Math.sin(a) * t.rz * e, w * (.31 + R() * .11), D * (i % 2 ? .3 + R() * .16 : .5 + R() * .24), i + 1); }
+  }
+  const top = m.part('ground' + k, grass ? 'grass' : 'body'); top.add(smoothNormals(g, 80), null); (top as any).lodG = top.g; (top as any).lodK = true;
   const lip = m.part('turf' + k, grass ? 'grass' : 'body'), rag = P.map((_, i) => .5 + .5 * Math.sin(i * 1.9 + Math.sin(i * .7) * 2)), off = (i: number, o: number, y: number): V3 => [P[i].x + P[i].nx * o, t.y + y, P[i].z + P[i].nz * o], gd = grass ? mixHex(base, '#6f8a4c', .22) : mixHex(base, pal[1], .35);
-  if (!t.peak) ring(lip, [i => ({ p: off(i, 0, 0), c: base }), i => ({ p: off(i, .06, -.02), c: mixHex(base, '#ffffff', .1) }), i => ({ p: off(i, .1, -.09), c: base }), i => ({ p: off(i, .1, -.17 - rag[i] * .1), c: gd }), i => ({ p: off(i, .06, -.24 - rag[i] * .2), c: gd }), i => ({ p: off(i, -.04, -.2 - rag[i] * .14), c: gd })], 70);
+  ring(lip, [i => ({ p: off(i, 0, 0), c: base }), i => ({ p: off(i, .06, -.02), c: mixHex(base, '#ffffff', .1) }), i => ({ p: off(i, .1, -.09), c: base }), i => ({ p: off(i, .1, -.17 - rag[i] * .1), c: gd }), i => ({ p: off(i, .06, -.24 - rag[i] * .2), c: gd }), i => ({ p: off(i, -.04, -.2 - rag[i] * .14), c: gd })], 70); (lip as any).lodG = lip.g; (lip as any).lodK = true;
   // 花田：沿著山坡一排一排，每朵花都是立體的
   if (t.rows) { const fl = m.part('flowers'), lf = m.part('leafrow', 'foliage'); for (let row = -20; row <= 20; row++) for (let x = t.x - t.rx * 1.2; x < t.x + t.rx * 1.2; x += .19) { const z = t.z + row * .4 + Math.sin(x * .7 + t.s) * .32, u = (x - t.x) / t.rx, v = (z - t.z) / t.rz, a = Math.atan2(v, u), e = Math.hypot(u, v) / wob(a, t.s); if (e > .9) continue; const X = x + (R() - .5) * .07, Z = z + (R() - .5) * .08, y = H(e), s = .07 + R() * .035, c = FLOWER[((row % 6) + 6) % 6]; if (R() < .4) lf.ico(.085, X, y + .04, Z, vary('#9db67c', R, .1), { det: 0 }); fl.ico(1, X, y + .1 + R() * .04, Z, vary(c, R, .08), { det: 0, sx: s, sy: s * .8, sz: s, ry: R() * 90 }); } }
   if (t.paddy) {
@@ -35,25 +46,24 @@ function tier(m: Model, t: Tier, k: number, R: () => number, wet: [number, numbe
     const L: V3[] = P.filter((_, i) => i % 2 === 0).map(p => [t.x + (p.x - t.x) * .955, t.y + .03, t.z + (p.z - t.z) * .955]); m.part('bank').tube(L, .1, '#a9826a', { closed: true, rad: 6, seg: L.length * 2 });
     const rc = m.part('rice'); for (let i = 0; i < N; i++) for (const e of [.7, .8, .88]) { if (R() < .3) continue; const x = t.x + (P[i].x - t.x) * e, z = t.z + (P[i].z - t.z) * e; rc.cyl(.01, .06, .2 + R() * .06, x, t.y + .04, z, vary('#a9c070', R, .1), { seg: 4 }); rc.ico(.055, x, t.y + .25, z, vary('#e2c56c', R, .08), { det: 0 }); }
   }
-  // 岩壁：直立岩塊與一層層的紋理
-  const cl = m.part('cliff'), hang = t.hang ?? 0, bot = hang ? t.y - hang : t.b!, h = t.y - bot, rows: ((i: number) => { p: V3; c: string | V3 })[] = [], bk = t.wall === 'castle' ? .46 : .8;
-  const block = (i: number, s: number) => { const p = P[i], u = Math.atan2(p.z - t.z, p.x - t.x) * (t.rx + t.rz) * .5 / bk + s * (t.wall === 'castle' ? .5 : .23); return hash(Math.floor(u) * 91.7 + s * 37.1 + k * 11.3); };
-  const n = Math.max(2, Math.round(h / (t.wall === 'castle' ? .3 : .62)));
-  const shrink = (v: number) => Math.pow(Math.max(0, v - .12) / .88, 1.7) * .9;
-  for (let s = 0; s < n; s++) for (const e of [0, 1]) rows.push(i => {
-    const v = (s + e) / n, y0 = t.y - .1 - (h - .1) * v, big = block(i, Math.floor(s / 2)), small = block(i, s + 50), o = (t.wall === 'castle' ? .02 + small * .05 : -.05 + big * .3 + small * .1) + (hang ? -.04 : flare(t, y0)), wv = (s === 0 && !e) || (s === n - 1 && e) ? 0 : Math.sin(P[i].x * 1.7 + s) * .05 + Math.sin(P[i].z * 2.1 + s * 2) * .05;
-    let x = P[i].x + P[i].nx * o, z = P[i].z + P[i].nz * o; if (hang) { const q = Math.min(.97, shrink(v) * (.85 + hash(i * 3.3 + s) * .3)); x += (t.x - x) * q; z += (t.z - z) * q; }
-    return { p: [x, y0 + wv, z], c: vary(mixHex(s === 0 && t.wall === undefined ? '#8a6552' : pal[(s + (big > .6 ? 1 : 0)) % pal.length], '#6a5f70', hang ? v * .5 : .06), () => hash(Math.floor(i / 2) * 7.7 + s * 13.1), .08) };
-  });
-  if (hang) rows.push(() => ({ p: [t.x, bot - .5, t.z], c: '#6d6473' })); ring(cl, rows, t.wall === 'castle' ? 20 : 28);
-  if (!hang) for (let i = 0; i < N; i += 2) { if (R() < .35 || (t.cut !== undefined && P[i].z > t.cut - .1)) continue; const s = .12 + R() * R() * .42, o = flare(t, bot) + s * .4; cl.ico(1, P[i].x + P[i].nx * o, bot + .22 + s * .2, P[i].z + P[i].nz * o, vary(pal[Math.floor(R() * pal.length)], R, .1), { det: 1, sx: s * 1.15, sy: s * .85, sz: s, ry: R() * 180, rz: (R() - .5) * 30 }); }
-  else for (let i = 0; i < N; i += 3) { if (R() < .45) continue; const v = R() * .6, y = t.y - .6 - v * h, q = shrink((t.y - y) / h), s = .16 + R() * .34; cl.ico(1, P[i].x + (t.x - P[i].x) * q, y, P[i].z + (t.z - P[i].z) * q, vary(pal[Math.floor(R() * pal.length)], R, .12), { det: 1, sx: s * 1.2, sy: s * .9, sz: s, ry: R() * 180 }); }
-  // 直立的岩柱：打破一層一層的整齊感
-  if (t.wall !== 'castle' && !hang && h > 1.2) for (let i = Math.floor(R() * 3); i < N; i += 3 + Math.floor(R() * 4)) { if (t.cut !== undefined && P[i].z > t.cut - .1) continue; const hh = h * (.42 + R() * .62), s = .22 + R() * .3 + h * .035, o = flare(t, bot + hh * .5) * .8 - s * .3; if (wet.some(w => Math.hypot(P[i].x - w[0], P[i].z - w[1]) < w[2])) continue; /* 兩三根高低不同的六角柱擠在一起 */ for (let j = 0; j < 3; j++) { const q = (j - 1) * s * 1.05, l = Math.min(h * .97, hh * (j === 1 ? 1 : .55 + R() * .35)), r = s * (.62 + R() * .2); cl.cyl(r * .86, r * 1.08, l, P[i].x + P[i].nx * o - P[i].nz * q, bot - .05, P[i].z + P[i].nz * o + P[i].nx * q, vary(pal[Math.floor(R() * pal.length)], R, .08), { seg: 6, r: r * .16, ry: R() * 60, crease: 20 } as any); } }
-  if (grass && !t.wall && !t.peak) { const L = m.part('vine', 'foliage'); for (let i = 1; i < N; i += 4) { if (R() < .55) continue; const len = .3 + R() * R() * Math.min(2.4, h * .7), a = off(i, .16, -.1); for (let j = 0; j < len / .09; j++) { const y = a[1] - j * .09, o = hang ? 0 : flare(t, y); L.ball(.05, .016, .034, a[0] + P[i].nx * o + Math.sin(j * 1.8) * .03, y, a[2] + P[i].nz * o, j % 2 ? '#8fa86f' : '#9db67c', { rx: 60, ry: j * 70, seg: 5 }); } } }
+  // 岩壁：直立的大塊岩面；懸空的底部往下收，垂著長短不一的岩錐
+  const cl = m.part('cliff', 'rock'), hang = t.hang ?? 0, bot = hang ? t.y - hang : t.b!, h = t.y - bot, castle = t.wall === 'castle', per = P.reduce((a, p, i) => a + Math.hypot(p.x - P[(i + 1) % N].x, p.z - P[(i + 1) % N].z), 0), d = castle ? .1 : hang ? .23 : .17, M = Math.round(per / d / 2) * 2, E = Array.from({ length: M }, (_, i) => { const a = i / M * TAU, q = rim(t, a), b = rim(t, a + .02), c = rim(t, a - .02), nx = b[1] - c[1], nz = -(b[0] - c[0]), l = Math.hypot(nx, nz) || 1; return { x: q[0], z: q[1], nx: nx / l, nz: nz / l }; });
+  const near = (p: V3) => wet.reduce((a, w) => Math.min(a, .12 + .88 * step(w[2] * .75, w[2] * 1.35, Math.hypot(p[0] - w[0], p[2] - w[1]))), 1), edge = (p: V3) => t.cut === undefined ? 1 : step(t.cut + .02, t.cut - .5, p[2]);
+  const C2 = castle ? { size: .5, amp: .24, tall: .7, seed: sd, fine: .1, mask: (p: V3) => step(.05, .3, t.y - p[1]) } : { size: Math.max(.8, Math.min(1.35, h * .36)), amp: .82, tall: 2.1, seed: sd, fine: .3, mask: (p: V3) => step(.06, .75, t.y - p[1]) * near(p) * edge(p) };
+  const soil: Look = { ...LK, tint: p => { const q = t.y - p[1], w = soft(p[0] * .9, 0, p[2] * .9, sd) * .16; if (!t.wall && q < .75) return ['#8a6552', (1 - step(.34 + w, .6 + w, q)) * .85]; return hang ? ['#5f5468', step(.6, hang, q) * .5] : null; } };
+  if (!hang) { const rows = Math.max(5, Math.round(h / d / 2) * 2 + 1); rockGrid(cl, rows, M, true, (r, c) => { const v = r / (rows - 1), y = t.y - .1 - (h - .1) * v, e = E[c], o = flare(t, y) - (castle ? .02 : .16 * step(0, .3, v)); return [e.x + e.nx * o, y, e.z + e.nz * o]; }, C2, soil, { inside: [t.x, (t.y + bot) / 2, t.z] }); }
+  else {
+    const RR = (t.rx + t.rz) / 2, qv = (v: number) => Math.pow(Math.max(0, v - .14) / .86, 1.55), bowl = hang * .62, sp: [number, number, number, number][] = [[t.x + (R() - .5) * t.rx * .3, t.z + (R() - .5) * t.rz * .3 + (t.cut !== undefined ? -.4 : 0), RR * .42, hang * .5]]; const ns = Math.round(4 + RR); for (let i = 0; i < ns; i++) { const a = i * 2.4 + t.s, e = .34 + R() * .42; sp.push([t.x + Math.cos(a) * t.rx * e, t.z + Math.sin(a) * t.rz * e, RR * (.15 + R() * .13), hang * (.16 + R() * .26)]); }
+    const drop = (x: number, z: number) => { let s = 0; for (const [a, b, r, l] of sp) { const u = 1 - Math.hypot(x - a, z - b) / r; if (u > 0) s += Math.pow(l * u * (.45 + .55 * u), 3); } return Math.cbrt(s); };
+    /* 依實際長度平均分布橫排 */ const V: number[] = [0], S0: number[] = [0]; for (let i = 1; i <= 240; i++) { V.push(i / 240); S0.push(S0[i - 1] + Math.hypot((qv(V[i]) - qv(V[i - 1])) * RR, bowl / 240)); } const rows = Math.round(S0[240] / d / 2) * 2 + 1, vs = Array.from({ length: rows }, (_, r) => { const s = r / (rows - 1) * S0[240]; let i = S0.findIndex(x => x >= s - 1e-9); if (i < 1) i = 1; return V[i - 1] + (V[i] - V[i - 1]) * (s - S0[i - 1]) / (S0[i] - S0[i - 1]); });
+    rockGrid(cl, rows, M, true, (r, c) => { const v = vs[r], q = Math.min(1, qv(v)), e = E[c], x0 = e.x - e.nx * .06, z0 = e.z - e.nz * .06, x = x0 + (t.x - x0) * q, z = z0 + (t.z - z0) * q; return [x, t.y - .1 - (bowl - .1) * v - drop(x, z) * step(0, .22, q), z]; }, C2, soil, { inside: [t.x, t.y - hang * .2, t.z] });
+  }
+  // 岩壁下的落石：大小成群，半埋在地裡
+  if (!hang && !castle) { let q = R() * 2; while (q < per) { const i = Math.floor(q / per * M) % M, e = E[i]; q += .9 + R() * 2.6; if (t.cut !== undefined && e.z > t.cut - .5) continue; for (let j = 0; j < 1 + Math.floor(R() * 2.6); j++) { const s = (j ? .11 : .2) + R() * (j ? .12 : .3), o = flare(t, bot) + .06 + s * .5 + j * .16, w = (j - .5) * (.3 + R() * .2), x = e.x + e.nx * o - e.nz * w, z = e.z + e.nz * o + e.nx * w; if (wet.some(c => Math.hypot(x - c[0], z - c[1]) < c[2] * .9) || /* 要有地面撐著 */ !under.some(u => Math.abs(u.y - bot) < .7 && depth(u, x, z) < .92)) continue; boulder(cl, x, bot + .2 + s * .22, z, [s * 1.2, s * (.7 + R() * .35), s], R() * 6, sd + i * 5 + j, LK, s > .26 ? 2 : 1); } } }
+  if (grass && !t.wall && !t.peak) { const L = m.part('vine', 'foliage'); for (let i = 1; i < N; i += 4) { if (R() < .55) continue; const len = .3 + R() * R() * Math.min(2.4, h * .7), a = off(i, .15, -.1); for (let j = 0; j < len / .09; j++) { const y = a[1] - j * .09, o = (hang ? 0 : flare(t, y)) + .1 * step(0, .9, j * .09); L.ball(.05, .016, .034, a[0] + P[i].nx * o + Math.sin(j * 1.8) * .03, y, a[2] + P[i].nz * o, j % 2 ? '#8fa86f' : '#9db67c', { rx: 60, ry: j * 70, seg: 5 }); } } }
 }
 export function scenic(m: Model, id: string) {
-  const S = SCENIC[id], R = rng('sc' + id); m.ground = false; m.aoDist = .9; m.lod = .4; const wet = S.falls.map(f => { const q = falling(S.tiers[f.t], f); return [q.x + q.nx * .4, q.z + q.nz * .4, f.w * .8 + .75] as [number, number, number]; }); S.tiers.forEach((t, k) => tier(m, t, k, R, wet)); const p = m.part('details');
+  const S = SCENIC[id], R = rng('sc' + id); m.ground = false; m.aoDist = .9; m.lod = .4; const wet = S.falls.map(f => { const q = falling(S.tiers[f.t], f); return [q.x + q.nx * .4, q.z + q.nz * .4, f.w * .8 + .75] as [number, number, number]; }); S.tiers.forEach((t, k) => tier(m, t, k, R, wet, S.tiers.slice(0, k))); const p = m.part('details');
   const pool = (x: number, y: number, z: number, r: number, ice?: boolean) => { (ice ? m.part('ice') : m.part('water', 'water')).cyl(r, r, .03, x, y, z, ice ? '#cfe4f4' : '#9cc7cf', { seg: 24, r: .004 }); const n = Math.round(r * 13); for (let i = 0; i < n; i++) { const a = i / n * TAU, s = .07 + R() * .09; p.ico(1, x + Math.cos(a) * (r + .03), y + .01, z + Math.sin(a) * (r + .03), vary(C.stone, R, .16), { det: 1, sx: s * 1.2, sy: s * .75, sz: s, ry: R() * 180 }); } };
   S.falls.forEach((f, k) => {
     const t = S.tiers[f.t], q = falling(t, f), sx = -q.nz, sz = q.nx, h = t.y - f.to, sea = f.to < -5, out = (y: number) => (sea ? .14 + (t.y - y) * .035 : flare(t, y) + .3) + .12, w0 = f.w;
@@ -75,8 +85,7 @@ export function scenic(m: Model, id: string) {
   if (S.extra === 'pagoda') pagoda(m, S.tiers[1].x, S.tiers[1].y, S.tiers[1].z);
   if (S.extra === 'gate') torii(m, 0, 0, { s: 4.8 });
   if (S.extra === 'arch') {
-    const a = m.part('cliff'), pts: V3[] = [[-3.6, 2.4, -10.8], [-2.7, 5, -11], [-.6, 6.7, -11.2], [1.6, 6.2, -11.3], [3.2, 4.6, -11.3]]; a.tube(pts, t => .85 - Math.sin(t * Math.PI) * .32 + Math.sin(t * 23) * .06, '#807cb0', { seg: 30, rad: 10 });
-    for (let i = 0; i < 26; i++) { const t = i / 26, j = Math.min(3, Math.floor(t * 4)), e = t * 4 - j, A = pts[j], B = pts[j + 1], s = .25 + R() * .3; a.ico(1, A[0] + (B[0] - A[0]) * e + (R() - .5) * .7, A[1] + (B[1] - A[1]) * e + (R() - .5) * .7, A[2] + (R() - .5) * .8, vary('#8a86b8', R, .12), { det: 1, sx: s, sy: s, sz: s, ry: R() * 180 }); }
+    const pts: V3[] = [[-4.3, .6, -10.7], [-3.6, 2.8, -10.8], [-2.6, 5, -11], [-.6, 6.6, -11.2], [1.6, 6.2, -11.3], [3.3, 4.5, -11.3], [4.2, 3, -11.3]], cv = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), nr = 67, fr = cv.computeFrenetFrames(nr - 1), nc = 28; rockGrid(m.part('cliff', 'rock'), nr, nc, true, (r, c) => { const u = r / (nr - 1), b = c / nc * TAU, q = cv.getPointAt(u), w = 1.02 - Math.sin(u * Math.PI) * .36, v = q.clone().addScaledVector(fr.normals[r], Math.cos(b) * w).addScaledVector(fr.binormals[r], Math.sin(b) * w); return [v.x, v.y, v.z]; }, { size: .95, amp: .42, seed: 77, fine: .3 }, ROCK.star, { inside: [0, 1.5, -11] });
     for (let i = 0; i < 16; i++) { const s = i / 15 * 5.2 - 2.6; m.part('spark', 'glow').ico(.05 + R() * .05, s, 6.2 - Math.abs(s) * .55 + R() * .5, -10.5, '#fff2b8', { det: 0 }); }
   }
   if (S.extra === 'stairs') for (const [k, y0] of [[1, -.2], [2, 1.6]] as const) {
